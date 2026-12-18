@@ -7679,7 +7679,7 @@
     if (event === "start") {
       selectedPlayer = data.p1Char;
       selectedOpponent = data.p2Char;
-      if (data.stage && STAGES[data.stage]) selectedStage = data.stage;
+      if (data.stage && (STAGE_ORDER.includes(data.stage) || data.stage === "dreamworld")) selectedStage = data.stage;
       if (typeof data.hazards === "boolean") hazardsEnabled = data.hazards;
       gameMode = "online";
       roomStatusText.textContent = "Opponent joined! Starting...";
@@ -11069,7 +11069,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "open-room-pill";
-        const hostName = (FIGHTERS[r.p1Char]?.name || r.p1Char || "P1").split(" ")[0].toUpperCase();
+        const hostName = (ROSTER[r.p1Char]?.name || r.p1Char || "P1").split(" ")[0].toUpperCase();
         btn.innerHTML = `<b>${r.code}</b> <span>${hostName}</span> <span>JOIN ▶</span>`;
         btn.addEventListener("click", () => {
           roomCodeInput.value = r.code;
@@ -11137,7 +11137,7 @@
       if (!res.ok) throw new Error(data.error || "Could not join room");
       selectedPlayer = data.p1Char;
       selectedOpponent = data.p2Char;
-      if (data.stage && STAGES[data.stage]) selectedStage = data.stage;
+      if (data.stage && (STAGE_ORDER.includes(data.stage) || data.stage === "dreamworld")) selectedStage = data.stage;
       if (typeof data.hazards === "boolean") hazardsEnabled = data.hazards;
       gameMode = "online";
       connectRoomSSE(data.code, 2);
