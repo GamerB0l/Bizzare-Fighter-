@@ -2241,6 +2241,11 @@
 
   // Persistent Crusader Profile Stats (Wins, Streak, Finishers Discovered!)
   const PROFILE_KEY = "jojo_crusader_profile_v1";
+  // Static hosts (e.g. GitHub Pages) have no /api server: progress stays in
+  // localStorage and online rooms need server.js running on a Node host.
+  const IS_STATIC_HOST = /(^|\.)github\.io$/i.test(location.hostname);
+  const STATIC_ROOM_MSG =
+    "Online rooms need the game server (server.js) running — this static site can't host rooms. Local Play and Story work here!";
   let profile = { wins: 0, streak: 0, bestStreak: 0, finishersSeen: [] };
   try {
     const raw = localStorage.getItem(PROFILE_KEY);
@@ -2248,6 +2253,7 @@
   } catch {}
 
   function pushProgressToServer() {
+    if (IS_STATIC_HOST) return;
     fetch("/api/progress", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -2351,6 +2357,7 @@
   }
 
   async function loadProgressFromServer() {
+    if (IS_STATIC_HOST) return;
     try {
       const res = await fetch("/api/progress", { cache: "no-store" });
       if (!res.ok) return;
@@ -11044,6 +11051,11 @@
 
   async function refreshOpenRooms() {
     if (!openRoomsList) return;
+    if (IS_STATIC_HOST) {
+      openRoomsList.innerHTML =
+        '<span class="open-rooms-empty">Online rooms need the game server (server.js) — this static site can\'t host rooms.</span>';
+      return;
+    }
     try {
       const res = await fetch("/api/rooms", { cache: "no-store" });
       if (!res.ok) return;
@@ -11081,6 +11093,11 @@
     roomStatusBox.classList.remove("hidden");
     roomStatusText.textContent = "Creating room...";
     roomCodeDisplay.textContent = "....";
+    if (IS_STATIC_HOST) {
+      roomStatusText.textContent = STATIC_ROOM_MSG;
+      roomCodeDisplay.textContent = "----";
+      return;
+    }
     try {
       const res = await fetch("/api/room/create", {
         method: "POST",
@@ -11091,7 +11108,7 @@
           hazards: hazardsEnabled,
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Could not create room");
       roomCodeDisplay.textContent = data.code;
       roomStatusText.textContent = "Waiting for P2 — Share Link or Code:";
@@ -11115,13 +11132,17 @@
     roomStatusBox.classList.remove("hidden");
     roomStatusText.textContent = `Joining ${code}...`;
     roomCodeDisplay.textContent = code;
+    if (IS_STATIC_HOST) {
+      roomStatusText.textContent = STATIC_ROOM_MSG;
+      return;
+    }
     try {
       const res = await fetch("/api/room/join", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ code, charId: resolveFighterId(selectedPlayer) }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Could not join room");
       selectedPlayer = data.p1Char;
       selectedOpponent = data.p2Char;
