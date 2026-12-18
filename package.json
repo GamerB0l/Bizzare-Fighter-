@@ -1,0 +1,12 @@
+{
+  "name": "jojo-stand-fighter",
+  "version": "1.0.0",
+  "description": "BIZARRE FIGHTER — JoJo Stand Fighter Online Multiplayer Web Game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

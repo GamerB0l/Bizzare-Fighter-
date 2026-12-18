@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BIZARRE STAND ARENA 3D — JoJo Fighting Game</title>
+  <link rel="stylesheet" href="styles.css?v=48" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- 0. BRAND-NEW AAA MAIN HOME HUB SCREEN (PLAY / STORY MODE / ROOM) -->
+    <section id="homeHubScreen" class="screen home-hub-screen">
+      <div class="hub-bg"></div>
+      <div class="menacing-bg" aria-hidden="true">
+        <span>ゴ</span><span>ゴ</span><span>ゴ</span><span>ゴ</span>
+      </div>
+
+      <div class="hub-content">
+        <div class="hub-hero-head">
+          <div class="title-tag">ゴゴゴ 68 STAND USERS · PARTS 1–6 · 3D ARENA ゴゴゴ</div>
+          <h1 class="hub-title">BIZARRE <span>FIGHTER</span></h1>
+          <button type="button" id="fullscreenHubBtn" class="sec-btn hub-full-btn" title="Fullscreen Landscape">⛶ FULL</button>
+        </div>
+
+        <div class="hub-cards">
+          <button type="button" id="hubPlayBtn" class="hub-card card-play">
+            <div class="hub-card-icon">⚔️</div>
+            <div class="hub-card-title">PLAY</div>
+            <div class="hub-card-sub">1v1 CPU · Arcade Tower · 2P Local · Practice</div>
+            <span class="hub-card-cta">ENTER ARENA ➔</span>
+          </button>
+
+          <button type="button" id="hubStoryBtn" class="hub-card card-story">
+            <div class="hub-card-icon">📖</div>
+            <div class="hub-card-title">STORY MODE</div>
+            <div class="hub-card-sub">Part 3: Stardust Crusaders (29 Ch.) &amp; Part 4: Morioh (23 Ch.)</div>
+            <span class="hub-card-cta">START STORY ➔</span>
+          </button>
+
+          <button type="button" id="hubRoomBtn" class="hub-card card-room">
+            <div class="hub-card-icon">🌐</div>
+            <div class="hub-card-title">ROOM</div>
+            <div class="hub-card-sub">Online Multiplayer — Create or Join a 4-Letter Room Code</div>
+            <span class="hub-card-cta">MULTIPLAYER ➔</span>
+          </button>
+        </div>
+
+        <!-- Crusader Record Strip & 1-Tap Instant Fight -->
+        <div class="hub-footer-bar">
+          <div id="hubStatsStrip" class="hub-stats-strip">
+            <span id="hubRankBadge" class="hub-stat hub-rank-badge">🥉 STAND ROOKIE</span>
+            <span class="hub-stat">🏆 WINS: <b id="statWins">0</b></span>
+            <span class="hub-stat">🔥 STREAK: <b id="statStreak">0</b></span>
+            <span class="hub-stat">📖 P3: <b id="statP3">0/29</b></span>
+            <span class="hub-stat">💎 P4: <b id="statP4">0/23</b></span>
+            <span class="hub-stat">💀 FINISHERS: <b id="statFin">0</b></span>
+          </div>
+          <button type="button" id="hubQuickFightBtn" class="fight-btn small hub-quick-btn">🎲 INSTANT FIGHT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. SUB-MENU SCREEN (PLAY / STORY / ROOM) -->
+    <section id="menuScreen" class="screen menu-screen hidden">
+      <div id="menuStageBg" class="menu-stage-bg" aria-hidden="true"></div>
+      <div class="menacing-bg" aria-hidden="true">
+        <span>ゴ</span><span>ゴ</span><span>ゴ</span><span>ゴ</span>
+      </div>
+
+      <!-- Top Console Header Bar -->
+      <header class="home-topbar">
+        <div class="home-brand">
+          <button type="button" id="backToHubBtn" class="sec-btn back-hub-btn">← HOME</button>
+          <h1 class="game-title">BIZARRE <span>FIGHTER</span></h1>
+        </div>
+
+        <div class="pill-group" id="modeSelect">
+          <button type="button" class="pill active" data-mode="vs">1v1 CPU</button>
+          <button type="button" class="pill" data-mode="arcade">ARCADE</button>
+          <button type="button" class="pill" data-mode="2p">2P LOCAL</button>
+          <button type="button" class="pill" data-mode="practice">🎯 PRACTICE</button>
+          <button type="button" class="pill hidden" data-mode="story">📖 STORY</button>
+          <button type="button" class="pill hidden" data-mode="online">🌐 ROOM</button>
+        </div>
+
+        <button type="button" id="fullscreenMenuBtn" class="sec-btn home-full-btn" title="Fullscreen Landscape">⛶</button>
+      </header>
+
+      <!-- Story Mode Panel (Part 3 & Part 4 Switchable!) -->
+      <div id="storyPanel" class="story-panel hidden">
+        <div class="story-list-wrap">
+          <div class="story-header-bar">
+            <div class="pill-group" id="storyPartSelect">
+              <button type="button" class="pill active" data-spart="3">PART 3 (29)</button>
+              <button type="button" class="pill" data-spart="4">PART 4 (23)</button>
+            </div>
+            <span id="storyProgressText" class="story-progress-text">0/29 CLEARED</span>
+          </div>
+          <div id="storyChapterList" class="story-chapter-list"></div>
+        </div>
+
+        <div class="story-detail-card">
+          <div id="storyChapterMeta" class="story-chapter-meta">CHAPTER 1 · TOKYO DETENTION CELL</div>
+          <h2 id="storyChapterTitle" class="story-chapter-title">Prison Cell Awakening</h2>
+          <div class="story-duel-row">
+            <div class="story-portrait-box hero-box">
+              <img id="storyHeroImg" alt="Hero" />
+              <span id="storyHeroName">JOTARO</span>
+            </div>
+            <div class="story-vs">VS</div>
+            <div class="story-portrait-box enemy-box">
+              <img id="storyEnemyImg" alt="Enemy" />
+              <span id="storyEnemyName">AVDOL</span>
+            </div>
+          </div>
+          <div class="story-dialogue-preview">
+            <div id="storySummaryBox" class="story-quote summary-q"></div>
+            <div id="storyHeroQuote" class="story-quote hero-q"></div>
+            <div id="storyEnemyQuote" class="story-quote enemy-q"></div>
+          </div>
+          <button type="button" id="startStoryChapterBtn" class="fight-btn main-fight-btn">
+            ⚔️ PLAY CHAPTER 1!
+          </button>
+        </div>
+      </div>
+
+      <!-- Main 2-Panel Console Showcase -->
+      <div id="standardMenuLayout" class="menu-layout">
+        <!-- Left Panel: Live Anime VS Showcase + Stage/Diff/Room + FIGHT! -->
+        <div class="menu-left">
+          <!-- Live P1 vs P2 Showcase Card -->
+          <div class="vs-showcase">
+            <button type="button" id="pickP1Box" class="vs-slot p1-slot active-pick">
+              <span class="vs-tag p1-tag">P1</span>
+              <div class="vs-art-wrap">
+                <img id="previewP1Stand" class="vs-stand-img hidden" alt="" />
+                <img id="previewP1Img" class="vs-char-img" alt="P1" />
+                <div id="previewP1Rand" class="vs-rand-icon hidden">🎲</div>
+              </div>
+              <div class="vs-info">
+                <div id="previewP1Name" class="vs-name">JOTARO</div>
+                <div id="previewP1StandName" class="vs-stand">STAR PLATINUM</div>
+              </div>
+            </button>
+
+            <div class="vs-center-emblem">VS</div>
+
+            <button type="button" id="pickP2Box" class="vs-slot p2-slot">
+              <span class="vs-tag p2-tag" id="oppLabel">RIVAL</span>
+              <div class="vs-art-wrap">
+                <img id="previewP2Stand" class="vs-stand-img hidden" alt="" />
+                <img id="previewP2Img" class="vs-char-img flip-x" alt="P2" />
+                <div id="previewP2Rand" class="vs-rand-icon hidden">🎲</div>
+              </div>
+              <div class="vs-info">
+                <div id="previewP2Name" class="vs-name">DIO</div>
+                <div id="previewP2StandName" class="vs-stand">THE WORLD</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Selected Fighter 4-Move JJS Preview Strip -->
+          <div id="homeMovesStrip" class="home-moves-strip"></div>
+
+          <!-- Stage & Difficulty Compact Controls -->
+          <div class="home-settings">
+            <div class="pill-group stage-strip" id="stageSelect">
+              <button type="button" class="pill active" data-stage="cairo">🌙 Cairo</button>
+              <button type="button" class="pill" data-stage="morioh">🌅 Morioh</button>
+              <button type="button" class="pill" data-stage="colosseum">🏛️ Rome</button>
+              <button type="button" class="pill" data-stage="mansion">🏰 Mansion</button>
+              <button type="button" class="pill" data-stage="prison">⛓️ Prison</button>
+              <button type="button" class="pill" data-stage="canaveral">🚀 Cape</button>
+              <button type="button" class="pill active" id="hazardToggleBtn" data-hazard="toggle">⚠️ ON</button>
+            </div>
+          </div>
+
+          <!-- Online Room Code Panel (shown in 🌐 ROOM mode) -->
+          <div class="room-panel hidden" id="roomPanel">
+            <div class="room-row">
+              <button type="button" id="createRoomBtn" class="fight-btn small">➕ CREATE ROOM</button>
+              <div class="join-box">
+                <input
+                  type="text"
+                  id="roomCodeInput"
+                  class="room-input"
+                  maxlength="4"
+                  placeholder="CODE"
+                  autocomplete="off"
+                />
+                <button type="button" id="joinRoomBtn" class="sec-btn join-btn">JOIN</button>
+              </div>
+            </div>
+            <div id="roomStatusBox" class="room-status hidden">
+              <span id="roomStatusText">Waiting for Player 2...</span>
+              <span id="roomCodeDisplay" class="room-code-badge">----</span>
+              <button type="button" id="shareLinkBtn" class="mini-btn share-link-btn" title="Share Invite Link">📤 LINK</button>
+              <button type="button" id="copyCodeBtn" class="mini-btn" title="Copy code">📋</button>
+              <button type="button" id="cancelRoomBtn" class="mini-btn" title="Cancel room">✕</button>
+            </div>
+            <div id="openRoomsWrap" class="open-rooms-wrap">
+              <div class="open-rooms-head">
+                <span>🌐 OPEN ROOMS</span>
+                <button type="button" id="refreshRoomsBtn" class="mini-btn" title="Refresh open rooms">🔄</button>
+              </div>
+              <div id="openRoomsList" class="open-rooms-list">
+                <span class="open-rooms-empty">No open rooms yet — tap + CREATE!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Action Row: Difficulty + Giant FIGHT Button -->
+          <div class="menu-actions" id="localMenuActions">
+            <div class="pill-group" id="diffSelect">
+              <button type="button" class="pill" data-diff="easy">EASY</button>
+              <button type="button" class="pill active" data-diff="normal">NORM</button>
+              <button type="button" class="pill" data-diff="bizarre">BIZARRE</button>
+            </div>
+            <button type="button" id="startFightBtn" class="fight-btn main-fight-btn">
+              ⚔️ START STAND BATTLE!
+            </button>
+          </div>
+          <div class="hidden" id="opponentRow"><div id="opponentPills"></div></div>
+          <div class="controls-legend hidden" id="controlsLegend"></div>
+        </div>
+
+        <!-- Right Panel: Part-Filtered 34-Character Anime Roster -->
+        <div class="menu-right">
+          <div class="roster-toolbar">
+            <div class="pick-indicator" id="pickIndicator">PICKING: <b>PLAYER 1</b></div>
+            <input type="text" id="rosterSearch" class="roster-search" placeholder="🔍 Search 68..." autocomplete="off" />
+            <div class="pill-group part-tabs" id="partFilter">
+              <button type="button" class="pill active" data-part="all">ALL</button>
+              <button type="button" class="pill" data-part="12">P1-2</button>
+              <button type="button" class="pill" data-part="3">P3</button>
+              <button type="button" class="pill" data-part="4">P4</button>
+              <button type="button" class="pill" data-part="5">P5</button>
+              <button type="button" class="pill" data-part="6">P6</button>
+            </div>
+          </div>
+          <div id="rosterGrid" class="roster-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BATTLE SCREEN (FULL-SCREEN LANDSCAPE ARENA) -->
+    <section id="battleScreen" class="screen battle-screen hidden">
+      <!-- Fullscreen 3D Arena Canvas + Comic FX Overlay -->
+      <div class="arena-wrap">
+        <canvas id="threeCanvas"></canvas>
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Slim Floating Top HUD with Real Anime Avatars -->
+        <div class="hud">
+          <div class="fighter-hud p1">
+            <div class="hud-row-avatar">
+              <div class="hud-avatar p1-av"><img id="p1Avatar" alt="P1" /></div>
+              <div class="hud-bars">
+                <div class="hud-top">
+                  <span id="p1Name" class="hud-name">JOTARO</span>
+                  <div id="p1Rounds" class="round-pips"></div>
+                </div>
+                <div class="bar-wrap hp-wrap" id="p1HpWrap">
+                  <div id="p1HpLag" class="bar-fill hp-lag"></div>
+                  <div id="p1Hp" class="bar-fill hp-fill"></div>
+                </div>
+                <div class="bar-wrap stand-wrap">
+                  <div id="p1Stand" class="bar-fill stand-fill"></div>
+                  <span class="stand-label" id="p1StandLabel">STAND 0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="center-hud">
+            <div id="timerDisplay" class="timer">99</div>
+            <div id="stageBadge" class="stage-badge">ROUND 1</div>
+            <div class="hud-mini-btns">
+              <button type="button" id="movesBtn" class="mini-btn" title="Move List & Pause">?</button>
+              <button type="button" id="bgmBtn" class="mini-btn" title="Toggle Battle Music">🎵</button>
+              <button type="button" id="toggle3dBtn" class="mini-btn" title="Toggle 3D / 2D">3D</button>
+              <button type="button" id="fullscreenHudBtn" class="mini-btn" title="Fullscreen">⛶</button>
+              <button type="button" id="muteBtn" class="mini-btn" title="Toggle SFX">🔊</button>
+              <button type="button" id="backMenuBtn" class="mini-btn" title="Menu">☰</button>
+            </div>
+          </div>
+
+          <div class="fighter-hud p2">
+            <div class="hud-row-avatar p2-row">
+              <div class="hud-bars">
+                <div class="hud-top">
+                  <div id="p2Rounds" class="round-pips"></div>
+                  <span id="p2Name" class="hud-name">DIO</span>
+                </div>
+                <div class="bar-wrap hp-wrap" id="p2HpWrap">
+                  <div id="p2HpLag" class="bar-fill hp-lag"></div>
+                  <div id="p2Hp" class="bar-fill hp-fill p2-hp"></div>
+                </div>
+                <div class="bar-wrap stand-wrap">
+                  <div id="p2Stand" class="bar-fill stand-fill"></div>
+                  <span class="stand-label" id="p2StandLabel">STAND 0%</span>
+                </div>
+              </div>
+              <div class="hud-avatar p2-av"><img id="p2Avatar" alt="P2" /></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Practice Mode Pro Training Bar (Hidden outside Practice Mode) -->
+        <div id="practiceBar" class="practice-bar hidden">
+          <span class="prac-stat">COMBO DMG: <b id="pracComboDmg">0</b></span>
+          <span class="prac-stat">BEST: <b id="pracMaxCombo">0</b> HITS</span>
+          <button type="button" id="pracMaxMeterBtn" class="prac-btn">⚡ MAX METER</button>
+          <button type="button" id="pracLowHpBtn" class="prac-btn">💀 FINISHER HP</button>
+          <button type="button" id="pracResetBtn" class="prac-btn">🔄 RESET</button>
+        </div>
+
+        <!-- Pre-Fight Anime Intro Banter Bar -->
+        <div id="introBanterBar" class="intro-banter-bar hidden">
+          <span id="banterP1" class="banter-line b-p1"></span>
+          <span class="banter-vs">⚡</span>
+          <span id="banterP2" class="banter-line b-p2"></span>
+        </div>
+
+        <!-- Move List & Pause Modal -->
+        <div id="movesModal" class="result-modal hidden">
+          <div class="moves-card">
+            <div class="moves-head">
+              <img id="movesPortrait" class="moves-portrait" alt="" />
+              <div>
+                <h3 id="movesCharTitle">JOTARO · STAR PLATINUM</h3>
+                <div class="moves-sub">Master every unique technique!</div>
+              </div>
+              <button type="button" id="closeMovesBtn" class="mini-btn">✕</button>
+            </div>
+            <div id="movesBody" class="moves-body"></div>
+          </div>
+        </div>
+
+        <!-- Anime Cut-In Flash (User + Real Stand Side-by-Side!) -->
+        <div id="cutinBanner" class="cutin-banner hidden">
+          <img id="cutinImg" class="cutin-img" alt="" />
+          <img id="cutinStandImg" class="cutin-img cutin-stand-img hidden" alt="" />
+          <div class="cutin-text">
+            <div id="cutinStand" class="cutin-stand">STAR PLATINUM</div>
+            <div id="cutinTitle" class="cutin-title">THE WORLD!</div>
+          </div>
+        </div>
+
+        <!-- Dramatic Overlay Banner -->
+        <div id="bannerOverlay" class="banner-overlay hidden">
+          <div id="bannerSub" class="banner-sub">ゴゴゴゴ</div>
+          <div id="bannerMain" class="banner-main">FIGHT!</div>
+        </div>
+
+        <!-- FULL-SCREEN ANIMATED MULTI-PANEL ANIME CUTSCENE ENGINE -->
+        <div id="vnCutsceneOverlay" class="vn-overlay hidden">
+          <div id="vnStageCamera" class="vn-stage-camera">
+            <img id="vnBg" class="vn-bg" alt="" />
+            <img id="vnCgImg" class="vn-cg-img hidden" alt="" />
+
+            <!-- Large Full-Body Anime Characters Standing & Animated! -->
+            <div id="vnActors" class="vn-actors">
+              <div id="vnHeroWrap" class="vn-actor left-actor">
+                <img id="vnHeroStand" class="vn-stand-img hidden" alt="" />
+                <img id="vnHeroImg" class="vn-char-img" alt="" />
+              </div>
+              <div id="vnEnemyWrap" class="vn-actor right-actor">
+                <img id="vnEnemyStand" class="vn-stand-img hidden" alt="" />
+                <img id="vnEnemyImg" class="vn-char-img" alt="" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time 60fps Anime Speed-Lines, Impact Shocks & Katakana Canvas! -->
+          <canvas id="vnFxCanvas" class="vn-fx-canvas"></canvas>
+
+          <!-- Cinematic Anime Letterbox Bars -->
+          <div class="vn-letterbox top"></div>
+          <div class="vn-letterbox bottom"></div>
+
+          <!-- Iconic JoJo Episode Ending Stamp (slides in on Defeat Finale!) -->
+          <div id="vnTbcStamp" class="vn-tbc-stamp hidden">To Be Continued ➔</div>
+
+          <!-- Chapter & Scene Header -->
+          <div class="vn-topbar">
+            <div>
+              <div id="vnChMeta" class="vn-ch-meta">CHAPTER 1 · TOKYO</div>
+              <div id="vnChTitle" class="vn-ch-title">Prison Cell Awakening</div>
+            </div>
+            <div class="vn-top-controls">
+              <span id="vnLineCounter" class="vn-line-counter">1/4</span>
+              <button type="button" id="vnPrevBtn" class="sec-btn vn-skip-btn" title="Previous line">◀</button>
+              <button type="button" id="vnAutoBtn" class="sec-btn vn-skip-btn" title="Auto-play like an anime episode">AUTO ▶</button>
+              <button type="button" id="vnSkipBtn" class="sec-btn vn-skip-btn">SKIP ⏭</button>
+            </div>
+          </div>
+
+          <!-- Classic Bottom RPG / Anime Dialogue Box! -->
+          <div id="vnDialogueBox" class="vn-dialogue-box" role="button" tabindex="0">
+            <div id="vnSpeakerTag" class="vn-speaker-tag">JOTARO</div>
+            <p id="vnDialogueText" class="vn-dialogue-text"></p>
+            <div class="vn-next-hint" id="vnNextHint">TAP TO CONTINUE ▸</div>
+          </div>
+        </div>
+
+        <!-- Match Result Modal -->
+        <div id="resultModal" class="result-modal hidden">
+          <div class="tbc-arrow">To Be Continued ➔</div>
+          <div id="finisherBadge" class="finisher-badge hidden">💀 DRAMATIC FINISH</div>
+          <h2 id="resultTitle">JOTARO WINS!</h2>
+          <p id="resultSub">Star Platinum dominates the arena!</p>
+          <div id="resultStats" class="result-stats"></div>
+          <div class="result-btns">
+            <button type="button" id="rematchBtn" class="fight-btn small">⚔️ REMATCH</button>
+            <button type="button" id="nextStageBtn" class="fight-btn small gold hidden">➔ NEXT RIVAL</button>
+            <button type="button" id="resultMenuBtn" class="sec-btn">CHARACTER SELECT</button>
+          </div>
+        </div>
+
+        <!-- 1P JJS-Style Arcade Overlay Controls (Joystick + 4-Move JJS Hotbar + M1/Block/R/G) -->
+        <div class="touch-overlay jjs-overlay" id="touchControls">
+          <div class="pad-cluster left-cluster">
+            <div class="joystick" data-player="1" aria-label="Movement Joystick">
+              <span class="joy-dir joy-up">▲</span>
+              <span class="joy-dir joy-down">▼</span>
+              <span class="joy-dir joy-left">◀</span>
+              <span class="joy-dir joy-right">▶</span>
+              <div class="joy-knob"></div>
+            </div>
+          </div>
+
+          <!-- Roblox JJS-Style 4-Attack Numbered Skill Hotbar with Live Cooldowns! -->
+          <div class="pad-cluster jjs-hotbar">
+            <button type="button" class="ctrl-btn jjs-slot" id="btnMove1" data-player="1" data-key="heavy">
+              <span class="slot-num">1</span>
+              <span class="slot-name" id="nameMove1">SKILL 1</span>
+              <span class="slot-cd hidden" id="cdMove1"></span>
+            </button>
+            <button type="button" class="ctrl-btn jjs-slot" id="btnMove2" data-player="1" data-key="skill2">
+              <span class="slot-num">2</span>
+              <span class="slot-name" id="nameMove2">SKILL 2</span>
+              <span class="slot-cd hidden" id="cdMove2"></span>
+            </button>
+            <button type="button" class="ctrl-btn jjs-slot" id="btnMove3" data-player="1" data-key="special">
+              <span class="slot-num">3</span>
+              <span class="slot-name" id="nameMove3">SKILL 3</span>
+              <span class="slot-cd hidden" id="cdMove3"></span>
+            </button>
+            <button type="button" class="ctrl-btn jjs-slot" id="btnMove4" data-player="1" data-key="skill4">
+              <span class="slot-num">4</span>
+              <span class="slot-name" id="nameMove4">SKILL 4</span>
+              <span class="slot-cd hidden" id="cdMove4"></span>
+            </button>
+          </div>
+
+          <div class="pad-cluster right-cluster jjs-right">
+            <div class="action-row">
+              <button type="button" class="ctrl-btn act-light" data-player="1" data-key="light">M1 PUNCH</button>
+              <button type="button" class="ctrl-btn act-block" id="btnBlockEvade" data-player="1" data-key="block">BLOCK</button>
+            </div>
+            <div class="action-row">
+              <button type="button" class="ctrl-btn act-stand" id="btnStandToggle" data-player="1" data-key="standToggle">👻 R:STAND</button>
+              <button type="button" class="ctrl-btn act-ult" id="btnUlt" data-player="1" data-key="ult">★ G:ULT</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2P Landscape Side-by-Side JJS 4-Move Overlay Controls -->
+        <div class="touch-overlay two-player-overlay hidden" id="p2TouchControls">
+          <!-- Player 1 Side (Bottom-Left) -->
+          <div class="p2-side p1-side">
+            <span class="side-badge p1-badge">P1</span>
+            <div class="p2-stick-layout">
+              <div class="joystick joy-sm" data-player="1" aria-label="P1 Joystick">
+                <span class="joy-dir joy-up">▲</span>
+                <span class="joy-dir joy-left">◀</span>
+                <span class="joy-dir joy-right">▶</span>
+                <div class="joy-knob"></div>
+              </div>
+              <div class="p2-btn-stack">
+                <div class="p2-act-row four-col">
+                  <button type="button" class="ctrl-btn jjs-mini" id="btnP1M1" data-player="1" data-key="heavy">1</button>
+                  <button type="button" class="ctrl-btn jjs-mini" id="btnP1M2" data-player="1" data-key="skill2">2</button>
+                  <button type="button" class="ctrl-btn jjs-mini" id="btnP1M3" data-player="1" data-key="special">3</button>
+                  <button type="button" class="ctrl-btn jjs-mini" id="btnP1M4" data-player="1" data-key="skill4">4</button>
+                </div>
+                <div class="p2-act-row four-col">
+                  <button type="button" class="ctrl-btn act-light mini-act" data-player="1" data-key="light">M1</button>
+                  <button type="button" class="ctrl-btn act-block mini-act" data-player="1" data-key="block">BLK</button>
+                  <button type="button" class="ctrl-btn act-stand mini-act" id="btnP1Stand2P" data-player="1" data-key="standToggle">👻</button>
+                  <button type="button" class="ctrl-btn act-ult mini-act" id="btnP1Ult2P" data-player="1" data-key="ult">★ULT</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Player 2 Side (Bottom-Right) -->
+          <div class="p2-side p2-side-right">
+            <span class="side-badge p2-badge">P2</span>
+            <div class="p2-stick-layout">
+              <div class="p2-btn-stack">
+                <div class="p2-act-row four-col">
+                  <button type="button" class="ctrl-btn jjs-mini" id="btnP2M4" data-player="2" data-key="skill4">4</button>
+                  <button type="button" class="ctrl-btn jjs-mini" id="btnP2M3" data-player="2" data-key="special">3</button>
+                  <button type="button" class="ctrl-btn jjs-mini" id="btnP2M2" data-player="2" data-key="skill2">2</button>
+                  <button type="button" class="ctrl-btn jjs-mini" id="btnP2M1" data-player="2" data-key="heavy">1</button>
+                </div>
+                <div class="p2-act-row four-col">
+                  <button type="button" class="ctrl-btn act-ult mini-act" id="btnP2Ult" data-player="2" data-key="ult">★ULT</button>
+                  <button type="button" class="ctrl-btn act-stand mini-act" id="btnP2Stand2P" data-player="2" data-key="standToggle">👻</button>
+                  <button type="button" class="ctrl-btn act-block mini-act" data-player="2" data-key="block">BLK</button>
+                  <button type="button" class="ctrl-btn act-light mini-act" data-player="2" data-key="light">M1</button>
+                </div>
+              </div>
+              <div class="joystick joy-sm" data-player="2" aria-label="P2 Joystick">
+                <span class="joy-dir joy-up">▲</span>
+                <span class="joy-dir joy-left">◀</span>
+                <span class="joy-dir joy-right">▶</span>
+                <div class="joy-knob"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="sprites.js?v=49"></script>
+  <script src="finishers.js?v=51"></script>
+  <script src="story.js?v=43"></script>
+  <script src="renderer3d.js?v=49"></script>
+  <script src="game.js?v=49"></script>
+</body>
+</html>
