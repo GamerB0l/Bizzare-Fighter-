@@ -2244,8 +2244,12 @@
   // Static hosts (e.g. GitHub Pages) have no /api server: progress stays in
   // localStorage and online rooms need server.js running on a Node host.
   const IS_STATIC_HOST = /(^|\.)github\.io$/i.test(location.hostname);
-  const STATIC_ROOM_MSG =
-    "Online rooms need the game server (server.js) running — this static site can't host rooms. Local Play and Story work here!";
+  // GitHub Pages is static, so room requests go to the deployed server.js.
+  // Progress stays local-only on the static host (guarded by IS_STATIC_HOST).
+  const API_BASE = IS_STATIC_HOST ? "https://jojo-stand-fighter.onrender.com" : "";
+  function apiUrl(path) { return API_BASE + path; }
+  const SERVER_OFFLINE_MSG =
+    "Online server is asleep or offline — wait a bit and tap CREATE again. Local Play and Story work here!";
   let profile = { wins: 0, streak: 0, bestStreak: 0, finishersSeen: [] };
   try {
     const raw = localStorage.getItem(PROFILE_KEY);
@@ -7554,7 +7558,7 @@
       bannerMain: bannerMain.textContent,
       fx,
     };
-    fetch("/api/room/state", {
+    fetch(apiUrl("/api/room/state"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ code: net.code, state }),
@@ -7642,7 +7646,7 @@
     net.lastP2Payload = sig;
     clearPressed();
 
-    fetch("/api/room/input", {
+    fetch(apiUrl("/api/room/input"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ code: net.code, ...payloadObj }),
@@ -7657,7 +7661,7 @@
       net.es = null;
     }
     if (notifyServer && net.code) {
-      fetch("/api/room/leave", {
+      fetch(apiUrl("/api/room/leave"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ code: net.code, player: net.role }),
@@ -7724,7 +7728,7 @@
 
     // 1. Primary EventSource (SSE) Connection
     try {
-      const es = new EventSource(`/api/room/events?code=${encodeURIComponent(code)}&player=${role}`);
+      const es = new EventSource(apiUrl(`/api/room/events?code=${encodeURIComponent(code)}&player=${role}`));
       net.es = es;
       for (const evtName of ["start", "p2_input", "state", "rematch", "taunt", "peer_left"]) {
         es.addEventListener(evtName, (e) => {
@@ -7742,7 +7746,7 @@
       if (!net.active || isPolling || !net.code) return;
       isPolling = true;
       try {
-        const res = await fetch(`/api/room/poll?code=${encodeURIComponent(net.code)}&player=${net.role}`, { cache: "no-store" });
+        const res = await fetch(apiUrl(`/api/room/poll?code=${encodeURIComponent(net.code)}&player=${net.role}`), { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
           for (const msg of (data.messages || [])) {
@@ -11051,13 +11055,8 @@
 
   async function refreshOpenRooms() {
     if (!openRoomsList) return;
-    if (IS_STATIC_HOST) {
-      openRoomsList.innerHTML =
-        '<span class="open-rooms-empty">Online rooms need the game server (server.js) — this static site can\'t host rooms.</span>';
-      return;
-    }
     try {
-      const res = await fetch("/api/rooms", { cache: "no-store" });
+      const res = await fetch(apiUrl("/api/rooms"), { cache: "no-store" });
       if (!res.ok) return;
       const data = await res.json();
       const list = Array.isArray(data.rooms) ? data.rooms : [];
@@ -11079,7 +11078,8 @@
         openRoomsList.appendChild(btn);
       }
     } catch {
-      /* ignore transient fetch error */
+      openRoomsList.innerHTML =
+        '<span class="open-rooms-empty">Online server is asleep or offline — tap refresh in a bit.</span>';
     }
   }
 
@@ -11093,13 +11093,8 @@
     roomStatusBox.classList.remove("hidden");
     roomStatusText.textContent = "Creating room...";
     roomCodeDisplay.textContent = "....";
-    if (IS_STATIC_HOST) {
-      roomStatusText.textContent = STATIC_ROOM_MSG;
-      roomCodeDisplay.textContent = "----";
-      return;
-    }
     try {
-      const res = await fetch("/api/room/create", {
+      const res = await fetch(apiUrl("/api/room/create"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -11115,7 +11110,7 @@
       connectRoomSSE(data.code, 1);
       refreshOpenRooms();
     } catch (err) {
-      roomStatusText.textContent = err.message;
+      roomStatusText.textContent = /fetch|network/i.test(err.message || "") ? SERVER_OFFLINE_MSG : err.message;
     }
   });
 
@@ -11132,12 +11127,8 @@
     roomStatusBox.classList.remove("hidden");
     roomStatusText.textContent = `Joining ${code}...`;
     roomCodeDisplay.textContent = code;
-    if (IS_STATIC_HOST) {
-      roomStatusText.textContent = STATIC_ROOM_MSG;
-      return;
-    }
     try {
-      const res = await fetch("/api/room/join", {
+      const res = await fetch(apiUrl("/api/room/join"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ code, charId: resolveFighterId(selectedPlayer) }),
@@ -11152,7 +11143,7 @@
       connectRoomSSE(data.code, 2);
       startNewMatch();
     } catch (err) {
-      roomStatusText.textContent = err.message;
+      roomStatusText.textContent = /fetch|network/i.test(err.message || "") ? SERVER_OFFLINE_MSG : err.message;
     }
   });
 
@@ -11391,7 +11382,7 @@
 
   rematchBtn.addEventListener("click", () => {
     if (gameMode === "online" && net.active) {
-      fetch("/api/room/rematch", {
+      fetch(apiUrl("/api/room/rematch"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ code: net.code, player: net.role }),
@@ -11428,7 +11419,7 @@
   // Expose roster metadata & online taunt helper for dedicated Multiplayer Website
   window.JOJO_SEND_TAUNT = (text) => {
     if (!net.active || !net.code) return;
-    fetch("/api/room/taunt", {
+    fetch(apiUrl("/api/room/taunt"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ code: net.code, player: net.role, text }),

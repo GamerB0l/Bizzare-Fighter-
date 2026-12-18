@@ -34,10 +34,18 @@ function generateRoomCode() {
   return String(Date.now()).slice(-4);
 }
 
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Allow-Private-Network": "true",
+};
+
 function sendJson(res, status, data) {
   res.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store",
+    ...CORS_HEADERS,
   });
   res.end(JSON.stringify(data));
 }
@@ -96,6 +104,10 @@ setInterval(() => {
 }, 20000);
 
 async function handleApi(req, res, parsedUrl) {
+  if (req.method === "OPTIONS") {
+    res.writeHead(204, { ...CORS_HEADERS, "Cache-Control": "no-store" });
+    return res.end();
+  }
   const pathname = parsedUrl.pathname;
 
   // Persistent Server-Side Story & Profile Progress (survives iframe localStorage clears!)
@@ -218,6 +230,7 @@ async function handleApi(req, res, parsedUrl) {
       "Cache-Control": "no-cache, no-transform",
       Connection: "keep-alive",
       "X-Accel-Buffering": "no",
+      ...CORS_HEADERS,
     });
     res.write("\n");
 
