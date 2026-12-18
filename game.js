@@ -2094,6 +2094,18 @@
   const ctx = canvas.getContext("2d");
   const renderer3d = window.JoJo3DRenderer ? new window.JoJo3DRenderer(threeCanvas) : null;
   let use3D = Boolean(renderer3d && renderer3d.enabled);
+  // Phones can lose the WebGL context under GPU/memory pressure. Without this,
+  // Three.js leaves a permanently black 3D canvas. Fall back to the 2D renderer
+  // (same fight, same HUD) instead of a black screen.
+  if (threeCanvas) {
+    threeCanvas.addEventListener("webglcontextlost", (e) => {
+      e.preventDefault();
+      console.warn("3D WebGL context lost - falling back to 2D");
+      if (renderer3d) renderer3d.enabled = false;
+      use3D = false;
+      if (toggle3dBtn) toggle3dBtn.textContent = "2D";
+    });
+  }
 
   const p1AvatarEl = document.getElementById("p1Avatar");
   const p2AvatarEl = document.getElementById("p2Avatar");
@@ -2803,7 +2815,13 @@
   }
 
   function startNewMatch() {
-    sfx.ensure();
+    // Show the battle screen FIRST, before any setup that could throw on a
+    // phone. Hiding the menu/hub before this point could leave every screen
+    // hidden at once (plain dark app background = "complete black screen").
+    menuScreen.classList.add("hidden");
+    battleScreen.classList.remove("hidden");
+    resultModal.classList.add("hidden");
+    try { sfx.ensure(); } catch (e) { console.warn("audio init skipped", e); }
     activeP1Char = resolveFighterId(selectedPlayer);
     if (gameMode === "story" && activeStoryChapter) {
       activeP1Char = activeStoryChapter.hero;
@@ -2825,10 +2843,6 @@
       activeP2Char = resolveFighterId(selectedOpponent, gameMode === "2p" ? null : activeP1Char);
     }
 
-    menuScreen.classList.add("hidden");
-    battleScreen.classList.remove("hidden");
-    resultModal.classList.add("hidden");
-
     const is2P = gameMode === "2p";
     battleScreen.classList.toggle("mode-2p", is2P);
     touchControls.classList.toggle("hidden", is2P);
@@ -2836,8 +2850,9 @@
     inputs[1] = makeBlankInput();
     inputs[2] = makeBlankInput();
     clearPressed();
+    syncOrientationLayout();
     resizeCanvas();
-    requestAnimationFrame(resizeCanvas);
+    requestAnimationFrame(() => { syncOrientationLayout(); resizeCanvas(); });
 
     isPaused = false;
     movesModal.classList.add("hidden");
@@ -7732,7 +7747,12 @@
       net.es = es;
       for (const evtName of ["start", "p2_input", "state", "rematch", "taunt", "peer_left"]) {
         es.addEventListener(evtName, (e) => {
-          try { handleRoomMessage(evtName, JSON.parse(e.data)); } catch {}
+          try { handleRoomMessage(evtName, JSON.parse(e.data)); } catch (err) {
+            console.error("room event failed", evtName, err);
+            if (evtName === "start" && battleScreen.classList.contains("hidden")) {
+              roomStatusText.textContent = "Could not start the match - tap CREATE ROOM again.";
+            }
+          }
         });
       }
     } catch {
@@ -10182,18 +10202,31 @@
   }
 
   function gameLoop(now) {
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
-    lastTime = now;
-    updateGame(dt);
-    render();
-    if (vnState.active) renderVnFx(dt);
+    // Schedule the next frame FIRST: if update/render throws on a phone GPU,
+    // the loop must not die and freeze on a black canvas.
     animFrameId = requestAnimationFrame(gameLoop);
+    try {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      updateGame(dt);
+      render();
+      if (vnState.active) renderVnFx(dt);
+    } catch (err) {
+      if (!gameLoop._errLogged) { gameLoop._errLogged = true; console.error("game loop error (continuing in 2D if 3D failed)", err); }
+      if (use3D) { use3D = false; if (renderer3d) renderer3d.enabled = false; if (toggle3dBtn) toggle3dBtn.textContent = "2D"; }
+    }
   }
 
   function syncOrientationLayout() {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    if (vh > vw) {
+    // On Android Chrome the visual viewport is the part actually visible
+    // (toolbar/keyboard change it); innerWidth/Height can be transiently
+    // wrong or even 0 during rotation, which used to leave the app unsized.
+    const vv = window.visualViewport;
+    const vw = vv ? Math.round(vv.width) : window.innerWidth;
+    const vh = vv ? Math.round(vv.height) : window.innerHeight;
+    if (!vw || !vh) return; // keep last good layout through transient 0-size events
+    const portrait = window.matchMedia("(orientation: portrait)").matches;
+    if (portrait) {
       // Portrait viewport -> force crisp centered 90deg landscape
       appEl.style.width = vh + "px";
       appEl.style.height = vw + "px";
@@ -10229,7 +10262,13 @@
   }
 
   window.addEventListener("resize", syncOrientationLayout);
-  window.addEventListener("orientationchange", () => setTimeout(syncOrientationLayout, 80));
+  window.addEventListener("orientationchange", () => {
+    syncOrientationLayout();
+    setTimeout(syncOrientationLayout, 120);
+    setTimeout(syncOrientationLayout, 400);
+    setTimeout(syncOrientationLayout, 800);
+  });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", syncOrientationLayout);
   if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
     new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
   }
