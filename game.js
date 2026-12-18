@@ -2466,6 +2466,31 @@
   let arcadeQueue = [];
   let arcadeStageIdx = 0;
 
+  // ===== HUB NAVIGATION (bound early on purpose) =====
+  // The home hub is static HTML, so it renders even if a later init step in
+  // this ~11k-line script throws on a phone (GPU/audio/WebView quirks).
+  // Binding these handlers here - right after every declaration they need
+  // (DOM refs, sfx, selected fighters/stage, gameMode) and long before the
+  // heavy battle/input/net setup - means a later init failure can no longer
+  // leave the visible home screen with dead buttons. openSubMenu,
+  // renderMenu and startNewMatch are function declarations (hoisted), and
+  // click handlers only fire after this script task finishes, so every
+  // const/let they touch is initialized by tap time.
+  hubPlayBtn.addEventListener("click", () => openSubMenu("vs"));
+  hubStoryBtn.addEventListener("click", () => openSubMenu("story"));
+  hubRoomBtn.addEventListener("click", () => openSubMenu("online"));
+  if (hubQuickFightBtn) {
+    hubQuickFightBtn.addEventListener("click", () => {
+      try { sfx.ensure(); } catch (e) { console.warn("audio init skipped", e); }
+      gameMode = "vs";
+      selectedPlayer = "random";
+      selectedOpponent = "random";
+      selectedStage = STAGE_ORDER[Math.floor(Math.random() * STAGE_ORDER.length)];
+      homeHubScreen.classList.add("hidden");
+      startNewMatch();
+    });
+  }
+
   let match = null;
   let animFrameId = null;
   let lastTime = 0;
@@ -11043,7 +11068,9 @@
 
   // ===== BRAND-NEW MAIN HOME HUB NAVIGATION (PLAY / STORY MODE / ROOM) =====
   function openSubMenu(mode) {
-    sfx.ensure();
+    // Audio init must never swallow the tap: if creating/resuming an
+    // AudioContext throws (some phone browsers/WebViews), navigation still runs.
+    try { sfx.ensure(); } catch (e) { console.warn("audio init skipped", e); }
     gameMode = mode;
     homeHubScreen.classList.add("hidden");
     battleScreen.classList.add("hidden");
@@ -11054,20 +11081,8 @@
     renderMenu();
   }
 
-  hubPlayBtn.addEventListener("click", () => openSubMenu("vs"));
-  hubStoryBtn.addEventListener("click", () => openSubMenu("story"));
-  hubRoomBtn.addEventListener("click", () => openSubMenu("online"));
-  if (hubQuickFightBtn) {
-    hubQuickFightBtn.addEventListener("click", () => {
-      sfx.ensure();
-      gameMode = "vs";
-      selectedPlayer = "random";
-      selectedOpponent = "random";
-      selectedStage = STAGE_ORDER[Math.floor(Math.random() * STAGE_ORDER.length)];
-      homeHubScreen.classList.add("hidden");
-      startNewMatch();
-    });
-  }
+  // Hub button handlers are registered early (right after the gameMode
+  // declaration below the roster data); see that note. Nothing to bind here.
   if (rosterSearchEl) {
     rosterSearchEl.addEventListener("input", () => {
       rosterSearchQuery = rosterSearchEl.value || "";
