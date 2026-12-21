@@ -89,7 +89,8 @@
           alpha: false,
           powerPreference: "high-performance",
         });
-        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        const initialDprCap = window.matchMedia && window.matchMedia("(pointer: coarse)").matches ? 1.5 : 2;
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, initialDprCap));
         this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
         this.renderer.toneMappingExposure = 1.1;
 

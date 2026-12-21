@@ -2355,6 +2355,12 @@
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
   const renderer3d = window.JoJo3DRenderer ? new window.JoJo3DRenderer(threeCanvas) : null;
+  const PERF_DPR_INITIAL = window.matchMedia && window.matchMedia("(pointer: coarse)").matches ? 1.5 : 2;
+  let perfDprCap = PERF_DPR_INITIAL;
+  let perfFrameWindowStart = 0;
+  let perfFrameCount = 0;
+  let perfFrameAccumMs = 0;
+  let hudCacheKey = "";
   let use3D = Boolean(renderer3d && renderer3d.enabled);
   // Phones can lose the WebGL context under GPU/memory pressure. Without this,
   // Three.js leaves a permanently black 3D canvas. Fall back to the 2D renderer
@@ -3149,6 +3155,11 @@
     inputs[1] = makeBlankInput();
     inputs[2] = makeBlankInput();
     clearPressed();
+    perfDprCap = PERF_DPR_INITIAL;
+    perfFrameWindowStart = 0;
+    perfFrameCount = 0;
+    perfFrameAccumMs = 0;
+    hudCacheKey = "";
     syncOrientationLayout();
     resizeCanvas();
     requestAnimationFrame(() => { syncOrientationLayout(); resizeCanvas(); });
@@ -3508,6 +3519,46 @@
   }
 
   function updateHud() {
+    if (!match || !match.p1 || !match.p2) return;
+    // Change-only guard: updateHudInner rewrites HP/stand bars, slot labels,
+    // cooldown text, timer and button states. Writing identical DOM values
+    // every animation frame forces layout/style work on phones, so skip the
+    // whole write pass when every displayed value is unchanged (cooldown
+    // text still refreshes at its displayed 0.1s / 1s granularity).
+    const _p1Pct = Math.max(0, (match.p1.hp / match.p1.maxHp) * 100);
+    const _p2Pct = Math.max(0, (match.p2.hp / match.p2.maxHp) * 100);
+    const _s1 = Math.floor(match.p1.stand);
+    const _s2 = Math.floor(match.p2.stand);
+    const _isGuest = gameMode === "online" && net.role === 2;
+    const _my = _isGuest ? match.p2 : match.p1;
+    const _myCds = _my.cds || [0, 0, 0, 0];
+    const _cdKey = (v) => (v > 0.05 ? (+v).toFixed(1) : "0");
+    const _hasBomb = _my.cfg.id === "kira" && Array.isArray(match.projectiles) && match.projectiles.some((p) => p.owner === _my.side && (p.kind === "bombcoin" || p.kind === "bubble"));
+    const _inDream = _my.cfg.id === "death13" && !!(match.dreamDomain && match.dreamDomain.owner === _my.side && match.dreamDomain.timer > 0);
+    const _p1Fin = canTriggerManualFinisher(match.p1, match.p2);
+    const _p2Fin = canTriggerManualFinisher(match.p2, match.p1);
+    let _key = [
+      match.p1.cfg.id, match.p2.cfg.id, gameMode, _isGuest ? "g" : "h",
+      Math.round(_p1Pct * 10), Math.round(_p2Pct * 10), _s1, _s2, Math.ceil(match.timer),
+      _p1Fin ? 1 : 0, _p2Fin ? 1 : 0,
+      _my.standOn ? 1 : 0, (_my.cfg.id === "kars" && (_my.karsUltTimer || 0) > 0) ? 1 : 0, (_my.karsUltTimer || 0) > 0 ? 1 : 0,
+      _hasBomb ? 1 : 0, _inDream ? 1 : 0,
+      _my.state === "hitstun" && _my.evasiveCd <= 0 ? "EVADE" : "BLOCK",
+      _my.cfg.skill1Label || "", _my.cfg.skill2Label || "",
+      _cdKey(_myCds[0]), _cdKey(_myCds[1]), _cdKey(_myCds[2]), _cdKey(_myCds[3]),
+    ].join("|");
+    if (gameMode === "2p") {
+      const _c1 = match.p1.cds || [0, 0, 0, 0];
+      const _c2 = match.p2.cds || [0, 0, 0, 0];
+      const _cd2 = (v) => (v > 0.05 ? Math.ceil(v) : 0);
+      _key += "|" + [match.p1.standOn ? 1 : 0, match.p2.standOn ? 1 : 0, _cd2(_c1[0]), _cd2(_c1[1]), _cd2(_c1[2]), _cd2(_c1[3]), _cd2(_c2[0]), _cd2(_c2[1]), _cd2(_c2[2]), _cd2(_c2[3])].join(",");
+    }
+    if (_key === hudCacheKey) return;
+    hudCacheKey = _key;
+    updateHudInner();
+  }
+
+  function updateHudInner() {
     if (!match || !match.p1 || !match.p2) return;
     const p1Pct = Math.max(0, (match.p1.hp / match.p1.maxHp) * 100);
     const p2Pct = Math.max(0, (match.p2.hp / match.p2.maxHp) * 100);
@@ -10533,11 +10584,17 @@
       ctx.fillRect(0, ch - barH, cw, barH);
     }
 
-    // Subtle Cinematic Vignette
-    const vig = ctx.createRadialGradient(cw * 0.5, ch * 0.5, cw * 0.25, cw * 0.5, ch * 0.5, cw * 0.72);
-    vig.addColorStop(0, "rgba(0,0,0,0)");
-    vig.addColorStop(1, "rgba(4,2,10,0.42)");
-    ctx.fillStyle = vig;
+    // Subtle Cinematic Vignette (cached per canvas size: building a fresh
+    // full-screen gradient every frame is pure overhead on phones)
+    const vigKey = cw + "x" + ch;
+    if (!render._vig || render._vigKey !== vigKey) {
+      const vig = ctx.createRadialGradient(cw * 0.5, ch * 0.5, cw * 0.25, cw * 0.5, ch * 0.5, cw * 0.72);
+      vig.addColorStop(0, "rgba(0,0,0,0)");
+      vig.addColorStop(1, "rgba(4,2,10,0.42)");
+      render._vig = vig;
+      render._vigKey = vigKey;
+    }
+    ctx.fillStyle = render._vig;
     ctx.fillRect(0, 0, cw, ch);
   }
 
@@ -10546,8 +10603,25 @@
     // the loop must not die and freeze on a black canvas.
     animFrameId = requestAnimationFrame(gameLoop);
     try {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      const rawMs = lastTime ? Math.max(0, now - lastTime) : 16.7;
+      const dt = Math.min(0.05, rawMs / 1000);
       lastTime = now;
+      // Adaptive resolution: if frames stay slow over a 1.2s window, step the
+      // render pixel ratio down (floor 1.0) so mid-range phones keep pace.
+      // Reset to the device's starting cap at the start of every match.
+      if (match) {
+        if (!perfFrameWindowStart) { perfFrameWindowStart = now; perfFrameCount = 0; perfFrameAccumMs = 0; }
+        perfFrameAccumMs += rawMs;
+        perfFrameCount++;
+        if (now - perfFrameWindowStart >= 1200) {
+          const avgMs = perfFrameAccumMs / Math.max(1, perfFrameCount);
+          perfFrameWindowStart = now; perfFrameCount = 0; perfFrameAccumMs = 0;
+          if (avgMs > 27 && perfDprCap > 1) {
+            perfDprCap = Math.max(1, +(perfDprCap - 0.25).toFixed(2));
+            resizeCanvas();
+          }
+        }
+      }
       updateGame(dt);
       render();
       if (vnState.active) renderVnFx(dt);
@@ -10589,10 +10663,11 @@
     const parent = canvas.parentElement;
     const w = parent ? parent.clientWidth : Math.max(window.innerWidth, window.innerHeight);
     const h = parent ? parent.clientHeight : Math.min(window.innerWidth, window.innerHeight);
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, perfDprCap);
     canvas.width = Math.max(320, Math.floor(w * dpr));
     canvas.height = Math.max(200, Math.floor(h * dpr));
     if (renderer3d && renderer3d.enabled) {
+      if (renderer3d.renderer && renderer3d.renderer.setPixelRatio) renderer3d.renderer.setPixelRatio(dpr);
       renderer3d.resize(Math.max(320, w), Math.max(200, h));
     }
     if (vnFxCanvas) {
