@@ -678,6 +678,156 @@
       specialType: "apache_strike",
       ultType: "keicho_ult",
     },
+    abbacchio: {
+      id: "abbacchio",
+      name: "ABBACCHIO",
+      standName: "MOODY BLUES",
+      cry: "REPLAY!",
+      barrageCry: "MOODY BLUES!!",
+      ultName: "MOODY BLUES: INSTANT REPLAY!",
+      winQuote: "I replayed your every move — Moody Blues saw it all.",
+      icon: "🎵",
+      bodyColor: "#4c1d95",
+      accentColor: "#e9d5ff",
+      skinColor: "#f3c7a8",
+      hairColor: "#e5e5e5",
+      standPrimary: "#c084fc",
+      standSecondary: "#38bdf8",
+      speed: 322,
+      power: 1.02,
+      skill1Label: "REPLAY PUNCH",
+      skill2Label: "PAST MIRROR",
+      heavyDesc: "Replay Rush / Past Echo",
+      specialDesc: "Moody Blues Punch Barrage",
+      ultDesc: "Instant Replay Blast",
+      specialType: "barrage",
+      ultType: "zipper_ult",
+    },
+    fugo: {
+      id: "fugo",
+      name: "FUGO",
+      standName: "PURPLE HAZE",
+      cry: "UBASHAA!",
+      barrageCry: "PURPLE HAZE!!",
+      ultName: "PURPLE HAZE: VIRUS OUTBREAK!",
+      winQuote: "My virus is already inside you — Purple Haze wins again!",
+      icon: "🧪",
+      bodyColor: "#3b0764",
+      accentColor: "#22c55e",
+      skinColor: "#c68b59",
+      hairColor: "#111827",
+      standPrimary: "#a855f7",
+      standSecondary: "#22c55e",
+      speed: 338,
+      power: 1.06,
+      skill1Label: "VIRUS CAPSULE",
+      skill2Label: "CAGE BREAK",
+      heavyDesc: "Virus Capsule / Cage Smash",
+      specialDesc: "3-Virus Capsule Volley",
+      ultDesc: "Virus Drain Beam",
+      specialType: "crossfire_special",
+      ultType: "rohan_ult",
+    },
+    risotto: {
+      id: "risotto",
+      name: "RISOTTO",
+      standName: "METALLICA",
+      cry: "METALLICA!",
+      barrageCry: "IRON NEEDLES!!",
+      ultName: "METALLICA: BLOOD IRON STORM!",
+      winQuote: "Your blood's iron is mine now. Metallica extracted your defeat!",
+      icon: "🩸",
+      bodyColor: "#111827",
+      accentColor: "#ef4444",
+      skinColor: "#e8c39e",
+      hairColor: "#7f1d1d",
+      standPrimary: "#94a3b8",
+      standSecondary: "#ef4444",
+      speed: 315,
+      power: 1.1,
+      skill1Label: "IRON NEEDLE",
+      skill2Label: "SCALPEL FLASH",
+      heavyDesc: "Iron Needle Stab / Scalpel Slash",
+      specialDesc: "4-Iron Needle Volley",
+      ultDesc: "Steel Avalanche Blast",
+      specialType: "knives",
+      ultType: "steel_avalanche",
+    },
+    prosciutto: {
+      id: "prosciutto",
+      name: "PROSCIUTTO",
+      standName: "THE GRATEFUL DEAD",
+      cry: "AGE INTO DUST!",
+      barrageCry: "GRATEFUL DEAD!!",
+      ultName: "THE GRATEFUL DEAD: AGING CURSE!",
+      winQuote: "Feel it? Your body is aging by the second — dust to dust!",
+      icon: "⏳",
+      bodyColor: "#713f12",
+      accentColor: "#ec4899",
+      skinColor: "#f3c7a8",
+      hairColor: "#451a03",
+      standPrimary: "#eab308",
+      standSecondary: "#ec4899",
+      speed: 305,
+      power: 1.08,
+      skill1Label: "AGING DUST",
+      skill2Label: "WRINKLE GRIP",
+      heavyDesc: "Aging Touch / Wrinkle Slam",
+      specialDesc: "Flesh Aging Spike",
+      ultDesc: "Aging Sand Blast",
+      specialType: "flesh_spike",
+      ultType: "sand_ult",
+    },
+    ghiaccio: {
+      id: "ghiaccio",
+      name: "GHIACCIO",
+      standName: "WHITE ALBUM",
+      cry: "GENTLY WEEPS!",
+      barrageCry: "WHITE ALBUM!!",
+      ultName: "WHITE ALBUM: ABSOLUTE ZERO!",
+      winQuote: "Gently weeps... nothing moves in absolute zero!",
+      icon: "🧊",
+      bodyColor: "#164e63",
+      accentColor: "#ffffff",
+      skinColor: "#f5d0b5",
+      hairColor: "#0f172a",
+      standPrimary: "#38bdf8",
+      standSecondary: "#ffffff",
+      speed: 348,
+      power: 1.0,
+      skill1Label: "ICE SKATE",
+      skill2Label: "GLACIER FAN",
+      heavyDesc: "Ice Skate Rush / Glacier Slice",
+      specialDesc: "5-Icicle Glacier Fan",
+      ultDesc: "Absolute Zero Glacier",
+      specialType: "ice_fan",
+      ultType: "glacier_ult",
+    },
+    cioccolata: {
+      id: "cioccolata",
+      name: "CIOCCOLATA",
+      standName: "GREEN DAY",
+      cry: "YOSHI YOSHI!",
+      barrageCry: "GREEN DAY!!",
+      ultName: "GREEN DAY: MOLD BLOOM!",
+      winQuote: "Yoshi yoshi! My mold is blooming through your whole body!",
+      icon: "🍄",
+      bodyColor: "#14532d",
+      accentColor: "#facc15",
+      skinColor: "#d9a066",
+      hairColor: "#111827",
+      standPrimary: "#22c55e",
+      standSecondary: "#facc15",
+      speed: 318,
+      power: 1.12,
+      skill1Label: "MOLD SPORES",
+      skill2Label: "ROT BLOOM",
+      heavyDesc: "Mold Spore Burst / Rot Slam",
+      specialDesc: "Creeping Mold Wave",
+      ultDesc: "20-Meter Mold Splash",
+      specialType: "sha",
+      ultType: "emerald_20m",
+    },
     koichi: {
       id: "koichi",
       name: "KOICHI",
@@ -827,6 +977,106 @@
       ultDesc: "Maximum Merge Explosion",
       specialType: "barrage",
       ultType: "ermes_ult",
+    },
+    ff: {
+      id: "ff",
+      name: "FOO FIGHTERS",
+      standName: "FOO FIGHTERS",
+      cry: "PLANKTON SHOT!",
+      barrageCry: "PLANKTON BARRAGE!!",
+      ultName: "FOO FIGHTERS: PLANKTON REGENERATION!",
+      winQuote: "I am made of plankton — I regenerate and I strike back!",
+      icon: "🦠",
+      bodyColor: "#064e3b",
+      accentColor: "#6ee7b7",
+      skinColor: "#a7f3d0",
+      hairColor: "#065f46",
+      standPrimary: "#10b981",
+      standSecondary: "#6ee7b7",
+      speed: 352,
+      power: 0.97,
+      skill1Label: "PLANKTON SHOT",
+      skill2Label: "REGEN GEL",
+      heavyDesc: "Plankton Shot / Gel Rush",
+      specialDesc: "6-Plankton Volley",
+      ultDesc: "Heal +22 HP + Plankton Blast",
+      specialType: "emerald_special",
+      ultType: "healblast",
+    },
+    anasui: {
+      id: "anasui",
+      name: "ANASUI",
+      standName: "DIVER DOWN",
+      cry: "DIVER DOWN!",
+      barrageCry: "DIVER DOWN!!",
+      ultName: "DIVER DOWN: STRUCTURE DIVE!",
+      winQuote: "I dove inside your guard — Diver Down was already behind you!",
+      icon: "🤿",
+      bodyColor: "#831843",
+      accentColor: "#f472b6",
+      skinColor: "#f5d0b5",
+      hairColor: "#f9a8d4",
+      standPrimary: "#ec4899",
+      standSecondary: "#f472b6",
+      speed: 362,
+      power: 1.04,
+      skill1Label: "PHASE DIVE",
+      skill2Label: "WALL PUNCH",
+      heavyDesc: "Phase Strike / Structure Punch",
+      specialDesc: "Diver Phase Blink",
+      ultDesc: "Void Phase Blast",
+      specialType: "hand_blink",
+      ultType: "void_ult",
+    },
+    langrangler: {
+      id: "langrangler",
+      name: "LANG RANGLER",
+      standName: "JUMPING JACK FLASH",
+      cry: "ZERO GRAVITY!",
+      barrageCry: "JUMPING JACK FLASH!!",
+      ultName: "JUMPING JACK FLASH: ZERO-G VACUUM!",
+      winQuote: "No gravity, no ground, no escape — JJF vacuum wins!",
+      icon: "🌀",
+      bodyColor: "#1e3a8a",
+      accentColor: "#cbd5e1",
+      skinColor: "#c68b59",
+      hairColor: "#111827",
+      standPrimary: "#38bdf8",
+      standSecondary: "#cbd5e1",
+      speed: 332,
+      power: 1.09,
+      skill1Label: "VACUUM PULL",
+      skill2Label: "ZERO-G THROW",
+      heavyDesc: "Vacuum Pull / Zero-G Slam",
+      specialDesc: "Vacuum Magnet Pull",
+      ultDesc: "Zero-G Void Blast",
+      specialType: "magnet_pull",
+      ultType: "void_ult",
+    },
+    rikiel: {
+      id: "rikiel",
+      name: "RIKIEL",
+      standName: "SKY HIGH",
+      cry: "SKY HIGH!",
+      barrageCry: "SKY HIGH!!",
+      ultName: "SKY HIGH: HEAT SUPERNOVA!",
+      winQuote: "Your heat is mine — Sky High drains you to ash!",
+      icon: "🔥",
+      bodyColor: "#854d0e",
+      accentColor: "#fef08a",
+      skinColor: "#fde2c4",
+      hairColor: "#fde047",
+      standPrimary: "#facc15",
+      standSecondary: "#fef08a",
+      speed: 326,
+      power: 1.14,
+      skill1Label: "HEAT DRAIN",
+      skill2Label: "SOLAR RAY",
+      heavyDesc: "Heat Drain Grip / Solar Ray",
+      specialDesc: "5-Ray Solar Volley",
+      ultDesc: "Desert Heat Supernova",
+      specialType: "solar_volley",
+      ultType: "sun_supernova",
     },
     jonathan: {
       id: "jonathan",
@@ -1733,12 +1983,22 @@
     "bucciarati",
     "mista",
     "narancia",
+    "abbacchio",
+    "fugo",
+    "risotto",
+    "prosciutto",
+    "ghiaccio",
+    "cioccolata",
     "koichi",
     "weather",
     "kars",
     "caesar",
     "vanillaice",
     "ermes",
+    "ff",
+    "anasui",
+    "langrangler",
+    "rikiel",
     "jonathan",
     "ndoul",
     "jgeil",
@@ -1995,6 +2255,8 @@
   const statStreakEl = document.getElementById("statStreak");
   const statP3El = document.getElementById("statP3");
   const statP4El = document.getElementById("statP4");
+  const statP5El = document.getElementById("statP5");
+  const statP6El = document.getElementById("statP6");
   const statFinEl = document.getElementById("statFin");
   const practiceBar = document.getElementById("practiceBar");
   const pracComboDmgEl = document.getElementById("pracComboDmg");
@@ -2310,6 +2572,8 @@
     if (statStreakEl) statStreakEl.textContent = `${profile.streak || 0} (Best ${profile.bestStreak || 0})`;
     if (statP3El) statP3El.textContent = `${Math.min(storyClearedMap["3"] || 0, (window.JOJO_PART3_STORY || []).length)}/${(window.JOJO_PART3_STORY || []).length}`;
     if (statP4El) statP4El.textContent = `${Math.min(storyClearedMap["4"] || 0, (window.JOJO_PART4_STORY || []).length)}/${(window.JOJO_PART4_STORY || []).length}`;
+    if (statP5El) statP5El.textContent = `${Math.min(storyClearedMap["5"] || 0, (window.JOJO_PART5_STORY || []).length)}/${(window.JOJO_PART5_STORY || []).length}`;
+    if (statP6El) statP6El.textContent = `${Math.min(storyClearedMap["6"] || 0, (window.JOJO_PART6_STORY || []).length)}/${(window.JOJO_PART6_STORY || []).length}`;
     if (statFinEl) statFinEl.textContent = (profile.finishersSeen || []).length;
   }
 
@@ -2345,28 +2609,33 @@
     hazamada: "4", terunosuke: "4", mikitaka: "4", toyohiro: "4", tamami: "4",
     tonio: "4", aya: "4", ken: "4", cheaptrick: "4", ratt: "4", straycat: "4", yoshihiro: "4",
     giorno: "5", diavolo: "5", bucciarati: "5", mista: "5", narancia: "5", trish: "5",
+    abbacchio: "5", fugo: "5", risotto: "5", prosciutto: "5", ghiaccio: "5", cioccolata: "5",
     jolyne: "6", pucci: "6", weather: "6", ermes: "6",
+    ff: "6", anasui: "6", langrangler: "6", rikiel: "6",
   };
 
   // Part 3 & Part 4 Story Progress (saved separately in localStorage!)
-  const STORY_KEYS = { "3": "jojo_p3_story_cleared_v1", "4": "jojo_p4_story_cleared_v1" };
+  const STORY_KEYS = { "3": "jojo_p3_story_cleared_v1", "4": "jojo_p4_story_cleared_v1", "5": "jojo_p5_story_cleared_v1", "6": "jojo_p6_story_cleared_v1" };
   let activeStoryPart = "3"; // "3" | "4"
-  const storyClearedMap = { "3": 0, "4": 0 };
+  const storyClearedMap = { "3": 0, "4": 0, "5": 0, "6": 0 };
   try {
     storyClearedMap["3"] = Math.max(0, Number(localStorage.getItem(STORY_KEYS["3"]) || 0));
     storyClearedMap["4"] = Math.max(0, Number(localStorage.getItem(STORY_KEYS["4"]) || 0));
+    storyClearedMap["5"] = Math.max(0, Number(localStorage.getItem(STORY_KEYS["5"]) || 0));
+    storyClearedMap["6"] = Math.max(0, Number(localStorage.getItem(STORY_KEYS["6"]) || 0));
   } catch {}
   let selectedStoryIdx = 0;
   let activeStoryChapter = null;
 
   function getActiveStoryChapters() {
-    return activeStoryPart === "4" ? window.JOJO_PART4_STORY || [] : window.JOJO_PART3_STORY || [];
+    return { "3": window.JOJO_PART3_STORY || [], "4": window.JOJO_PART4_STORY || [], "5": window.JOJO_PART5_STORY || [], "6": window.JOJO_PART6_STORY || [] }[activeStoryPart] || window.JOJO_PART3_STORY || [];
   }
 
   function saveStoryProgress() {
     try {
-      localStorage.setItem(STORY_KEYS["3"], String(storyClearedMap["3"] || 0));
-      localStorage.setItem(STORY_KEYS["4"], String(storyClearedMap["4"] || 0));
+      for (const k of Object.keys(STORY_KEYS)) {
+        localStorage.setItem(STORY_KEYS[k], String(storyClearedMap[k] || 0));
+      }
     } catch {}
     pushProgressToServer();
     updateHubStats();
@@ -2383,6 +2652,8 @@
       if (prog.storyClearedMap) {
         storyClearedMap["3"] = Math.max(storyClearedMap["3"] || 0, Number(prog.storyClearedMap["3"] || 0));
         storyClearedMap["4"] = Math.max(storyClearedMap["4"] || 0, Number(prog.storyClearedMap["4"] || 0));
+        storyClearedMap["5"] = Math.max(storyClearedMap["5"] || 0, Number(prog.storyClearedMap["5"] || 0));
+        storyClearedMap["6"] = Math.max(storyClearedMap["6"] || 0, Number(prog.storyClearedMap["6"] || 0));
       }
       if (prog.profile) {
         profile.wins = Math.max(profile.wins || 0, Number(prog.profile.wins || 0));
@@ -2453,6 +2724,7 @@
     "pucci", "jolyne", "petshop", "mariah", "anubis", "steelydan", "arabiafats", "iggy",
     "holhorse", "grayfly", "rohan", "okuyasu", "keicho", "trish", "bucciarati", "mista",
     "narancia", "koichi", "weather", "vanillaice", "ermes",
+    "abbacchio", "fugo", "risotto", "prosciutto", "ghiaccio", "cioccolata", "ff", "anasui", "langrangler", "rikiel",
   ]);
 
   function resolveFighterId(choice, avoidId = null) {
@@ -2853,6 +3125,8 @@
       activeP2Char = activeStoryChapter.enemy;
       difficulty = activeStoryChapter.diff || "normal";
       selectedStage = activeStoryChapter.stage || "cairo";
+      if (!ROSTER[activeP1Char]) activeP1Char = resolveFighterId(selectedPlayer);
+      if (!ROSTER[activeP2Char]) activeP2Char = "dio";
     } else if (gameMode === "arcade") {
       arcadeQueue = ROSTER_ORDER.filter((x) => x !== activeP1Char);
       // Shuffle arcade rivals so every Arcade Tower run is fresh!
@@ -3134,6 +3408,16 @@
     narancia: "CARPET BOMB",
     koichi: "ACT 3 SLAM",
     weather: "TORNADO LIFT",
+    abbacchio: "REPLAY REVERSE",
+    fugo: "VIRAL CLAW",
+    risotto: "IRON NEEDLE",
+    prosciutto: "GRATEFUL AGING",
+    ghiaccio: "ICE SKATE CRUSH",
+    cioccolata: "MOLD ROTTING",
+    ff: "PLANKTON FINGER",
+    anasui: "STRUCTURE DIVER",
+    langrangler: "ZERO-G VACUUM",
+    rikiel: "ROD HEAT DRAIN",
     kars: "APEX SLASH",
     caesar: "BUBBLE NOVA",
     vanillaice: "VOID CRASH",
@@ -3210,6 +3494,19 @@
     }
   }
 
+  function getStandToggleBtnText(cfg, isStandOn, karsUltActive = false) {
+    if (!cfg) return isStandOn ? "👻 R: ON" : "👻 R: STAND";
+    const id = cfg.id;
+    if (id === "jonathan" || id === "caesar") {
+      return isStandOn ? "⚡ R: ON" : "⚡ R: HAMON";
+    }
+    if (id === "kars") {
+      if (karsUltActive) return isStandOn ? "🦅 R: ON" : "🦅 R: ULTIMATE";
+      return isStandOn ? "🗿 R: ON" : "🗿 R: PILLAR POWER";
+    }
+    return isStandOn ? "👻 R: ON" : "👻 R: STAND";
+  }
+
   function updateHud() {
     if (!match || !match.p1 || !match.p2) return;
     const p1Pct = Math.max(0, (match.p1.hp / match.p1.maxHp) * 100);
@@ -3237,6 +3534,7 @@
     const isGuest = gameMode === "online" && net.role === 2;
     const myFighter = isGuest ? match.p2 : match.p1;
     const myStandOn = myFighter.standOn;
+    const karsUltActive = myFighter.cfg.id === "kars" && (myFighter.karsUltTimer || 0) > 0;
     const myMeter = isGuest ? s2 : s1;
     const myFin = isGuest ? p2Fin : p1Fin;
 
@@ -3276,7 +3574,7 @@
     }
 
     btnStandToggle.classList.toggle("on", Boolean(myStandOn));
-    btnStandToggle.textContent = myStandOn ? "👻 R: ON" : "👻 R:STAND";
+    btnStandToggle.textContent = getStandToggleBtnText(myFighter.cfg, myStandOn, karsUltActive);
 
     btnUlt.classList.toggle("finisher-ready", myFin);
     btnUlt.classList.toggle("ready", !myFin && myMeter >= 100);
@@ -3294,11 +3592,13 @@
         el.textContent = cd > 0.05 ? Math.ceil(cd) : num;
       }
       btnP1Stand2P.classList.toggle("on", Boolean(match.p1.standOn));
+      btnP1Stand2P.textContent = match.p1.cfg.id === "jonathan" || match.p1.cfg.id === "caesar" ? "⚡" : match.p1.cfg.id === "kars" ? "🗿" : "👻";
       btnP1Ult2P.classList.toggle("finisher-ready", p1Fin);
       btnP1Ult2P.classList.toggle("ready", !p1Fin && s1 >= 100);
       btnP1Ult2P.textContent = p1Fin ? "💀FIN" : s1 >= 100 ? "★ULT!" : `★${s1}%`;
 
       btnP2Stand2P.classList.toggle("on", Boolean(match.p2.standOn));
+      btnP2Stand2P.textContent = match.p2.cfg.id === "jonathan" || match.p2.cfg.id === "caesar" ? "⚡" : match.p2.cfg.id === "kars" ? "🗿" : "👻";
       btnP2Ult.classList.toggle("finisher-ready", p2Fin);
       btnP2Ult.classList.toggle("ready", !p2Fin && s2 >= 100);
       btnP2Ult.textContent = p2Fin ? "💀FIN" : s2 >= 100 ? "★ULT!" : `★${s2}%`;
@@ -3661,6 +3961,10 @@
 
   function toggleStand(fighter) {
     if (fighter.state === "ko" || fighter.state === "hitstun") return;
+    const isHamon = fighter.cfg.id === "jonathan" || fighter.cfg.id === "caesar";
+    const isKars = fighter.cfg.id === "kars";
+    const isKarsUlt = isKars && fighter.karsUltTimer > 0;
+
     if (
       !fighter.standOn &&
       match &&
@@ -3669,26 +3973,29 @@
       match.dreamDomain.owner !== fighter.side
     ) {
       sfx.block();
-      spawnText(fighter.x, fighter.y - 140, "🤡 STAND SEALED IN DREAM!", "#e879f9", 18);
+      spawnText(fighter.x, fighter.y - 140, isHamon ? "⚡ HAMON SEALED IN DREAM!" : isKars ? "🗿 PILLAR POWER SEALED!" : "🤡 STAND SEALED IN DREAM!", "#e879f9", 18);
       return;
     }
     if (fighter.standOn) {
       fighter.standOn = false;
       sfx.whoosh();
-      spawnText(fighter.x, fighter.y - 135, "STAND OFF", "#94a3b8", 18);
+      const offMsg = isHamon ? "HAMON OFF" : isKarsUlt ? "ULTIMATE OFF" : isKars ? "PILLAR POWER OFF" : "STAND OFF";
+      spawnText(fighter.x, fighter.y - 135, offMsg, "#94a3b8", 18);
       return;
     }
     if (fighter.standCrashTimer > 0 || fighter.stand < 10) {
-      spawnText(fighter.x, fighter.y - 135, "LOW STAND!", "#f87171", 17);
+      const lowMsg = isHamon ? "LOW HAMON!" : isKars ? "LOW PILLAR POWER!" : "LOW STAND!";
+      spawnText(fighter.x, fighter.y - 135, lowMsg, "#f87171", 17);
       return;
     }
     fighter.standOn = true;
     fighter.standAlpha = 1;
     sfx.ultBurst();
-    voice.speak(fighter.cfg.standName, 0.8, 1.15);
+    const actName = isKarsUlt ? "ULTIMATE LIFEFORM!" : isKars ? "PILLAR POWER!" : fighter.cfg.standName;
+    voice.speak(actName, 0.8, 1.15);
     spawnShockwave(fighter.x, fighter.y - 80, fighter.cfg.standPrimary, 95);
     spawnParticles(fighter.x, fighter.y - 80, fighter.cfg.standSecondary, 16, 220);
-    spawnText(fighter.x, fighter.y - 140, `${fighter.cfg.standName}!`, fighter.cfg.standPrimary, 23);
+    spawnText(fighter.x, fighter.y - 140, `${actName}!`, fighter.cfg.standPrimary, 23);
   }
 
   function startAttack(fighter, opponent, type, dirFlag = "neutral") {
@@ -6461,11 +6768,19 @@
           ? `CHAPTER ${activeStoryChapter.ch} CLEARED!`
           : activeStoryPart === "4"
           ? `🏆 MORIOH PROTECTED — PART 4 COMPLETE!!`
+          : activeStoryPart === "5"
+          ? `🏆 GOLDEN WIND COMPLETE!!`
+          : activeStoryPart === "6"
+          ? `🏆 STONE OCEAN COMPLETE!!`
           : `🏆 STARDUST CRUSADERS COMPLETE!!`;
         resultSub.textContent = hasNext
           ? `${quote} — Next: Ch.${chapters[selectedStoryIdx + 1].ch} ${chapters[selectedStoryIdx + 1].title}`
           : activeStoryPart === "4"
           ? `${quote} — Yoshikage Kira is defeated! The Golden Heart of Morioh shines on!`
+          : activeStoryPart === "5"
+          ? `${quote} — Diavolo is defeated! Giorno's dream becomes a Gangstar reality!`
+          : activeStoryPart === "6"
+          ? `${quote} — Pucci is defeated! Jolyne breaks free from the Stone Ocean!`
           : `${quote} — You defeated DIO and saved Holly Joestar!`;
         nextStageBtn.textContent = "➔ NEXT CHAPTER";
         nextStageBtn.classList.toggle("hidden", !hasNext);
@@ -11376,7 +11691,7 @@
       <div class="move-row"><b>[3] ${getMove3ShortName(c)} (6.2s CD)</b>${c.specialDesc}</div>
       <div class="move-row"><b>[4] ${MOVE4_NAMES[c.id] || "HEAVY SLAM"} (7.2s CD)</b>Signature 4th Guard-Breaking heavy finisher!</div>
       <div class="move-row"><b>★ G: AWAKENING (100%)</b>${c.ultDesc} (Becomes 💀 FINISHER on Match Point!)</div>
-      <div class="move-row"><b>👻 R: STAND ON / OFF</b>+25% damage & reach while ON; recharges Awakening faster OFF.</div>
+      <div class="move-row"><b>👻 R: STAND ON / OFF</b>+25% damage & reach while ON (⚡ HAMON for Jonathan & Caesar, 🗿 PILLAR POWER for Kars); recharges Awakening faster OFF.</div>
       <div class="move-row"><b>🛡️ BLOCK / PARRY / EVASIVE</b>Tap Block on hit = Parry · Block+Move = Stand Step · Block while hit = JJS Evasive!</div>
     `;
     movesModal.classList.remove("hidden");

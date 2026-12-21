@@ -765,3 +765,507 @@ window.JOJO_PART4_STORY = [
     ],
   },
 ];
+
+window.JOJO_PART5_STORY = [
+  {
+    ch: 1, title: "Gangstar Dream in Neapolis", location: "Neapolis Airport · 2001", hero: "giorno", enemy: "bucciarati", stage: "cairo", diff: "easy",
+    heroLine: "I, Giorno Giovanna, have a dream... to become a Gangstar!",
+    enemyLine: "This taste... is the taste of a liar, Giorno Giovanna!",
+    intro: [
+      { s: "narrator", t: "2001, Italy. 15-year-old Giorno Giovanna—the secret son of DIO who inherited the Joestar heart—meets Passione mob caporegime Bruno Bucciarati." },
+      { s: "hero", t: "I want to clean up the drug trade in Neapolis. I, Giorno Giovanna, have a dream... to become a Gangstar!" },
+      { s: "enemy", t: "My Stand, Sticky Fingers, creates zippers through solid walls and human bodies! Show me your resolve, kid!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Giorno's Gold Experience punches life energy into Bucciarati, overloading his senses and convincing him of Giorno's righteous heart!" },
+      { s: "enemy", t: "You spared my life... Very well. I'll sponsor your entry into Passione." },
+    ],
+  },
+  {
+    ch: 2, title: "Black Sabbath's Lighter Test", location: "Polpo's Prison Cell", hero: "giorno", enemy: "polpo", stage: "prison", diff: "easy",
+    heroLine: "Shadow Stand in the doorway?! Gold Experience will drag you into the light!",
+    enemyLine: "You extinguished Polpo's lighter! Black Sabbath pierces your soul!",
+    intro: [
+      { s: "narrator", t: "To join Passione, Giorno passes caporegime Polpo's trial—protecting a burning lighter for 24 hours. When it re-ignites, Polpo's automatic Stand 'Black Sabbath' emerges from shadows!" },
+      { s: "enemy", t: "Shadows are my domain! Step into the dark and my Arrow pierces your Stand!" },
+      { s: "hero", t: "Gold Experience converts this shadow tree into life—pulling you into the afternoon sun!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Dragged into the blinding sunlight, Black Sabbath disintegrates—earning Giorno his place in Bucciarati's 6-man Passione squad!" },
+    ],
+  },
+  {
+    ch: 3, title: "Yacht Ambush: Soft Machine", location: "Capri Sea Yacht", hero: "abbacchio", enemy: "zucchero", stage: "canaveral", diff: "easy",
+    heroLine: "My Moody Blues replays past memories... I see where you're hiding!",
+    enemyLine: "Soft Machine deflates your friends like rubber balloons!",
+    intro: [
+      { s: "narrator", t: "Sailing to Capri to retrieve Polpo's hidden 10-billion-lire fortune, the squad is ambushed by enemy assassin Zucchero—whose Stand 'Soft Machine' deflates people into paper-thin sheets!" },
+      { s: "enemy", t: "Heh-heh! One by one your friends vanish into the ship's double-skin!" },
+      { s: "hero", t: "Leave this to me. Moody Blues replays the ship's pilot 5 minutes ago—uncovering your exact hiding spot!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Abbacchio tracks the inflated skin layer and Moody Blues delivers a crushing beatdown—saving Mista, Narancia, and Fugo!" },
+    ],
+  },
+  {
+    ch: 4, title: "Truck Chase: Kraft Work", location: "Capri Island Highway", hero: "mista", enemy: "sale", stage: "cairo", diff: "normal",
+    heroLine: "Pass me bullet #3! Sex Pistols steer my shots straight into your head!",
+    enemyLine: "Kraft Work locks kinetic energy—bullets freeze in mid-air!",
+    intro: [
+      { s: "narrator", t: "Chasing the second assassin Sale across Capri Island, sharpshooter Guido Mista fires his Stand 'Sex Pistols'—6 sentient bullet-riding spirits that redirect shots mid-flight!" },
+      { s: "enemy", t: "Kraft Work freezes motion! Every bullet you fire stops 1 inch from my forehead!" },
+      { s: "hero", t: "Pistols, hit the exact same bullet twice! Tap it straight through!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Sex Pistols tap a second bullet against the frozen one—driving it clean into Sale's skull and securing Polpo's treasure!" },
+    ],
+  },
+  {
+    ch: 5, title: "Little Feet in the Bottle", location: "Neapolis Street", hero: "fugo", enemy: "formaggio", stage: "morioh", diff: "normal",
+    heroLine: "You shrank me into a glass bottle?! Meet PURPLE HAZE!!",
+    enemyLine: "Little Feet shrinks you smaller every minute, Fugo!",
+    intro: [
+      { s: "narrator", t: "Promoted to escort the Boss's daughter Trish Una, the squad is targeted by La Squadra Esecuzioni! Formaggio uses 'Little Feet' to shrink Fugo smaller by the second!" },
+      { s: "enemy", t: "You're the size of a beetle now, Fugo! What can a tiny kid do?!" },
+      { s: "hero", t: "My Stand is too unstable to control... Release the virus, PURPLE HAZE!!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Purple Haze ruptures its hand capsules, releasing a flesh-melting virus that incinerates Formaggio in seconds!" },
+    ],
+  },
+  {
+    ch: 6, title: "Man in the Mirror: Pompeii Ruins", location: "Ruins of Pompeii", hero: "giorno", enemy: "illuso", stage: "colosseum", diff: "normal",
+    heroLine: "I infected MYSELF with the virus so I could enter your mirror world!",
+    enemyLine: "Man in the Mirror drags you in WITHOUT your Stand!",
+    intro: [
+      { s: "narrator", t: "At Pompeii ruins, Illuso uses 'Man in the Mirror' to drag squad members inside reflections while separating them from their Stands!" },
+      { s: "enemy", t: "Inside the mirror world, you're helpless without Gold Experience!" },
+      { s: "hero", t: "I inhaled Purple Haze's virus on purpose... Now the virus is inside your mirror world too!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Infected by the virus inside his own mirror world, Illuso panics and flees outside—where Purple Haze finishes him off!" },
+    ],
+  },
+  {
+    ch: 7, title: "The Grateful Dead on the Express", location: "Florence Express Train", hero: "prosciutto", enemy: "mista", stage: "canaveral", diff: "normal",
+    heroLine: "Ice cubes keep my body cold... Mista's Sex Pistols are aiming at your forehead!",
+    enemyLine: "The Grateful Dead rapidly ages everyone on this train into old corpses!",
+    intro: [
+      { s: "narrator", t: "Riding the express train toward Venice, Prosciutto unleashes 'The Grateful Dead'—rapidly aging every passenger into fragile, dying elderly people through body heat!" },
+      { s: "enemy", t: "When we decide to kill, the deed is already done! Age into dust, Passione!" },
+      { s: "hero", t: "Cold drinks slow down the aging... Sex Pistols, fire!!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Mista shoots Prosciutto off the roaring train—yet Prosciutto clings under the wheels with pure willpower to keep his aging Stand active for his partner Pesci!" },
+    ],
+  },
+  {
+    ch: 8, title: "Beach Boy's Hook", location: "Train Carriage Rooftop", hero: "bucciarati", enemy: "pesci", stage: "canaveral", diff: "normal",
+    heroLine: "A true mobster's heart is steeled by resolve! ARI ARI ARRIVEDERCI!",
+    enemyLine: "Beach Boy's hook senses your heartbeat through the steel walls!",
+    intro: [
+      { s: "narrator", t: "Inspired by Prosciutto's sacrifice, Pesci awakens his true killer instinct using 'Beach Boy'—a fishing line Stand that pierces walls and hooks directly into hearts!" },
+      { s: "enemy", t: "Aniki showed me what real resolve is! Beach Boy's hook is inside your heart, Bucciarati!" },
+      { s: "hero", t: "I unzipped my own heart into two halves to stop my pulse! ARI ARI ARRIVEDERCI!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Bucciarati unzips Pesci's body into scattered pieces, throwing them into the river to secure Trish's safety!" },
+    ],
+  },
+  {
+    ch: 9, title: "Baby Face Homunculus", location: "Venice Highway", hero: "giorno", enemy: "melone", stage: "morioh", diff: "normal",
+    heroLine: "You turned my hand into inorganic blocks... So I created new flesh!",
+    enemyLine: "Baby Face deconstructs human bodies into cubic blocks!",
+    intro: [
+      { s: "narrator", t: "Nearing Venice, Melone uses 'Baby Face'—a homunculus Stand created from a woman's DNA that slices Giorno's body into inorganic cubical blocks!" },
+      { s: "enemy", t: "Baby Face is autonomous and invincible! You can't heal sliced-up inorganic cubes, Giorno!" },
+      { s: "hero", t: "I didn't heal them... I created NEW living throat tissue and replaced what you stole!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Giorno turns a chunk of Baby Face into a poisonous snake that slithers back to Melone in Venice and bites him!" },
+    ],
+  },
+  {
+    ch: 10, title: "White Album: Gently Weeps!", location: "Venice Canal Pier", hero: "mista", enemy: "ghiaccio", stage: "cairo", diff: "normal",
+    heroLine: "White Album's armor freezes air at absolute zero?! Sex Pistols won't stop firing!",
+    enemyLine: "GENTLY WEEPS!! I freeze air solid to reflect every single bullet!",
+    intro: [
+      { s: "narrator", t: "At Venice pier, Ghiaccio dons his ice armor Stand 'White Album'—freezing the canal and reflecting Mista's bullets using absolute zero air shields!" },
+      { s: "enemy", t: "GENTLY WEEPS!! Absolute zero stops all atomic motion! Your bullets bounce straight back into your own chest!" },
+      { s: "hero", t: "If my blood splatters on your visor, you can't see where I'm aiming!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Mista splatters his own blood across Ghiaccio's ice helmet, blinding him so Giorno can slam his neck onto a sharp steel streetlight spike!" },
+    ],
+  },
+  {
+    ch: 11, title: "San Giorgio Bell Tower", location: "San Giorgio Monastery", hero: "bucciarati", enemy: "diavolo", stage: "mansion", diff: "bizarre",
+    heroLine: "You tried to execute your own daughter Trish?! You're no leader, Diavolo!",
+    enemyLine: "KING CRIMSON erases time! Only the result remains in this world!",
+    intro: [
+      { s: "narrator", t: "Delivering Trish to the Boss at San Giorgio bell tower, Bucciarati discovers the horrifying truth: the Boss summoned Trish only to murder her and erase his past identity!" },
+      { s: "enemy", t: "My name is Diavolo. My Stand, King Crimson, erases 10 seconds of time and foresees the future with Epitaph! You cannot alter fate!" },
+      { s: "hero", t: "I'm betraying you right here, Diavolo! Sticky Fingers!!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Though mortally wounded by King Crimson's time erasure, Bucciarati uses Gold Experience's life energy to stay barely animated and escapes with Trish!" },
+    ],
+  },
+  {
+    ch: 12, title: "Venice Canal Pursuit: Clash & Talking Head", location: "Venice Canal Square", hero: "narancia", enemy: "squalo", stage: "cairo", diff: "normal",
+    heroLine: "Volare Via! Vola Vola Vola... VOLARE VIA!!",
+    enemyLine: "Clash jumps between water drops while Talking Head forces you to lie!",
+    intro: [
+      { s: "narrator", t: "In Venice, two of Diavolo's elite bodyguards attack! Squalo's shark Stand 'Clash' teleport-bites through liquids, while Tiziano's 'Talking Head' forces Narancia to speak opposite truths!" },
+      { s: "enemy", t: "You can't warn your friends because Talking Head forces you to say 'everything is fine'!" },
+      { s: "hero", t: "Aerosmith tracks carbon dioxide from your breathing! VOLARE VIA!!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Narancia cuts off his own tongue, tracks Squalo's heavy breathing with Aerosmith's radar, and blasts him into the canal!" },
+    ],
+  },
+  {
+    ch: 13, title: "Notorious B.I.G. on the Plane", location: "Flight to Sardinia", hero: "trish", enemy: "carne", stage: "canaveral", diff: "normal",
+    heroLine: "Spice Girl makes anything softer than rubber! WANNABEEE!!",
+    enemyLine: "*GROWL!* Notorious B.I.G. grows larger the faster you move!",
+    intro: [
+      { s: "narrator", t: "Flying to Sardinia to search for Diavolo's past, an unkillable monster Stand—'Notorious B.I.G.'—awakens after its user's death, growing endlessly and attacking speed!" },
+      { s: "enemy", t: "Death only unleashed my true power! Notorious B.I.G. devours the entire plane!" },
+      { s: "hero", t: "My Stand, Spice Girl, softens the plane's cockpit so it absorbs your punches! WANNABEEE!!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Trish softens the plane floor, ejecting Notorious B.I.G. out into the ocean where it chases waves for eternity!" },
+    ],
+  },
+  {
+    ch: 14, title: "Sardinia Cliffside: Metallica", location: "Sardinia Emerald Coast", hero: "risotto", enemy: "diavolo", stage: "canaveral", diff: "bizarre",
+    heroLine: "Metallica extracts the iron from your blood into razor blades!",
+    enemyLine: "Epitaph foresees your move... King Crimson erases the moment!",
+    intro: [
+      { s: "narrator", t: "On the cliffs of Sardinia, La Squadra leader Risotto Nero corners Diavolo (disguised as young Doppio)—using 'Metallica' to turn iron inside Diavolo's veins into flying razor blades!" },
+      { s: "enemy", t: "Coughed-up razors and scissors... You're suffocating from lack of iron, Boss!" },
+      { s: "hero", t: "King Crimson foresees your attack... Aerosmith's bullets will hit YOU instead!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Diavolo uses Epitaph to trick Narancia's Aerosmith into shooting Risotto instead, surviving by the skin of his teeth!" },
+    ],
+  },
+  {
+    ch: 15, title: "Rotting Mold of Green Day", location: "Rome Outskirts Highway", hero: "cioccolata", enemy: "mista", stage: "cairo", diff: "normal",
+    heroLine: "Yoshi yoshi yoshi! Green Day's mold rots anyone who steps lower!",
+    enemyLine: "If we drop even 1 inch lower, flesh-eating mold consumes us!",
+    intro: [
+      { s: "narrator", t: "Arriving in Rome to meet a mysterious ally, Diavolo unleashes insane surgeon Cioccolata and his Stand 'Green Day'—spreading horrific flesh-eating mold on anyone who moves lower!" },
+      { s: "enemy", t: "Yoshi yoshi! Lower elevation = INSTANT DECAY! The entire city of Rome is rotting!" },
+      { s: "hero", t: "Sex Pistols... shoot a bullet straight through his chopper propeller!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Mista and Giorno shoot down Cioccolata's helicopter, grounding his mold plague!" },
+    ],
+  },
+  {
+    ch: 16, title: "7-Page MUDA Beatdown!", location: "Rome Helicopter Wreckage", hero: "giorno", enemy: "cioccolata", stage: "cairo", diff: "bizarre",
+    heroLine: "You're truly the lowest scum, Cioccolata... MUDA MUDA MUDA MUDA!!",
+    enemyLine: "I dismembered my own body parts with scalpels to ambush you, Giorno!",
+    intro: [
+      { s: "narrator", t: "Cioccolata survives by dismembering his own body parts with scalpels and hiding inside the wreckage!" },
+      { s: "enemy", t: "You fell for it, Giorno! My severed arm will cut your throat!" },
+      { s: "hero", t: "A beetle I created transformed inside your brain... You won't hurt another soul. MUDA MUDA MUDA MUDA!!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Giorno unleashes a legendary 7-page MUDA MUDA MUDA barrage, sending Cioccolata flying into a garbage truck!" },
+      { s: "hero", t: "WRYYYYYY!! WRYYYYA!" },
+    ],
+  },
+  {
+    ch: 17, title: "Oasis Mud Underground", location: "Rome Colosseum Plaza", hero: "bucciarati", enemy: "secco", stage: "colosseum", diff: "normal",
+    heroLine: "I'm already dead, Secco... Your mud vibrations don't hurt my heart!",
+    enemyLine: "Oasis liquefies stone into sinking mud! I swim underground!",
+    intro: [
+      { s: "narrator", t: "Outside the Colosseum, Cioccolata's human-pet Secco wears 'Oasis'—liquefying stone into swimming mud and firing spit-bullets at extreme speed!" },
+      { s: "enemy", t: "Gwah-gwah! I swim underground and pull you into the mud, Bucciarati!" },
+      { s: "hero", t: "My body has no pulse or hearing to destroy... Sticky Fingers!!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Bucciarati ruptures a truck tire to burst Secco's eardrums and unzips him into the Colosseum shadows!" },
+    ],
+  },
+  {
+    ch: 18, title: "Polnareff & Chariot Requiem", location: "Rome Colosseum Interior", hero: "polnareff", enemy: "diavolo", stage: "colosseum", diff: "bizarre",
+    heroLine: "The Stand Arrow must not fall to Diavolo... CHARIOT REQUIEM!!",
+    enemyLine: "Polnareff!! You survived Cairo only to die in Rome!!",
+    intro: [
+      { s: "narrator", t: "Inside the Colosseum, Jean Pierre Polnareff—now in a wheelchair—reveals he summoned the squad to deliver the Stand Arrow! Cornered by Diavolo, Polnareff pierces Silver Chariot with the Arrow!" },
+      { s: "enemy", t: "The Arrow belongs to ME! King Crimson erases your life!" },
+      { s: "hero", t: "Chariot Requiem... protect the Arrow... swap everyone's souls..." },
+    ],
+    defeat: [
+      { s: "narrator", t: "Chariot Requiem awakens as an unstoppable shadowy spirit, swapping everyone's souls across Rome and guarding the Arrow!" },
+    ],
+  },
+  {
+    ch: 19, title: "Soul Swap Labyrinth", location: "Colosseum Shadows", hero: "bucciarati", enemy: "diavolo", stage: "colosseum", diff: "bizarre",
+    heroLine: "Diavolo's soul is hiding inside Mista's body... Spot him!",
+    enemyLine: "King Crimson will claim the Arrow from Requiem's shadow!",
+    intro: [
+      { s: "narrator", t: "With everyone's souls swapped (Giorno in Narancia, Trish in Mista, Diavolo hiding inside Trish/Mista), the race to destroy Chariot Requiem's shadow sphere begins!" },
+      { s: "hero", t: "The shadow sphere is behind everyone's own head! Destroy the light source behind you!" },
+      { s: "enemy", t: "Too late! King Crimson smashes Requiem's orb and grabs the Arrow!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Bucciarati sacrifices his final soul-link to destroy Chariot Requiem completely, letting the Arrow fall toward Giorno!" },
+    ],
+  },
+  {
+    ch: 20, title: "FINAL BOSS: GOLD EXPERIENCE REQUIEM!", location: "Colosseum Sunset Plaza", hero: "giorno", enemy: "diavolo", stage: "colosseum", diff: "bizarre", bossHp: 140,
+    heroLine: "This is... Gold Experience Requiem! You will never reach the truth, Diavolo!",
+    enemyLine: "I foresaw it with Epitaph! King Crimson pierces your heart in erased time!!",
+    intro: [
+      { s: "narrator", t: "The grand finale of Part 5! Giorno pierces Gold Experience with the Stand Arrow—awakening the ultimate Stand, GOLD EXPERIENCE REQUIEM!" },
+      { s: "enemy", t: "My prediction is absolute! King Crimson's strike in erased time is unstoppable!!" },
+      { s: "hero", t: "Your prediction was real... but your actions will never reach reality. THIS IS REQUIEM! RETURN TO ZERO!!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "GER rewinds King Crimson's time erasure to zero, delivering a majestic MUDA MUDA MUDA barrage that traps Diavolo in an infinite death loop!" },
+      { s: "hero", t: "I, Giorno Giovanna, have a dream... and Passione has a new Don." },
+    ],
+  },
+];
+
+window.JOJO_PART6_STORY = [
+  {
+    ch: 1, title: "Green Dolphin Street Prison", location: "Florida Prison Cell · 2011", hero: "jolyne", enemy: "gwess", stage: "prison", diff: "easy",
+    heroLine: "I'm stringing my way out of this cage... Stone Free!!",
+    enemyLine: "Goo Goo Dolls shrinks you into a tiny pet, Jolyne!",
+    intro: [
+      { s: "narrator", t: "2011, Florida. Jotaro's 19-year-old daughter Jolyne Cujoh is framed and sent to Green Dolphin Street Prison. A golden pendant from her father awakens her Stand 'Stone Free'!" },
+      { s: "enemy", t: "My Stand, Goo Goo Dolls, shrinks you into a mouse-sized doll! Put on this rat suit!" },
+      { s: "hero", t: "My body unravels into string... and this string packs an ORA punch! Stone Free!!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Stone Free weaves its string into a heavy fist and blasts Gwess—earning Jolyne her first ally in prison!" },
+    ],
+  },
+  {
+    ch: 2, title: "Manhattan Transfer Sniper", location: "Prison Visitation Room", hero: "jotaro", enemy: "johngalli", stage: "prison", diff: "easy",
+    heroLine: "Jolyne... I came to get you out. Star Platinum!!",
+    enemyLine: "Manhattan Transfer reads air currents—my sniper bullet never misses!",
+    intro: [
+      { s: "narrator", t: "Jotaro arrives at the visitation room to break Jolyne out, but blind sniper Johngalli A. attacks using 'Manhattan Transfer'—a floating air satellite that redirects sniper bullets!" },
+      { s: "enemy", t: "I served Lord DIO 20 years ago! You'll both die in this visitation room!" },
+      { s: "hero", t: "Good grief... Star Platinum stops time!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Jotaro stops time to catch the bullet, but a mysterious pale Stand emerges from the wall behind him..." },
+    ],
+  },
+  {
+    ch: 3, title: "Whitesnake Steals Jotaro's Memory", location: "Prison Courtyard", hero: "jolyne", enemy: "pucci", stage: "prison", diff: "normal",
+    heroLine: "Give back my father's Stand Disc!! Stone Free!!",
+    enemyLine: "Whitesnake extracts both your Stand AND your memories into Discs!",
+    intro: [
+      { s: "narrator", t: "Father Enrico Pucci—priest of the prison and fanatic follower of DIO—uses his Stand 'Whitesnake' to melt Jotaro's Stand and memory into two CD Discs, leaving Jotaro comatose!" },
+      { s: "enemy", t: "Jotaro Kujo is a empty shell now. His memory Disc holds DIO's path to Heaven!" },
+      { s: "hero", t: "I'm not leaving this prison until I recover both of my father's Discs!!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Jolyne retrieves Jotaro's Stand Disc and hands it to a Speedwagon Foundation submarine—promising to stay in prison and hunt Pucci for the Memory Disc!" },
+    ],
+  },
+  {
+    ch: 4, title: "Highway to Hell Suicide", location: "Prison Isolation Cell", hero: "ermes", enemy: "mcqueen", stage: "prison", diff: "normal",
+    heroLine: "Sticker duplicate! Kiss duplicates anything I slap my sticker on!",
+    enemyLine: "Highway to Hell mirrors my suicide onto YOU, Ermes!",
+    intro: [
+      { s: "narrator", t: "Jolyne's tough inmate friend Ermes Costello awakens her Stand 'Kiss'—which places stickers that duplicate objects, then shatters them when peeled off!" },
+      { s: "enemy", t: "My Stand, Highway to Hell, inflicts any suicide method I try straight onto you!" },
+      { s: "hero", t: "I'll slap a Kiss sticker on your head so when I peel it off, the collision knocks you cold!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Ermes peels the Kiss sticker, snapping McQueen's head double and knocking him out before he can drown them both!" },
+    ],
+  },
+  {
+    ch: 5, title: "Foo Fighters Plankton Swarm", location: "Prison Water Farm", hero: "jolyne", enemy: "ff", stage: "prison", diff: "normal",
+    heroLine: "You're a sentient plankton colony?! Stone Free woven string!!",
+    enemyLine: "Foo Fighters protects Whitesnake's hidden Discs in the water!",
+    intro: [
+      { s: "narrator", t: "Searching the prison water farm for hidden Discs, Jolyne and Ermes fight 'Foo Fighters' (F.F.)—a collective plankton swarm granted intelligence by Whitesnake's Disc!" },
+      { s: "enemy", t: "We are Foo Fighters! We shoot plankton bullets and heal any wound with water!" },
+      { s: "hero", t: "Without water, your plankton swarm dries out! Stone Free!!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Recognizing Jolyne's nobility, F.F. inhabits a deceased inmate's body and becomes Jolyne's loyal, water-loving companion!" },
+    ],
+  },
+  {
+    ch: 6, title: "Jumping Jack Flash: Zero Gravity!", location: "Prison Waste Chute", hero: "jolyne", enemy: "langrangler", stage: "prison", diff: "normal",
+    heroLine: "Zero gravity in a vacuum chute?! Stone Free weaves a spacesuit!",
+    enemyLine: "Jumping Jack Flash removes gravity and air pressure completely!",
+    intro: [
+      { s: "narrator", t: "Pucci sends inmate Lang Rangler to eliminate Jolyne! His Stand 'Jumping Jack Flash' creates a zero-gravity vacuum where air pressure boils human blood!" },
+      { s: "enemy", t: "In zero gravity, your blood boils in seconds! Floating debris shoots like cannonballs!" },
+      { s: "hero", t: "Stone Free's string weaves a airtight space suit around my body!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Using Weather Report's cloud suit, Jolyne pinpoints Lang Rangler in the vacuum and delivers an ORA barrage!" },
+    ],
+  },
+  {
+    ch: 7, title: "Limp Bizkit Zombie Invisibility", location: "Prison All-Gator Guard House", hero: "ermes", enemy: "sportsmaxx", stage: "prison", diff: "normal",
+    heroLine: "You murdered my sister Gloria... Kiss will tear you to pieces!",
+    enemyLine: "Limp Bizkit turns dead corpses into invisible bloodthirsty zombies!",
+    intro: [
+      { s: "narrator", t: "Ermes confronts Sports Maxx—the mobster who murdered her sister Gloria years ago! His Stand 'Limp Bizkit' resurrects invisible flesh-eating corpses!" },
+      { s: "enemy", t: "You can't see invisible zombies clawing your throat out, Ermes!" },
+      { s: "hero", t: "I don't need to see them... I'll coat this room in pipe water to see their footsteps!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Ermes traps Sports Maxx in a water-pipe burst with Kiss stickers, fulfilling her sister's vengeance!" },
+    ],
+  },
+  {
+    ch: 8, title: "Dragon's Dream Feng Shui", location: "Punishment Ward Drowning Cell", hero: "ff", enemy: "kenzou", stage: "prison", diff: "normal",
+    heroLine: "Water is my life force... F.F. plankton finger shot!!",
+    enemyLine: "Dragon's Dream shows me the exact lucky Feng Shui kill angle!",
+    intro: [
+      { s: "narrator", t: "In the punishment ward, 78-year-old cult leader Kenzou uses 'Dragon's Dream'—a neutral dragon compass that calculates 100% fatal Feng Shui attack vectors!" },
+      { s: "enemy", t: "Standing in the lucky Feng Shui position makes me completely invincible!" },
+      { s: "hero", t: "With Anasui's Diver Down, we'll restructure your legs into spring coils!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "F.F. and Anasui outsmart Dragon's Dream, kicking Kenzou straight into an electric chair!" },
+    ],
+  },
+  {
+    ch: 9, title: "Green Baby's Birth", location: "Punishment Ward Greenhouse", hero: "jolyne", enemy: "greenbaby", stage: "prison", diff: "normal",
+    heroLine: "Approaching the baby shrinks me by half every step?! Stone Free!",
+    enemyLine: "Green Baby's paradox shrinks anyone who walks closer toward zero!",
+    intro: [
+      { s: "narrator", t: "From DIO's bone, a mysterious homunculus 'Green Baby' is born! Its Stand creates Zeno's paradox—halving the size of anyone who approaches it infinitely!" },
+      { s: "enemy", t: "Walk closer and you shrink to the size of an atom!" },
+      { s: "hero", t: "I'll attach Stone Free's string to the baby so its own pull drags us together at full size!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Jolyne reaches the Green Baby, but Pucci fuses with it—awakening the countdown to Heaven!" },
+    ],
+  },
+  {
+    ch: 10, title: "Jail House Lock: 3 Memory Limit!", location: "Prison Main Gate", hero: "jolyne", enemy: "miumieu", stage: "prison", diff: "normal",
+    heroLine: "I can only remember 3 things... So I printed Pucci's face on my skin!",
+    enemyLine: "Jail House Lock limits your memory to ONLY THREE new things at once!",
+    intro: [
+      { s: "narrator", t: "Head guard Miu Miu ambushes Jolyne with 'Jail House Lock'—a terrifying Stand that limits a victim's memory to ONLY THREE pieces of new information at any time!" },
+      { s: "enemy", t: "Item 1: bullet. Item 2: wall. Item 3: me. Forget item 1—you're shot!" },
+      { s: "hero", t: "Stone Free wove Pucci's face as binary string art on my arm—I don't NEED to remember!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Jolyne uses string binary art to bypass the memory limit and knocks Miu Miu out—escaping Green Dolphin Street Prison!" },
+    ],
+  },
+  {
+    ch: 11, title: "Bohemian Rhapsody: Fictional Escapes", location: "Orlando Highway", hero: "weather", enemy: "ungalo", stage: "canaveral", diff: "normal",
+    heroLine: "Fictional characters coming to life?! Weather Report heavy atmosphere!",
+    enemyLine: "Bohemian Rhapsody brings EVERY anime and storybook character to life!",
+    intro: [
+      { s: "narrator", t: "Outside prison, DIO's son Ungalo unleashes 'Bohemian Rhapsody'—bringing every fictional character, manga hero, and fairy tale to life across the globe!" },
+      { s: "enemy", t: "Spider-Man, Pinocchio, and Kenshiro are real now! Fantasy consumes reality!" },
+      { s: "hero", t: "I created a new superhero character whose ONLY power is putting all fictional characters back in their books!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Weather Report's clever hero 'Put-Back Man' seals all fictional characters back into books—causing Ungalo to lose all hope!" },
+    ],
+  },
+  {
+    ch: 12, title: "Sky High: Flying Rods", location: "Orlando Hospital Rooftop", hero: "jolyne", enemy: "rikiel", stage: "canaveral", diff: "normal",
+    heroLine: "Sky High's rods drain my body heat?! I'll set MYSELF on fire!",
+    enemyLine: "Sky High controls cryptid Rods that feed on your body temperature!",
+    intro: [
+      { s: "narrator", t: "DIO's second son Rikiel attacks with 'Sky High'—commanding invisible flying cryptid Rods that drain body heat from specific organs, causing instant blindness and paralysis!" },
+      { s: "enemy", t: "My Rods drain the heat from your brainstem! You can't even stand!" },
+      { s: "hero", t: "If I light my own clothes on fire, your Rods can't find a temperature cold spot!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Fighting through flames with pure Joestar grit, Jolyne delivers a devastating ORA barrage to Rikiel!" },
+    ],
+  },
+  {
+    ch: 13, title: "Under World Memory Dig", location: "Orlando Underground Tunnel", hero: "jolyne", enemy: "versus", stage: "prison", diff: "normal",
+    heroLine: "Unearthing a plane crash memory underground?! Stone Free!!",
+    enemyLine: "Under World digs up the earth's memory of past tragic accidents!",
+    intro: [
+      { s: "narrator", t: "DIO's third son Donatello Versus uses 'Under World'—digging up the earth's memories of past fatal plane crashes and trapping Jolyne and Ermes inside!" },
+      { s: "enemy", t: "You're trapped inside the exact memory of a 1992 plane crash! In 2 minutes, everyone dies!" },
+      { s: "hero", t: "Anasui's Diver Down hides inside the passenger seats to absorb the crash impact!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Diver Down absorbs the crash force, allowing Jolyne to retrieve Jotaro's Memory Disc from Versus!" },
+    ],
+  },
+  {
+    ch: 14, title: "Heavy Weather Snail Transmutation", location: "Orlando City Streets", hero: "weather", enemy: "pucci", stage: "cairo", diff: "bizarre",
+    heroLine: "Pucci... You ruined my life and killed my sister... HEAVY WEATHER!!",
+    enemyLine: "C-MOON inverts gravity! You cannot touch me, Weather!",
+    intro: [
+      { s: "narrator", t: "Regaining his lost memory Disc, Weather Report unleashes his true terrifying Stand 'Heavy Weather'—refracting atmospheric light rays that subliminally transform anyone who sees them into snails!" },
+      { s: "hero", t: "Heavy Weather's rainbow light rays turn the entire city into snails... Pucci ends here!!" },
+      { s: "enemy", t: "I blinded my own eyes so I can't see the light rays! C-MOON!!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Pucci uses C-MOON's gravity inversion to strike Weather Report from behind—killing Weather, but leaving Weather's Stand Disc for Anasui and Jolyne!" },
+    ],
+  },
+  {
+    ch: 15, title: "C-MOON Gravity Inversion", location: "Cape Canaveral Space Center", hero: "jolyne", enemy: "pucci", stage: "canaveral", diff: "bizarre",
+    heroLine: "You inverted my heart inside-out?! I wove a Möbius strip out of string!",
+    enemyLine: "C-MOON makes Cape Canaveral the center of gravity! Everything falls sideways!",
+    intro: [
+      { s: "narrator", t: "At Cape Canaveral, Pucci's Stand evolves into 'C-MOON'—turning gravity 90 degrees sideways and turning anything it punches inside-out!" },
+      { s: "enemy", t: "One punch from C-MOON turns your heart inside-out, Jolyne!" },
+      { s: "hero", t: "A Möbius strip has NO inside or outside! Stone Free wove a Möbius loop in my chest!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Jolyne's Möbius strip technique negates C-MOON's inversion! But as the new moon rises over the shuttle tower, Pucci reaches the exact gravitational coordinates..." },
+    ],
+  },
+  {
+    ch: 16, title: "Made in Heaven Awakens!", location: "Shuttle Launch Tower", hero: "jotaro", enemy: "pucci", stage: "canaveral", diff: "bizarre",
+    heroLine: "Star Platinum: THE WORLD!! Time stop!!",
+    enemyLine: "MADE IN HEAVEN accelerates time to infinity! Humanity reaches fate!",
+    intro: [
+      { s: "narrator", t: "Jotaro awakens from his coma and arrives at Cape Canaveral just as Pucci achieves the ultimate Stand—'MADE IN HEAVEN', which accelerates time for the entire universe toward infinity!" },
+      { s: "enemy", t: "Time is accelerating! Sunsets, moons, and oceans move in split seconds! MADE IN HEAVEN!!" },
+      { s: "hero", t: "Even with accelerated time... Star Platinum can still stop time for 5 seconds!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Jotaro stops time, but Pucci moves at light-speed within the accelerated world—forcing Jotaro to choose between saving Jolyne from thrown knives or striking Pucci!" },
+    ],
+  },
+  {
+    ch: 17, title: "The Ocean Sacrifice", location: "Cape Canaveral Ocean", hero: "jolyne", enemy: "pucci", stage: "canaveral", diff: "bizarre",
+    heroLine: "Anasui, Jotaro, Ermes... Fly away on this dolphin, Emporio!!",
+    enemyLine: "The old universe is ending! None of you can alter fate!",
+    intro: [
+      { s: "narrator", t: "One by one, the heroes fall protecting each other in the light-speed universe acceleration. Jolyne ties young Emporio to a dolphin with Stone Free's string." },
+      { s: "enemy", t: "It's over, Jolyne Cujoh! The Joestar bloodline ends right here!" },
+      { s: "hero", t: "Emporio... survive and reach the new world! Stone Free!!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Jolyne holds off Pucci in the ocean waves so Emporio can escape into the accelerating universe reset!" },
+    ],
+  },
+  {
+    ch: 18, title: "FINAL BOSS: WHAT A WONDERFUL WORLD!", location: "New Universe Green Dolphin Prison", hero: "weather", enemy: "pucci", stage: "prison", diff: "bizarre", bossHp: 145,
+    heroLine: "Weather Report's Stand Disc is inside me... Oxygen 100% toxicity, Pucci!!",
+    enemyLine: "I am the prophet of the new universe! You cannot defeat Made in Heaven!!",
+    intro: [
+      { s: "narrator", t: "The grand finale of Part 6! In the reset universe, Pucci corners Emporio inside the new prison—unaware that Emporio inserted Weather Report's Stand Disc into his head!" },
+      { s: "enemy", t: "In this new world, everyone knows their fate! Made in Heaven is absolute!!" },
+      { s: "hero", t: "Weather Report's Stand controlled the room's air... 100% pure oxygen toxicity destroys your lungs!" },
+    ],
+    defeat: [
+      { s: "narrator", t: "Paralyzed by pure oxygen poisoning, Pucci collapses as Weather Report crushes Made in Heaven—erasing Pucci from existence and creating a bright, peaceful new world where Jolyne and her friends live happily." },
+      { s: "hero", t: "My name is Emporio... What a wonderful world." },
+    ],
+  },
+];

@@ -8,6 +8,7 @@
     "pucci", "jolyne", "petshop", "mariah", "anubis", "steelydan", "arabiafats", "iggy",
     "holhorse", "grayfly", "rohan", "okuyasu", "keicho", "trish", "bucciarati", "mista",
     "narancia", "koichi", "weather", "vanillaice", "ermes",
+    "abbacchio", "fugo", "risotto", "prosciutto", "ghiaccio", "cioccolata", "ff", "anasui", "langrangler", "rikiel",
   ]);
 
   function fighterUrl(id, ultForm = false) {

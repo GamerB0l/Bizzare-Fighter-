@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>BIZARRE STAND ARENA 3D — JoJo Fighting Game</title>
   <link rel="icon" type="image/webp" href="assets/fighters_opt/jotaro.webp" />
-  <link rel="stylesheet" href="styles.css?v=49" />
+  <link rel="stylesheet" href="styles.css?v=57" />
 </head>
 <body>
   <div id="app" class="app">
@@ -18,7 +18,7 @@
 
       <div class="hub-content">
         <div class="hub-hero-head">
-          <div class="title-tag">ゴゴゴ 68 STAND USERS · PARTS 1–6 · 3D ARENA ゴゴゴ</div>
+          <div class="title-tag">ゴゴゴ 78 STAND USERS · PARTS 1–6 · 3D ARENA ゴゴゴ</div>
           <h1 class="hub-title">BIZARRE <span>FIGHTER</span></h1>
           <button type="button" id="fullscreenHubBtn" class="sec-btn hub-full-btn" title="Fullscreen Landscape">⛶ FULL</button>
         </div>
@@ -34,7 +34,7 @@
           <button type="button" id="hubStoryBtn" class="hub-card card-story">
             <div class="hub-card-icon">📖</div>
             <div class="hub-card-title">STORY MODE</div>
-            <div class="hub-card-sub">Part 3: Stardust Crusaders (29 Ch.) &amp; Part 4: Morioh (23 Ch.)</div>
+            <div class="hub-card-sub">Part 3: Stardust (29 Ch), Part 4: Morioh (23 Ch), Part 5: Golden Wind (20 Ch), Part 6: Stone Ocean (18 Ch)</div>
             <span class="hub-card-cta">START STORY ➔</span>
           </button>
 
@@ -54,6 +54,8 @@
             <span class="hub-stat">🔥 STREAK: <b id="statStreak">0</b></span>
             <span class="hub-stat">📖 P3: <b id="statP3">0/29</b></span>
             <span class="hub-stat">💎 P4: <b id="statP4">0/23</b></span>
+            <span class="hub-stat">🐞 P5: <b id="statP5">0/20</b></span>
+            <span class="hub-stat">🦋 P6: <b id="statP6">0/18</b></span>
             <span class="hub-stat">💀 FINISHERS: <b id="statFin">0</b></span>
           </div>
           <button type="button" id="hubQuickFightBtn" class="fight-btn small hub-quick-btn">🎲 INSTANT FIGHT</button>
@@ -92,8 +94,10 @@
         <div class="story-list-wrap">
           <div class="story-header-bar">
             <div class="pill-group" id="storyPartSelect">
-              <button type="button" class="pill active" data-spart="3">PART 3 (29)</button>
-              <button type="button" class="pill" data-spart="4">PART 4 (23)</button>
+              <button type="button" class="pill active" data-spart="3">P3 (29)</button>
+              <button type="button" class="pill" data-spart="4">P4 (23)</button>
+              <button type="button" class="pill" data-spart="5">P5 (20)</button>
+              <button type="button" class="pill" data-spart="6">P6 (18)</button>
             </div>
             <span id="storyProgressText" class="story-progress-text">0/29 CLEARED</span>
           </div>
@@ -229,7 +233,7 @@
         <div class="menu-right">
           <div class="roster-toolbar">
             <div class="pick-indicator" id="pickIndicator">PICKING: <b>PLAYER 1</b></div>
-            <input type="text" id="rosterSearch" class="roster-search" placeholder="🔍 Search 68..." autocomplete="off" />
+            <input type="text" id="rosterSearch" class="roster-search" placeholder="🔍 Search 78..." autocomplete="off" />
             <div class="pill-group part-tabs" id="partFilter">
               <button type="button" class="pill active" data-part="all">ALL</button>
               <button type="button" class="pill" data-part="12">P1-2</button>
@@ -528,10 +532,10 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-  <script src="sprites.js?v=49"></script>
-  <script src="finishers.js?v=51"></script>
-  <script src="story.js?v=43"></script>
-  <script src="renderer3d.js?v=49"></script>
-  <script src="game.js?v=52"></script>
+  <script src="sprites.js?v=57"></script>
+  <script src="finishers.js?v=57"></script>
+  <script src="story.js?v=57"></script>
+  <script src="renderer3d.js?v=57"></script>
+  <script src="game.js?v=57"></script>
 </body>
 </html>
