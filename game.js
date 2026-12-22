@@ -2602,6 +2602,11 @@
     "weather:pucci": "Brother... Heavy Weather ends your Heaven!",
   };
 
+  const VERSIONED_ROSTER_THUMBS = new Set([
+    "abbacchio", "fugo", "risotto", "prosciutto", "ghiaccio", "cioccolata",
+    "ff", "anasui", "langrangler", "rikiel",
+  ]);
+
   const CHAR_PARTS = {
     jonathan: "12", kars: "12", caesar: "12",
     jotaro: "3", dio: "3", joseph: "3", avdol: "3", kakyoin: "3", polnareff: "3",
@@ -2951,6 +2956,7 @@
 
     for (const id of filteredIds) {
       const c = ROSTER[id];
+      const thumbCacheBuster = VERSIONED_ROSTER_THUMBS.has(id) ? "?v=ed278cf" : "";
       const isP1 = selectedPlayer === id;
       const isP2 = !p2Disabled && selectedOpponent === id;
       const card = document.createElement("button");
@@ -2960,7 +2966,7 @@
         ${isP1 ? '<span class="card-pick-badge p1">P1</span>' : ""}
         ${isP2 ? '<span class="card-pick-badge p2">P2</span>' : ""}
         <div class="char-portrait" style="border-color: ${c.standPrimary}">
-          <img src="assets/thumbs/${c.id}.webp" alt="${c.name}" loading="lazy" decoding="async" />
+          <img src="assets/thumbs/${c.id}.webp${thumbCacheBuster}" alt="${c.name}" loading="lazy" decoding="async" />
         </div>
         <div class="char-name">${c.name}</div>
         <div class="char-stand">${c.standName}</div>
