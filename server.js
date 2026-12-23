@@ -84,6 +84,17 @@ function pushSSE(res, eventName, payload) {
   }
 }
 
+// Queue + SSE push (mirrors api/index.js): the queue serves the client's
+// /api/room/poll fallback when SSE is down, e.g. a phone network switch.
+function queueMessage(room, targetRole, eventName, payload) {
+  const key = targetRole === 1 ? "p1Queue" : "p2Queue";
+  if (!room[key]) room[key] = [];
+  room[key].push({ event: eventName, data: payload, id: Date.now() + Math.random() });
+  if (room[key].length > 30) room[key].shift();
+  const res = targetRole === 1 ? room.p1Res : room.p2Res;
+  pushSSE(res, eventName, payload);
+}
+
 // Periodic cleanup of stale rooms (>30 min inactive) + SSE heartbeat
 setInterval(() => {
   const now = Date.now();
@@ -168,6 +179,8 @@ async function handleApi(req, res, parsedUrl) {
         hazards,
         p1Res: null,
         p2Res: null,
+        p1Queue: [],
+        p2Queue: [],
         started: false,
         createdAt: Date.now(),
         lastActivity: Date.now(),
@@ -195,14 +208,17 @@ async function handleApi(req, res, parsedUrl) {
       room.started = true;
       room.lastActivity = Date.now();
 
-      // Notify Host (Player 1) that Player 2 joined!
-      pushSSE(room.p1Res, "start", {
+      // Notify both players that Player 2 joined! (queued for poll
+      // fallback + pushed over SSE to whoever is already connected)
+      const startPayload = {
         code,
         p1Char: room.p1Char,
         p2Char: room.p2Char,
         stage: room.stage || "cairo",
         hazards: room.hazards !== false,
-      });
+      };
+      queueMessage(room, 1, "start", startPayload);
+      queueMessage(room, 2, "start", startPayload);
 
       return sendJson(res, 200, {
         code,
@@ -246,21 +262,45 @@ async function handleApi(req, res, parsedUrl) {
     pushSSE(res, "connected", { code, player, started: room.started, p1Char: room.p1Char, p2Char: room.p2Char });
 
     if (room.started && room.p1Char && room.p2Char) {
+      // Only the newly (re)connected player gets the start push. Pushing
+      // to both made the host restart the match whenever the guest's SSE
+      // connected or reconnected.
       const payload = { code, p1Char: room.p1Char, p2Char: room.p2Char, stage: room.stage || "cairo", hazards: room.hazards !== false };
-      pushSSE(room.p1Res, "start", payload);
-      pushSSE(room.p2Res, "start", payload);
+      pushSSE(res, "start", payload);
+      // Tell the peer this player is (back) online. Without this, a phone
+      // whose SSE auto-reconnects after a screen lock stays silent until
+      // it happens to send input/state, and the other phone's peer_left
+      // grace timer would still expire and abandon the match.
+      const peerRole = player === 1 ? 2 : 1;
+      const peerRes = peerRole === 1 ? room.p1Res : room.p2Res;
+      if (peerRes && !peerRes.writableEnded) {
+        queueMessage(room, peerRole, "peer_back", { player });
+      }
     }
 
     req.on("close", () => {
       if (player === 1 && room.p1Res === res) {
         room.p1Res = null;
-        pushSSE(room.p2Res, "peer_left", { player: 1 });
+        queueMessage(room, 2, "peer_left", { player: 1 });
       } else if (player === 2 && room.p2Res === res) {
         room.p2Res = null;
-        pushSSE(room.p1Res, "peer_left", { player: 2 });
+        queueMessage(room, 1, "peer_left", { player: 2 });
       }
     });
     return;
+  }
+
+  if (pathname === "/api/room/poll" && req.method === "GET") {
+    const code = String(parsedUrl.searchParams.get("code") || "").trim().toUpperCase();
+    const player = Number(parsedUrl.searchParams.get("player") || 0);
+    const room = rooms.get(code);
+    if (!room || (player !== 1 && player !== 2)) {
+      return sendJson(res, 404, { error: "Room not found" });
+    }
+    room.lastActivity = Date.now();
+    const key = player === 1 ? "p1Queue" : "p2Queue";
+    const messages = (room[key] || []).splice(0, 30);
+    return sendJson(res, 200, { messages, started: room.started });
   }
 
   if (pathname === "/api/room/input" && req.method === "POST") {
@@ -270,7 +310,7 @@ async function handleApi(req, res, parsedUrl) {
       const room = rooms.get(code);
       if (!room) return sendJson(res, 404, { error: "Room not found" });
       room.lastActivity = Date.now();
-      pushSSE(room.p1Res, "p2_input", {
+      queueMessage(room, 1, "p2_input", {
         inputs: body.inputs || {},
         pressed: body.pressed || {},
       });
@@ -287,7 +327,7 @@ async function handleApi(req, res, parsedUrl) {
       const room = rooms.get(code);
       if (!room) return sendJson(res, 404, { error: "Room not found" });
       room.lastActivity = Date.now();
-      pushSSE(room.p2Res, "state", body.state);
+      queueMessage(room, 2, "state", body.state);
       return sendJson(res, 200, { ok: true });
     } catch (err) {
       return sendJson(res, 400, { error: err.message });
@@ -301,8 +341,8 @@ async function handleApi(req, res, parsedUrl) {
       const room = rooms.get(code);
       if (!room) return sendJson(res, 404, { error: "Room not found" });
       room.lastActivity = Date.now();
-      pushSSE(room.p1Res, "rematch", { by: body.player });
-      pushSSE(room.p2Res, "rematch", { by: body.player });
+      queueMessage(room, 1, "rematch", { by: body.player });
+      queueMessage(room, 2, "rematch", { by: body.player });
       return sendJson(res, 200, { ok: true });
     } catch (err) {
       return sendJson(res, 400, { error: err.message });
@@ -317,8 +357,8 @@ async function handleApi(req, res, parsedUrl) {
       if (!room) return sendJson(res, 404, { error: "Room not found" });
       room.lastActivity = Date.now();
       const payload = { player: Number(body.player || 1), text: String(body.text || "ゴゴゴ").slice(0, 32) };
-      pushSSE(room.p1Res, "taunt", payload);
-      pushSSE(room.p2Res, "taunt", payload);
+      queueMessage(room, 1, "taunt", payload);
+      queueMessage(room, 2, "taunt", payload);
       return sendJson(res, 200, { ok: true });
     } catch (err) {
       return sendJson(res, 400, { error: err.message });
@@ -333,12 +373,12 @@ async function handleApi(req, res, parsedUrl) {
       const room = rooms.get(code);
       if (room) {
         if (player === 1) {
-          pushSSE(room.p2Res, "peer_left", { player: 1 });
+          queueMessage(room, 2, "peer_left", { player: 1 });
           rooms.delete(code);
         } else if (player === 2) {
           room.p2Char = null;
           room.started = false;
-          pushSSE(room.p1Res, "peer_left", { player: 2 });
+          queueMessage(room, 1, "peer_left", { player: 2 });
         }
       }
       return sendJson(res, 200, { ok: true });

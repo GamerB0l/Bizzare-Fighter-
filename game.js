@@ -2787,6 +2787,11 @@
     syncTimer: 0,
     lastP2Payload: "",
     pendingFx: [],
+    startKey: "", // code|p1Char|p2Char of the match already started (duplicate-start guard)
+    lastPeerMsgAt: 0,
+    peerLeftAt: 0,
+    pollInterval: null,
+    _connSeq: 0,
   };
 
   function queueNetFx(ev) {
@@ -8084,11 +8089,29 @@
     net.code = "";
     net.pendingFx = [];
     net.lastP2Payload = "";
+    net.startKey = "";
+    net.lastPeerMsgAt = 0;
+    net.peerLeftAt = 0;
     roomStatusBox.classList.add("hidden");
   }
 
   function handleRoomMessage(event, data) {
+    if (event === "peer_left") {
+      net.peerLeftAt = performance.now();
+    } else {
+      net.lastPeerMsgAt = performance.now();
+      net.peerLeftAt = 0;
+    }
     if (event === "start") {
+      // Duplicate-start guard: the server can deliver "start" more than once
+      // for the same match (join push + SSE connect push, or an SSE
+      // auto-reconnect on a phone). Restarting on every copy resets the
+      // round mid-fight, so ignore repeats for the match already running.
+      const startKey = `${net.code}|${data.p1Char}|${data.p2Char}`;
+      if (match && net.startKey === startKey && !battleScreen.classList.contains("hidden")) {
+        return;
+      }
+      net.startKey = startKey;
       selectedPlayer = data.p1Char;
       selectedOpponent = data.p2Char;
       if (data.stage && (STAGE_ORDER.includes(data.stage) || data.stage === "dreamworld")) selectedStage = data.stage;
@@ -8120,9 +8143,25 @@
       const who = Number(data.player) === 1 ? match.p1 : match.p2;
       spawnText(who.x, who.y - 160, data.text || "ゴゴゴ", "#fef08a", 24, true);
     } else if (event === "peer_left") {
+      // A phone SSE drop (screen lock, app switch, network hiccup) also
+      // fires peer_left, and EventSource auto-reconnects seconds later.
+      // Give the peer a grace window to come back instead of instantly
+      // abandoning the match; only leave if nobody has heard from them.
+      // 30s (not a few seconds) so a player who closed/reopened the game
+      // on their phone can rejoin by code before the host gives up and
+      // deletes the room.
+      if (net.role === 1) {
+        inputs[2] = makeBlankInput();
+        pressed[2] = makeBlankPressed();
+      }
       if (!battleScreen.classList.contains("hidden")) {
-        showBanner("DISCONNECTED", "OPPONENT LEFT ROOM", 2.2);
-        setTimeout(() => returnToMenu(), 1900);
+        showBanner("DISCONNECTED", "OPPONENT LEFT — WAITING...", 30);
+        const leftAt = net.peerLeftAt;
+        setTimeout(() => {
+          if (net.active && net.peerLeftAt === leftAt && performance.now() - net.lastPeerMsgAt > 30000) {
+            returnToMenu();
+          }
+        }, 31000);
       } else {
         roomStatusText.textContent = "Opponent disconnected. Waiting...";
       }
@@ -8134,15 +8173,58 @@
   function connectRoomSSE(code, role) {
     if (net.es) net.es.close();
     if (net.pollInterval) clearInterval(net.pollInterval);
+    net.pollInterval = null;
     net.active = true;
     net.role = role;
     net.code = code;
+    net.lastPeerMsgAt = performance.now();
+    net.peerLeftAt = 0;
+    const connSeq = ++net._connSeq;
 
-    // 1. Primary EventSource (SSE) Connection
+    // HTTP polling fallback: ONLY while the SSE connection is down.
+    // (It used to poll every 150ms forever alongside SSE — hundreds of
+    // wasted requests per match, all 404s on the Render server.)
+    let isPolling = false;
+    const seenMsgIds = new Set();
+    const stopPolling = () => {
+      if (connSeq !== net._connSeq) return;
+      if (net.pollInterval) {
+        clearInterval(net.pollInterval);
+        net.pollInterval = null;
+      }
+    };
+    const startPolling = () => {
+      if (connSeq !== net._connSeq || !net.active || net.pollInterval) return;
+      net.pollInterval = setInterval(async () => {
+        if (!net.active || isPolling || !net.code || connSeq !== net._connSeq) return;
+        isPolling = true;
+        try {
+          const res = await fetch(apiUrl(`/api/room/poll?code=${encodeURIComponent(net.code)}&player=${net.role}`), { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            for (const msg of (data.messages || [])) {
+              if (msg && msg.id && !seenMsgIds.has(msg.id)) {
+                seenMsgIds.add(msg.id);
+                if (seenMsgIds.size > 100) seenMsgIds.clear();
+                handleRoomMessage(msg.event, msg.data);
+              }
+            }
+          }
+        } catch {
+          /* ignore polling error */
+        } finally {
+          isPolling = false;
+        }
+      }, 150);
+    };
+
+    // 1. Primary EventSource (SSE) Connection (auto-reconnects on its own)
     try {
       const es = new EventSource(apiUrl(`/api/room/events?code=${encodeURIComponent(code)}&player=${role}`));
       net.es = es;
-      for (const evtName of ["start", "p2_input", "state", "rematch", "taunt", "peer_left"]) {
+      es.onopen = stopPolling;
+      es.onerror = startPolling;
+      for (const evtName of ["start", "p2_input", "state", "rematch", "taunt", "peer_left", "peer_back"]) {
         es.addEventListener(evtName, (e) => {
           try { handleRoomMessage(evtName, JSON.parse(e.data)); } catch (err) {
             console.error("room event failed", evtName, err);
@@ -8154,32 +8236,8 @@
       }
     } catch {
       /* fallback to HTTP polling */
+      startPolling();
     }
-
-    // 2. HTTP Polling Fallback (150ms interval — ensures 100% reliability on Vercel Serverless)
-    let isPolling = false;
-    const seenMsgIds = new Set();
-    net.pollInterval = setInterval(async () => {
-      if (!net.active || isPolling || !net.code) return;
-      isPolling = true;
-      try {
-        const res = await fetch(apiUrl(`/api/room/poll?code=${encodeURIComponent(net.code)}&player=${net.role}`), { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          for (const msg of (data.messages || [])) {
-            if (msg && msg.id && !seenMsgIds.has(msg.id)) {
-              seenMsgIds.add(msg.id);
-              if (seenMsgIds.size > 100) seenMsgIds.clear();
-              handleRoomMessage(msg.event, msg.data);
-            }
-          }
-        }
-      } catch {
-        /* ignore polling error */
-      } finally {
-        isPolling = false;
-      }
-    }, 150);
   }
 
   function updateGame(dt) {
@@ -11538,7 +11596,7 @@
   }
 
   createRoomBtn.addEventListener("click", async () => {
-    sfx.ensure();
+    try { sfx.ensure(); } catch (e) { console.warn("audio init skipped", e); }
     leaveOnlineRoom(true);
     roomStatusBox.classList.remove("hidden");
     roomStatusText.textContent = "Creating room...";
@@ -11565,7 +11623,7 @@
   });
 
   joinRoomBtn.addEventListener("click", async () => {
-    sfx.ensure();
+    try { sfx.ensure(); } catch (e) { console.warn("audio init skipped", e); }
     const code = (roomCodeInput.value || "").trim().toUpperCase();
     if (code.length < 4) {
       roomStatusBox.classList.remove("hidden");
@@ -11591,6 +11649,7 @@
       if (typeof data.hazards === "boolean") hazardsEnabled = data.hazards;
       gameMode = "online";
       connectRoomSSE(data.code, 2);
+      net.startKey = `${data.code}|${data.p1Char}|${data.p2Char}`;
       startNewMatch();
     } catch (err) {
       roomStatusText.textContent = /fetch|network/i.test(err.message || "") ? SERVER_OFFLINE_MSG : err.message;
@@ -11674,9 +11733,11 @@
       const params = new URLSearchParams(window.location.search);
       const roomParam = (params.get("room") || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4);
       if (roomParam.length === 4) {
-        homeHubScreen.classList.add("hidden");
-        storyScreen.classList.add("hidden");
+        // Show the menu FIRST: there is no storyScreen element (story is a
+        // panel inside the menu), and touching a missing screen here used
+        // to throw, leaving every screen hidden = black invite-link page.
         menuScreen.classList.remove("hidden");
+        homeHubScreen.classList.add("hidden");
         const onlineBtn = modeSelect.querySelector('[data-mode="online"]');
         if (onlineBtn) onlineBtn.click();
         roomCodeInput.value = roomParam;
@@ -11892,6 +11953,7 @@
     if (homeHubScreen) homeHubScreen.classList.add("hidden");
     menuScreen.classList.add("hidden");
     connectRoomSSE(autoRoom, role);
+    net.startKey = `${autoRoom}|${selectedPlayer}|${selectedOpponent}`;
     startNewMatch();
     if (p1NameEl) p1NameEl.textContent = `${p1Nick} · ${match.p1.cfg.name}`;
     if (p2NameEl) p2NameEl.textContent = `${p2Nick} · ${match.p2.cfg.name}`;
