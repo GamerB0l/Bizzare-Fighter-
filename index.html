@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>BIZARRE STAND ARENA 3D — JoJo Fighting Game</title>
   <link rel="icon" type="image/webp" href="assets/fighters_opt/jotaro.webp" />
-  <link rel="stylesheet" href="styles.css?v=57" />
+  <link rel="stylesheet" href="styles.css?v=58" />
 </head>
 <body>
   <div id="app" class="app">
@@ -178,6 +178,10 @@
               <button type="button" class="pill" data-stage="canaveral">🚀 Cape</button>
               <button type="button" class="pill active" id="hazardToggleBtn" data-hazard="toggle">⚠️ ON</button>
             </div>
+            <div class="pill-group" id="qualitySelect">
+              <button type="button" class="pill" id="perfToggleBtn" data-perf="toggle" aria-pressed="false">⚡ PERF MODE: OFF</button>
+              <button type="button" class="pill active" id="voiceToggleBtn" data-voice="toggle" aria-pressed="true">🎙️ VOICE: ON</button>
+            </div>
           </div>
 
           <!-- Online Room Code Panel (shown in 🌐 ROOM mode) -->
@@ -283,7 +287,9 @@
             <div class="hud-mini-btns">
               <button type="button" id="movesBtn" class="mini-btn" title="Move List & Pause">?</button>
               <button type="button" id="bgmBtn" class="mini-btn" title="Toggle Battle Music">🎵</button>
+              <button type="button" id="voiceHudBtn" class="mini-btn" title="Toggle Voice Announcer">🎙️</button>
               <button type="button" id="toggle3dBtn" class="mini-btn" title="Toggle 3D / 2D">3D</button>
+              <button type="button" id="perfHudBtn" class="mini-btn" title="Toggle Performance Mode">⚡</button>
               <button type="button" id="fullscreenHudBtn" class="mini-btn" title="Fullscreen">⛶</button>
               <button type="button" id="muteBtn" class="mini-btn" title="Toggle SFX">🔊</button>
               <button type="button" id="backMenuBtn" class="mini-btn" title="Menu">☰</button>
@@ -536,6 +542,6 @@
   <script src="finishers.js?v=57"></script>
   <script src="story.js?v=57"></script>
   <script src="renderer3d.js?v=58"></script>
-  <script src="game.js?v=60"></script>
+  <script src="game.js?v=61"></script>
 </body>
 </html>

@@ -1722,6 +1722,8 @@ html, body {
 
 .hud-mini-btns {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 4px;
   margin-top: 2px;
   pointer-events: auto;
@@ -1995,6 +1997,15 @@ html, body {
   display: grid;
   place-items: center;
   padding: 0;
+}
+
+.mini-btn.toggle-on {
+  background: linear-gradient(135deg, var(--purple), var(--magenta));
+  color: #fff;
+}
+
+.mini-btn.toggled-off {
+  opacity: 0.45;
 }
 
 /* Anime Dramatic Cut-In Slash Banner */

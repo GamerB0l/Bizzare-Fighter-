@@ -2202,8 +2202,13 @@
   const bgm = new BattleBGM();
 
   // JoJo Arcade Voice Announcer (All voices ON except Dramatic Finish!)
+  // Voice-off is stored separately from SFX mute and BGM: turning voice off
+  // silences only these spoken lines (and cancels any line still talking).
+  const VOICE_KEY = "bf-voice-enabled";
+  let voiceStored = null;
+  try { voiceStored = localStorage.getItem(VOICE_KEY); } catch {}
   const voice = {
-    enabled: true,
+    enabled: voiceStored !== "0",
     speak(text, pitch = 0.85, rate = 1.18) {
       if (!this.enabled || sfx.muted || typeof window.speechSynthesis === "undefined") return;
       try {
@@ -2356,7 +2361,13 @@
   const ctx = canvas.getContext("2d");
   const renderer3d = window.JoJo3DRenderer ? new window.JoJo3DRenderer(threeCanvas) : null;
   const PERF_DPR_INITIAL = window.matchMedia && window.matchMedia("(pointer: coarse)").matches ? 1.5 : 2;
-  let perfDprCap = PERF_DPR_INITIAL;
+  // Performance Mode (toggle on home menu + HUD, stored on this phone):
+  // DPR cap 1, fewer particles/effects, no glow blur. Visual only - damage,
+  // timing and online sync are unchanged, and it is never sent to the peer.
+  const PERF_KEY = "bf-perf-mode";
+  let perfMode = false;
+  try { perfMode = localStorage.getItem(PERF_KEY) === "1"; } catch {}
+  let perfDprCap = perfMode ? 1 : PERF_DPR_INITIAL;
   let perfFrameWindowStart = 0;
   let perfFrameCount = 0;
   let perfFrameAccumMs = 0;
@@ -2399,6 +2410,47 @@
   const fullscreenMenuBtn = document.getElementById("fullscreenMenuBtn");
   const fullscreenHudBtn = document.getElementById("fullscreenHudBtn");
   const muteBtn = document.getElementById("muteBtn");
+  const perfToggleBtn = document.getElementById("perfToggleBtn");
+  const voiceToggleBtn = document.getElementById("voiceToggleBtn");
+  const perfHudBtn = document.getElementById("perfHudBtn");
+  const voiceHudBtn = document.getElementById("voiceHudBtn");
+
+  function applyPerfMode(save = true) {
+    perfDprCap = perfMode ? 1 : PERF_DPR_INITIAL;
+    if (perfToggleBtn) {
+      perfToggleBtn.textContent = perfMode ? "\u26a1 PERF MODE: ON" : "\u26a1 PERF MODE: OFF";
+      perfToggleBtn.classList.toggle("active", perfMode);
+      perfToggleBtn.setAttribute("aria-pressed", String(perfMode));
+    }
+    if (perfHudBtn) {
+      perfHudBtn.classList.toggle("toggle-on", perfMode);
+      perfHudBtn.title = perfMode ? "Performance Mode ON (tap to turn off)" : "Toggle Performance Mode";
+      perfHudBtn.setAttribute("aria-pressed", String(perfMode));
+    }
+    if (save) { try { localStorage.setItem(PERF_KEY, perfMode ? "1" : "0"); } catch {} }
+    resizeCanvas();
+  }
+
+  function setVoiceEnabled(on, save = true) {
+    voice.enabled = Boolean(on);
+    if (!voice.enabled) {
+      try { if (typeof window.speechSynthesis !== "undefined") window.speechSynthesis.cancel(); } catch {}
+    }
+    if (voiceToggleBtn) {
+      voiceToggleBtn.textContent = voice.enabled ? "\ud83c\udf99\ufe0f VOICE: ON" : "\ud83c\udf99\ufe0f VOICE: OFF";
+      voiceToggleBtn.classList.toggle("active", voice.enabled);
+      voiceToggleBtn.setAttribute("aria-pressed", String(voice.enabled));
+    }
+    if (voiceHudBtn) {
+      voiceHudBtn.textContent = voice.enabled ? "\ud83c\udf99\ufe0f" : "\ud83d\udd07";
+      voiceHudBtn.classList.toggle("toggled-off", !voice.enabled);
+      voiceHudBtn.title = voice.enabled ? "Voice Announcer ON (tap to turn off)" : "Voice Announcer OFF (tap to turn on)";
+      voiceHudBtn.setAttribute("aria-pressed", String(voice.enabled));
+    }
+    if (save) { try { localStorage.setItem(VOICE_KEY, voice.enabled ? "1" : "0"); } catch {} }
+  }
+  applyPerfMode(false);
+  setVoiceEnabled(voice.enabled, false);
   const backMenuBtn = document.getElementById("backMenuBtn");
   const movesModal = document.getElementById("movesModal");
   const movesPortrait = document.getElementById("movesPortrait");
@@ -3166,7 +3218,7 @@
     inputs[1] = makeBlankInput();
     inputs[2] = makeBlankInput();
     clearPressed();
-    perfDprCap = PERF_DPR_INITIAL;
+    perfDprCap = perfMode ? 1 : PERF_DPR_INITIAL;
     perfFrameWindowStart = 0;
     perfFrameCount = 0;
     perfFrameAccumMs = 0;
@@ -3219,7 +3271,7 @@
       floatingTexts: [],
       camX: ARENA_W / 2,
       camZoom: 1.05,
-      ambientGo: Array.from({ length: 10 }, () => ({
+      ambientGo: Array.from({ length: perfMode ? 4 : 10 }, () => ({
         x: Math.random() * ARENA_W,
         y: 60 + Math.random() * 290,
         size: 18 + Math.random() * 24,
@@ -3669,6 +3721,10 @@
 
   // ===== EFFECTS HELPERS =====
   function spawnParticles(x, y, color, count = 12, speed = 260, kind = "spark") {
+    if (perfMode) {
+      count = Math.max(2, Math.ceil(count * 0.35));
+      if (match.particles.length > 90) return;
+    }
     for (let i = 0; i < count; i++) {
       const ang = kind === "dust" ? -Math.PI * (0.1 + Math.random() * 0.8) : Math.random() * Math.PI * 2;
       const spd = speed * (0.35 + Math.random() * 0.85);
@@ -3687,6 +3743,7 @@
   }
 
   function spawnShockwave(x, y, color = "#facc15", maxRadius = 90) {
+    if (perfMode && match.shockwaves.length >= 3) return;
     match.shockwaves.push({
       x,
       y,
@@ -3700,6 +3757,7 @@
 
   function spawnSlashArc(x, y, color = "#fef08a", heavy = false) {
     if (!match || !match.slashArcs) return;
+    if (perfMode && match.slashArcs.length >= 2) return;
     match.slashArcs.push({
       x,
       y,
@@ -8814,7 +8872,7 @@
     // Piercing Glowing Eyes
     ctx.fillStyle = "#fef08a";
     ctx.shadowColor = "#fef08a";
-    ctx.shadowBlur = 10;
+    ctx.shadowBlur = perfMode ? 0 : 10;
     ctx.fillRect(sx + dir * 3, sy - 40, 7, 3);
     ctx.shadowBlur = 0;
 
@@ -9600,7 +9658,7 @@
       } else if (p.kind === "bearing") {
         ctx.fillStyle = "#fde047";
         ctx.shadowColor = "#facc15";
-        ctx.shadowBlur = 12;
+        ctx.shadowBlur = perfMode ? 0 : 12;
         ctx.beginPath();
         ctx.arc(0, 0, 7, 0, Math.PI * 2);
         ctx.fill();
@@ -9691,7 +9749,7 @@
       } else if (p.kind === "blood" || p.kind === "hamon") {
         ctx.fillStyle = p.color;
         ctx.shadowColor = p.color;
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = perfMode ? 0 : 10;
         ctx.beginPath();
         ctx.arc(0, 0, 7, 0, Math.PI * 2);
         ctx.fill();
@@ -9711,7 +9769,7 @@
       } else {
         ctx.fillStyle = p.color;
         ctx.shadowColor = p.color;
-        ctx.shadowBlur = 16;
+        ctx.shadowBlur = perfMode ? 0 : 16;
         ctx.beginPath();
         ctx.arc(0, 0, p.kind === "diamond" ? 24 : 17, 0, Math.PI * 2);
         ctx.fill();
@@ -9744,7 +9802,7 @@
         ctx.fill();
       } else {
         ctx.shadowColor = pt.color;
-        ctx.shadowBlur = 8;
+        ctx.shadowBlur = perfMode ? 0 : 8;
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, pt.size * 0.6, 0, Math.PI * 2);
         ctx.fill();
@@ -10680,7 +10738,7 @@
         if (now - perfFrameWindowStart >= 1200) {
           const avgMs = perfFrameAccumMs / Math.max(1, perfFrameCount);
           perfFrameWindowStart = now; perfFrameCount = 0; perfFrameAccumMs = 0;
-          if (avgMs > 27 && perfDprCap > 1) {
+          if (!perfMode && avgMs > 27 && perfDprCap > 1) {
             perfDprCap = Math.max(1, +(perfDprCap - 0.25).toFixed(2));
             resizeCanvas();
           }
@@ -10727,7 +10785,7 @@
     const parent = canvas.parentElement;
     const w = parent ? parent.clientWidth : Math.max(window.innerWidth, window.innerHeight);
     const h = parent ? parent.clientHeight : Math.min(window.innerWidth, window.innerHeight);
-    const dpr = Math.min(window.devicePixelRatio || 1, perfDprCap);
+    const dpr = Math.min(window.devicePixelRatio || 1, perfMode ? 1 : perfDprCap);
     canvas.width = Math.max(320, Math.floor(w * dpr));
     canvas.height = Math.max(200, Math.floor(h * dpr));
     if (renderer3d && renderer3d.enabled) {
@@ -11867,6 +11925,11 @@
     sfx.muted = !sfx.muted;
     muteBtn.textContent = sfx.muted ? "🔇" : "🔊";
   });
+
+  if (perfToggleBtn) perfToggleBtn.addEventListener("click", () => { perfMode = !perfMode; applyPerfMode(); });
+  if (perfHudBtn) perfHudBtn.addEventListener("click", () => { perfMode = !perfMode; applyPerfMode(); });
+  if (voiceToggleBtn) voiceToggleBtn.addEventListener("click", () => setVoiceEnabled(!voice.enabled));
+  if (voiceHudBtn) voiceHudBtn.addEventListener("click", () => setVoiceEnabled(!voice.enabled));
 
   function returnToMenu() {
     isPaused = false;
