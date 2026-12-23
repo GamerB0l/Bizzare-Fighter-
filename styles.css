@@ -584,6 +584,11 @@ html, body {
   color: var(--gold);
   margin-right: 3px;
 }
+.home-move-chip.trait-chip {
+  grid-column: 1 / -1;
+  border-color: rgba(250, 204, 21, 0.55);
+  color: #fde68a;
+}
 
 .home-settings {
   display: flex;
@@ -1684,6 +1689,28 @@ html, body {
 /* Sakuga Black-and-White Manga Impact Frame Flash! */
 .arena-wrap.impact-flash {
   filter: grayscale(1) contrast(2.8) invert(1) brightness(1.15);
+}
+
+/* Time Stop (Jotaro / DIO ults): anime-style full desaturation while time is stopped */
+#battleScreen.time-stop-grey .arena-wrap {
+  filter: grayscale(1) contrast(1.35) brightness(0.88);
+}
+#battleScreen.time-stop-grey .hud {
+  filter: grayscale(1) contrast(1.2) brightness(0.9);
+}
+
+/* King Crimson Time Erase (Diavolo): saturated crimson tear - NOT grey, the
+   arena rips sideways for the erased frames while the HUD stays readable */
+#battleScreen.time-skip-crimson .arena-wrap {
+  filter: saturate(1.7) contrast(1.28) hue-rotate(-14deg) brightness(1.1);
+  animation: kcTimeTear 0.12s steps(2, end) infinite;
+}
+@keyframes kcTimeTear {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px) skewX(-0.6deg); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px) skewX(0.5deg); }
+  100% { transform: translateX(0); }
 }
 
 #threeCanvas,

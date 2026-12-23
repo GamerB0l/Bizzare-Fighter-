@@ -785,11 +785,16 @@
       const stCfg = this.stageConfigs?.[this.activeStageId] || { fog: 0x130826, ambient: 0x9a88c8 };
 
       const isTS = match.timeStopTimer > 0;
-      this.clockGroup.visible = isTS;
-      if (isTS) {
+      const isSkip = (match.timeSkipTimer || 0) > 0;
+      this.clockGroup.visible = isTS && !isSkip;
+      if (isSkip) {
+        // King Crimson: the erased interval floods deep crimson (never Time Stop grey)
+        this.scene.fog.color.setHex(0x2a0208);
+        this.ambientLight.color.setHex(0xff6b6b);
+      } else if (isTS) {
         this.clockGroup.rotation.z += 0.008;
-        this.scene.fog.color.setHex(0x061529);
-        this.ambientLight.color.setHex(0x38bdf8);
+        this.scene.fog.color.setHex(0x232323);
+        this.ambientLight.color.setHex(0x9a9a9a);
       } else if ((match.sunFlare || 0) > 0) {
         // Arabia Fats THE SUN Blazing Solar Desert Overheat!
         this.scene.fog.color.setHex(0x451a03);

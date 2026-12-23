@@ -25,6 +25,8 @@
       heavyDesc: "Star Finger / Barge",
       specialDesc: "ORA Barrage",
       ultDesc: "Time Stop (3.2s)",
+      traitName: "TIME FOCUS",
+      traitDesc: "Stand fills 25% faster",
       specialType: "barrage",
       ultType: "timestop",
     },
@@ -50,6 +52,8 @@
       heavyDesc: "Teleport / Drain / Laser",
       specialDesc: "Knife Volley",
       ultDesc: "Time Stop + Road Roller",
+      traitName: "VAMPIRIC DRAIN",
+      traitDesc: "Unblocked hits heal 15% of damage dealt",
       specialType: "knives",
       ultType: "roadroller",
     },
@@ -100,6 +104,8 @@
       heavyDesc: "Reflect Counter / Vine Pull",
       specialDesc: "Golden Life Surge",
       ultDesc: "Awaken GER: Infinite Rewind Echoes + Pebble Beam + 1-Hit Zero Nullify",
+      traitName: "GOLDEN LIFE",
+      traitDesc: "Life Surge hit restores HP",
       specialType: "lifesurge",
       ultType: "requiem",
     },
@@ -125,6 +131,8 @@
       heavyDesc: "Remote Bomb / Air Bubble",
       specialDesc: "Sheer Heart Attack",
       ultDesc: "Bites The Dust Bomb",
+      traitName: "BITES THE DUST",
+      traitDesc: "Bomb projectiles +20% damage",
       specialType: "sha",
       ultType: "bites",
     },
@@ -150,6 +158,8 @@
       heavyDesc: "Sword Shot / Flash Pierce",
       specialDesc: "Rapier Flurry (Long)",
       ultDesc: "Chariot Requiem (Soul Trap)",
+      traitName: "RAPIER TEMPO",
+      traitDesc: "Skill cooldowns 30% faster",
       specialType: "rapier",
       ultType: "chariot_requiem",
     },
@@ -175,6 +185,8 @@
       heavyDesc: "Epitaph Counter / Chop",
       specialDesc: "Time Erase Phase",
       ultDesc: "Crimson Reality Donut",
+      traitName: "EPITAPH SLIP",
+      traitDesc: "Foes in hitstun take +20% damage",
       specialType: "timeerase",
       ultType: "crimson_donut",
     },
@@ -225,6 +237,8 @@
       heavyDesc: "Crossfire Fireball / Red Bind",
       specialDesc: "Crossfire Hurricane Special",
       ultDesc: "Hellfire Ankh Inferno",
+      traitName: "HELLFIRE GUARD",
+      traitDesc: "Blocked chip damage halved",
       specialType: "crossfire_special",
       ultType: "hellfire_ult",
     },
@@ -250,6 +264,8 @@
       heavyDesc: "Emerald Splash / 20m Web",
       specialDesc: "Emerald Machine Gun",
       ultDesc: "20-Meter Radius Splash",
+      traitName: "20M CONTROL",
+      traitDesc: "Stand recharges faster at range",
       specialType: "emerald_special",
       ultType: "emerald_20m",
     },
@@ -2973,6 +2989,7 @@
           <div class="home-move-chip"><b>[2]</b> ${fc.skill2Label}</div>
           <div class="home-move-chip"><b>[3]</b> ${getMove3ShortName(fc)}</div>
           <div class="home-move-chip"><b>[4]</b> ${MOVE4_NAMES[fc.id] || "SLAM"}</div>
+          ${fc.traitName ? `<div class="home-move-chip trait-chip"><b>★ TRAIT</b> ${fc.traitName}</div>` : ""}
         `;
       }
     }
@@ -3248,6 +3265,11 @@
       timeStopTimer: 0,
       timeStopOwner: 0,
       timeStopRing: 0,
+      timeSkipTimer: 0,
+      timeSkipMax: 0.55,
+      timeSkipOwner: 0,
+      timeSkipX: 0,
+      timeSkipY: 0,
       requiemEclipse: 0,
       heavenAccel: 0,
       sunFlare: 0,
@@ -3308,6 +3330,8 @@
     match.comboDmgP2 = 0;
     match.timeStopTimer = 0;
     match.timeStopOwner = 0;
+    match.timeSkipTimer = 0;
+    match.timeSkipOwner = 0;
     match.requiemEclipse = 0;
     match.heavenAccel = 0;
     match.sunFlare = 0;
@@ -3415,6 +3439,10 @@
         ? RIVAL_INTROS[`${match.p1.cfg.id}:${match.p2.cfg.id}`] || RIVAL_INTROS[`${match.p2.cfg.id}:${match.p1.cfg.id}`]
         : null;
     showBanner(rivalLine || "ゴゴゴゴ", `ROUND ${match.round}`, rivalLine ? 1.5 : 1.0);
+    if (match.round === 1) {
+      if (match.p1.cfg.traitName) spawnText(match.p1.x, match.p1.y - 165, "★ " + match.p1.cfg.traitName, match.p1.cfg.accentColor || "#facc15", 19);
+      if (match.p2.cfg.traitName) spawnText(match.p2.x, match.p2.y - 165, "★ " + match.p2.cfg.traitName, match.p2.cfg.accentColor || "#facc15", 19);
+    }
   }
 
   function renderRoundPips() {
@@ -3755,6 +3783,20 @@
     });
   }
 
+  // KING CRIMSON TIME ERASE (Diavolo special / Epitaph counter / ult): marks the
+  // erased interval at the spot Diavolo vanished from. Visual only - no damage,
+  // timing or position change beyond the teleports that already existed.
+  function triggerTimeSkip(fighter, fromX, fromY) {
+    if (!match || !fighter) return;
+    match.timeSkipMax = 0.55;
+    match.timeSkipTimer = 0.55;
+    match.timeSkipOwner = fighter.side;
+    match.timeSkipX = fromX;
+    match.timeSkipY = fromY;
+    spawnParticles(fromX, fromY - 75, "#dc2626", 20, 340);
+    spawnShockwave(fromX, fromY - 75, "#ef4444", 150);
+  }
+
   function spawnSlashArc(x, y, color = "#fef08a", heavy = false) {
     if (!match || !match.slashArcs) return;
     if (perfMode && match.slashArcs.length >= 2) return;
@@ -3845,6 +3887,7 @@
       defender.state = "idle";
       sfx.timeStop();
       spawnParticles(defender.x, defender.y - 75, "#dc2626", 18, 280);
+      triggerTimeSkip(defender, defender.x, defender.y);
       defender.x = Math.max(70, Math.min(ARENA_W - 70, attacker.x - attacker.facing * 86));
       defender.facing = attacker.x >= defender.x ? 1 : -1;
       spawnShockwave(defender.x, defender.y - 75, "#dc2626", 145);
@@ -3947,11 +3990,17 @@
     const counterMult = isCounterHit ? 1.2 : 1.0;
 
     const comboScale = Math.max(0.55, 1 - attacker.comboCount * 0.06);
-    const chipMult =
+    const chipMultBase =
       defender.cfg.id === "jolyne" || defender.cfg.id === "trish" ? 0.1 : defender.standOn ? 0.14 : 0.22;
+    const chipMult = defender.cfg.id === "avdol" ? chipMultBase * 0.5 : chipMultBase;
+    let traitMult = 1.0;
+    if (!isBlocked) {
+      if (attacker.cfg.id === "kira" && opts.projKind && ["bombcoin", "bubble", "sha"].indexOf(opts.projKind) >= 0) traitMult = 1.2;
+      else if (attacker.cfg.id === "diavolo" && defender.state === "hitstun") traitMult = 1.2;
+    }
     const finalDmg = Math.max(
       1,
-      Math.round(rawDamage * attacker.cfg.power * rageBonus * counterMult * comboScale * (isBlocked ? chipMult : 1))
+      Math.round(rawDamage * attacker.cfg.power * rageBonus * counterMult * comboScale * traitMult * (isBlocked ? chipMult : 1))
     );
 
     if (defenderFrozen) {
@@ -4021,8 +4070,29 @@
     defender.flashTimer = 0.12;
     const atkResolve = attacker.hp <= attacker.maxHp * 0.3 ? 1.4 : 1.0;
     const defResolve = defender.hp <= defender.maxHp * 0.3 ? 1.4 : 1.0;
-    attacker.stand = Math.min(100, attacker.stand + (isHeavy ? 11 : 7) * atkResolve);
+    const atkStandMult = attacker.cfg.id === "jotaro" ? 1.25 : 1.0;
+    attacker.stand = Math.min(100, attacker.stand + (isHeavy ? 11 : 7) * atkResolve * atkStandMult);
     defender.stand = Math.min(100, defender.stand + (isHeavy ? 9 : 6) * defResolve);
+    // MAIN TRAITS: DIO drains health on unblocked hits; Giorno sustains on Life Surge/barrage hits.
+    if (!opts.isReflected && attacker.hp > 0 && defender.hp > 0) {
+      if (attacker.cfg.id === "dio") {
+        const drainHeal = Math.max(1, Math.round(finalDmg * 0.15));
+        const hpBeforeDrain = attacker.hp;
+        attacker.hp = Math.min(attacker.maxHp, attacker.hp + drainHeal);
+        const drained = Math.round(attacker.hp - hpBeforeDrain);
+        if (drained >= 2) spawnText(attacker.x, attacker.y - 135, `+${drained} DRAIN`, "#facc15", 18);
+      }
+      if (attacker.cfg.id === "giorno") {
+        let lifeHeal = 0;
+        if (attacker.state === "barrage" || attacker.attackType === "barrage") lifeHeal = 1;
+        else if (opts.projKind === "surge") lifeHeal = 4;
+        if (lifeHeal > 0) {
+          const hpBeforeLife = attacker.hp;
+          attacker.hp = Math.min(attacker.maxHp, attacker.hp + lifeHeal);
+          if (lifeHeal >= 4 && attacker.hp > hpBeforeLife) spawnText(attacker.x, attacker.y - 135, `+${Math.round(attacker.hp - hpBeforeLife)} LIFE`, "#4ade80", 18);
+        }
+      }
+    }
     attacker.comboCount += 1;
     if (attacker.side === 1) {
       match.comboDmgP1 = attacker.comboCount === 1 ? finalDmg : (match.comboDmgP1 || 0) + finalDmg;
@@ -6267,6 +6337,7 @@
         fighter.hitDelivered = false;
         sfx.timeStop();
         spawnParticles(fighter.x, fighter.y - 75, "#dc2626", 20, 280);
+        triggerTimeSkip(fighter, fighter.x, fighter.y);
         fighter.x = Math.max(70, Math.min(ARENA_W - 70, opponent.x - opponent.facing * 92));
         fighter.facing = opponent.x >= fighter.x ? 1 : -1;
         fighter.vx = fighter.facing * 180;
@@ -6517,6 +6588,7 @@
         sfx.timeStop();
         fighter.phaseTimer = 0.6;
         spawnParticles(fighter.x, fighter.y - 75, "#dc2626", 26, 360);
+        triggerTimeSkip(fighter, fighter.x, fighter.y);
         fighter.x = Math.max(75, Math.min(ARENA_W - 75, opponent.x - opponent.facing * 88));
         fighter.facing = opponent.x >= fighter.x ? 1 : -1;
         match.shake = 22;
@@ -7269,7 +7341,8 @@
     if (f.dodgeCooldown > 0) f.dodgeCooldown -= dt;
     if (f.evasiveCd > 0) f.evasiveCd = Math.max(0, f.evasiveCd - dt);
     if (f.cds) {
-      const cdRate = gameMode === "practice" ? 3.0 : f.accelTimer > 0 ? 2.2 : 1.0;
+      const baseCdRate = gameMode === "practice" ? 3.0 : f.accelTimer > 0 ? 2.2 : 1.0;
+      const cdRate = f.cfg.id === "polnareff" ? baseCdRate * 1.3 : baseCdRate;
       for (let i = 0; i < 4; i++) {
         if (f.cds[i] > 0) f.cds[i] = Math.max(0, f.cds[i] - dt * cdRate);
       }
@@ -7314,7 +7387,10 @@
           spawnText(f.x, f.y - 140, "STAND CRASH!", "#ef4444", 22);
         }
       } else {
-        f.stand = Math.min(100, f.stand + dt * 4.6);
+        let rechargeRate = 4.6;
+        if (f.cfg.id === "jotaro") rechargeRate *= 1.25;
+        if (f.cfg.id === "kakyoin" && opp && Math.abs(opp.x - f.x) > 420) rechargeRate *= 1.8;
+        f.stand = Math.min(100, f.stand + rechargeRate * dt);
       }
     }
 
@@ -7652,6 +7728,11 @@
       if (dg.timer <= 0) match.dreamGuillotine = null;
     }
 
+    // King Crimson erased-interval countdown (visual only)
+    if (match.timeSkipTimer > 0) {
+      match.timeSkipTimer = Math.max(0, match.timeSkipTimer - dt);
+    }
+
     // Time Stop countdown & release burst
     if (match.timeStopTimer > 0) {
       match.timeStopTimer -= dt;
@@ -7945,7 +8026,8 @@
           p.dmg,
           p.kind === "knife" || p.kind === "bearing" || p.kind === "emerald" ? 110 : 320,
           p.kind === "diamond" || p.kind === "sha" || p.kind === "bombcoin" || p.kind === "bubble" || p.kind === "fireball" ? -250 : 0,
-          p.kind !== "knife" && p.kind !== "bearing" && p.kind !== "emerald"
+          p.kind !== "knife" && p.kind !== "bearing" && p.kind !== "emerald",
+          { projKind: p.kind }
         );
         match.projectiles.splice(i, 1);
         continue;
@@ -8012,6 +8094,11 @@
       timeStopTimer: Math.round(match.timeStopTimer * 100) / 100,
       timeStopOwner: match.timeStopOwner,
       timeStopRing: Math.round(match.timeStopRing * 100) / 100,
+      timeSkipTimer: Math.round((match.timeSkipTimer || 0) * 100) / 100,
+      timeSkipMax: match.timeSkipMax || 0.55,
+      timeSkipOwner: match.timeSkipOwner || 0,
+      timeSkipX: match.timeSkipX || 0,
+      timeSkipY: match.timeSkipY || 0,
       requiemEclipse: Math.round((match.requiemEclipse || 0) * 100) / 100,
       heavenAccel: Math.round((match.heavenAccel || 0) * 100) / 100,
       sunFlare: Math.round((match.sunFlare || 0) * 100) / 100,
@@ -8056,6 +8143,11 @@
     match.timeStopTimer = s.timeStopTimer;
     match.timeStopOwner = s.timeStopOwner;
     match.timeStopRing = s.timeStopRing;
+    match.timeSkipTimer = s.timeSkipTimer || 0;
+    match.timeSkipMax = s.timeSkipMax || 0.55;
+    match.timeSkipOwner = s.timeSkipOwner || 0;
+    match.timeSkipX = s.timeSkipX || 0;
+    match.timeSkipY = s.timeSkipY || 0;
     match.requiemEclipse = s.requiemEclipse || 0;
     match.heavenAccel = s.heavenAccel || 0;
     match.sunFlare = s.sunFlare || 0;
@@ -8636,7 +8728,7 @@
     if (curStageImg && curStageImg.complete && curStageImg.naturalWidth > 0) {
       ctx.save();
       if (isTimeStop) {
-        ctx.filter = "grayscale(0.85) contrast(1.25) hue-rotate(185deg) brightness(0.85)";
+        ctx.filter = "grayscale(1) contrast(1.35) brightness(0.88)";
       }
       const parallax = (match.camX - ARENA_W / 2) * 0.06;
       ctx.drawImage(curStageImg, -90 - parallax, -180, ARENA_W + 180, ARENA_H + 220);
@@ -9810,6 +9902,8 @@
       ctx.restore();
     }
 
+    drawTimeSkipGhost();
+
     // Floating Comic Words
     for (const ft of match.floatingTexts) {
       ctx.save();
@@ -10218,6 +10312,7 @@
     }
 
     // Crisp manga sparks, shockwaves, floating battle cries & combo counters over the 3D WebGL world!
+    drawTimeSkipGhost();
     for (const sw of match.shockwaves) {
       ctx.save();
       const a = Math.max(0, sw.life / sw.maxLife);
@@ -10491,9 +10586,56 @@
     ctx.restore();
   }
 
+  // Erased-position afterimage: the frames Diavolo skipped echo where he stood.
+  function drawTimeSkipGhost() {
+    if (!match || (match.timeSkipTimer || 0) <= 0) return;
+    const a = Math.min(1, match.timeSkipTimer / (match.timeSkipMax || 0.55));
+    const flick = 0.55 + 0.45 * Math.sin(performance.now() * 0.09);
+    ctx.save();
+    ctx.globalAlpha = 0.32 * a * flick;
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath();
+    ctx.ellipse(match.timeSkipX, match.timeSkipY - 62, 30, 62, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 0.55 * a * flick;
+    ctx.strokeStyle = "#fecaca";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(match.timeSkipX, match.timeSkipY - 118);
+    ctx.lineTo(match.timeSkipX + 24, match.timeSkipY - 62);
+    ctx.lineTo(match.timeSkipX, match.timeSkipY - 6);
+    ctx.lineTo(match.timeSkipX - 24, match.timeSkipY - 62);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function drawAnimeScreenFX(cw, ch) {
     const now = performance.now();
     ctx.save();
+    // KING CRIMSON TIME ERASE: crimson torn-frame bands + letterbox tears.
+    // Colour saturates and rips here - this is never the Time Stop grey.
+    if ((match.timeSkipTimer || 0) > 0) {
+      const ska = Math.min(1, match.timeSkipTimer / (match.timeSkipMax || 0.55));
+      for (let i = 0; i < 5; i++) {
+        const by = (((i * 37 + Math.floor(now / 60) * 13) % 100) / 100) * ch;
+        const bh = 6 + ((i * 29) % 22);
+        const bdx = (i % 2 === 0 ? -1 : 1) * (3 + ((i * 7) % 18)) * ska;
+        ctx.save();
+        ctx.globalAlpha = 0.32 * ska;
+        ctx.fillStyle = i % 2 ? "#dc2626" : "#7f1d1d";
+        ctx.fillRect(bdx, by, cw, bh);
+        ctx.restore();
+      }
+      ctx.save();
+      ctx.globalAlpha = 0.5 * ska;
+      ctx.fillStyle = "#450a0a";
+      ctx.fillRect(0, 0, cw, 10 + 14 * ska);
+      ctx.fillRect(0, ch - (10 + 14 * ska), cw, 10 + 14 * ska);
+      ctx.restore();
+    }
+
+
 
     // 1. TIME STOP EXPANDING NEGATIVE WAVE + GOLDEN ROMAN CLOCK DIAL!
     if (match.timeStopTimer > 0) {
@@ -10640,6 +10782,16 @@
     if (!match) return;
     const cw = canvas.width;
     const ch = canvas.height;
+    const tsGreyNow = match.timeStopTimer > 0;
+    if (render._tsGrey !== tsGreyNow) {
+      render._tsGrey = tsGreyNow;
+      battleScreen.classList.toggle("time-stop-grey", tsGreyNow);
+    }
+    const kcSkipNow = (match.timeSkipTimer || 0) > 0;
+    if (render._kcSkip !== kcSkipNow) {
+      render._kcSkip = kcSkipNow;
+      battleScreen.classList.toggle("time-skip-crimson", kcSkipNow);
+    }
 
     if (use3D && renderer3d && renderer3d.enabled) {
       threeCanvas.style.display = "block";
@@ -11890,6 +12042,7 @@
       <div class="move-row"><b>[2] ${c.skill2Label} (4.8s CD)</b>${(c.heavyDesc.split("/")[1] || c.skill2Label).trim()}</div>
       <div class="move-row"><b>[3] ${getMove3ShortName(c)} (6.2s CD)</b>${c.specialDesc}</div>
       <div class="move-row"><b>[4] ${MOVE4_NAMES[c.id] || "HEAVY SLAM"} (7.2s CD)</b>Signature 4th Guard-Breaking heavy finisher!</div>
+      ${c.traitName ? `<div class="move-row"><b>★ TRAIT: ${c.traitName}</b>${c.traitDesc || ""}</div>` : ""}
       <div class="move-row"><b>★ G: AWAKENING (100%)</b>${c.ultDesc} (Becomes 💀 FINISHER on Match Point!)</div>
       <div class="move-row"><b>👻 R: STAND ON / OFF</b>+25% damage & reach while ON (⚡ HAMON for Jonathan & Caesar, 🗿 PILLAR POWER for Kars); recharges Awakening faster OFF.</div>
       <div class="move-row"><b>🛡️ BLOCK / PARRY / EVASIVE</b>Tap Block on hit = Parry · Block+Move = Stand Step · Block while hit = JJS Evasive!</div>
@@ -11933,6 +12086,8 @@
 
   function returnToMenu() {
     isPaused = false;
+    battleScreen.classList.remove("time-stop-grey");
+    render._tsGrey = false;
     movesModal.classList.add("hidden");
     if (vnState.typingTimer) clearInterval(vnState.typingTimer);
     vnState.active = false;
