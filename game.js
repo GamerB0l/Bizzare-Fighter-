@@ -4062,6 +4062,8 @@
     for (const b of [btnMove1, btnMove2, btnMove3, btnMove4]) {
       if (b) b.classList.toggle("dream-move", Boolean(inMyDreamDomain));
     }
+    const tagMove3 = document.getElementById("tagMove3");
+    if (tagMove3) tagMove3.classList.toggle("hidden", Boolean(inMyDreamDomain));
 
     if (btnBlockEvade) {
       btnBlockEvade.textContent =
@@ -4079,8 +4081,8 @@
       const c1 = match.p1.cds || [0, 0, 0, 0];
       const c2 = match.p2.cds || [0, 0, 0, 0];
       for (const [el, cd, num] of [
-        [btnP1M1, c1[0], "1"], [btnP1M2, c1[1], "2"], [btnP1M3, c1[2], "3"], [btnP1M4, c1[3], "4"],
-        [btnP2M1, c2[0], "1"], [btnP2M2, c2[1], "2"], [btnP2M3, c2[2], "3"], [btnP2M4, c2[3], "4"],
+        [btnP1M1, c1[0], "1"], [btnP1M2, c1[1], "2"], [btnP1M3, c1[2], "★SP"], [btnP1M4, c1[3], "4"],
+        [btnP2M1, c2[0], "1"], [btnP2M2, c2[1], "2"], [btnP2M3, c2[2], "★SP"], [btnP2M4, c2[3], "4"],
       ]) {
         if (!el) continue;
         el.classList.toggle("on-cd", cd > 0.05);
@@ -12471,7 +12473,7 @@
       <div class="move-row"><b>M1 PUNCH (4-Hit Combo)</b>4-hit JJS chain ending in a launcher/slam to combo into [1]–[4]!</div>
       <div class="move-row"><b>[1] ${c.skill1Label} (3.4s CD)</b>${c.heavyDesc.split("/")[0].trim()}</div>
       <div class="move-row"><b>[2] ${c.skill2Label} (4.8s CD)</b>${(c.heavyDesc.split("/")[1] || c.skill2Label).trim()}</div>
-      <div class="move-row"><b>[3] ${getMove3ShortName(c)} (${spCdTxt}s CD)</b>${c.specialDesc}${spNote ? " \u2014 " + spNote : ""}</div>
+      <div class="move-row"><b>[3 ★SPECIAL] ${getMove3ShortName(c)} (${spCdTxt}s CD)</b>${c.specialDesc}${spNote ? " \u2014 " + spNote : ""}</div>
       <div class="move-row"><b>[4] ${MOVE4_NAMES[c.id] || "HEAVY SLAM"} (7.2s CD)</b>Signature 4th Guard-Breaking heavy finisher!</div>
       ${getPassives(c).map((p) => `<div class="move-row"><b>\u2605 PASSIVE: ${p.name}</b>${p.desc || ""}</div>`).join("")}
       <div class="move-row"><b>★ G: AWAKENING (100%)</b>${c.ultDesc} (Becomes 💀 FINISHER on Match Point!)</div>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>BIZARRE STAND ARENA 3D — JoJo Fighting Game</title>
   <link rel="icon" type="image/webp" href="assets/fighters_opt/jotaro.webp" />
-  <link rel="stylesheet" href="styles.css?v=59" />
+  <link rel="stylesheet" href="styles.css?v=60" />
 </head>
 <body>
   <div id="app" class="app">
@@ -453,8 +453,9 @@
               <span class="slot-name" id="nameMove2">SKILL 2</span>
               <span class="slot-cd hidden" id="cdMove2"></span>
             </button>
-            <button type="button" class="ctrl-btn jjs-slot" id="btnMove3" data-player="1" data-key="special">
+            <button type="button" class="ctrl-btn jjs-slot act-special" id="btnMove3" data-player="1" data-key="special" aria-label="Special move">
               <span class="slot-num">3</span>
+              <span class="slot-tag" id="tagMove3">★ SPECIAL</span>
               <span class="slot-name" id="nameMove3">SKILL 3</span>
               <span class="slot-cd hidden" id="cdMove3"></span>
             </button>
@@ -493,7 +494,7 @@
                 <div class="p2-act-row four-col">
                   <button type="button" class="ctrl-btn jjs-mini" id="btnP1M1" data-player="1" data-key="heavy">1</button>
                   <button type="button" class="ctrl-btn jjs-mini" id="btnP1M2" data-player="1" data-key="skill2">2</button>
-                  <button type="button" class="ctrl-btn jjs-mini" id="btnP1M3" data-player="1" data-key="special">3</button>
+                  <button type="button" class="ctrl-btn jjs-mini act-special" id="btnP1M3" data-player="1" data-key="special" aria-label="P1 special">★SP</button>
                   <button type="button" class="ctrl-btn jjs-mini" id="btnP1M4" data-player="1" data-key="skill4">4</button>
                 </div>
                 <div class="p2-act-row four-col">
@@ -513,7 +514,7 @@
               <div class="p2-btn-stack">
                 <div class="p2-act-row four-col">
                   <button type="button" class="ctrl-btn jjs-mini" id="btnP2M4" data-player="2" data-key="skill4">4</button>
-                  <button type="button" class="ctrl-btn jjs-mini" id="btnP2M3" data-player="2" data-key="special">3</button>
+                  <button type="button" class="ctrl-btn jjs-mini act-special" id="btnP2M3" data-player="2" data-key="special" aria-label="P2 special">★SP</button>
                   <button type="button" class="ctrl-btn jjs-mini" id="btnP2M2" data-player="2" data-key="skill2">2</button>
                   <button type="button" class="ctrl-btn jjs-mini" id="btnP2M1" data-player="2" data-key="heavy">1</button>
                 </div>
@@ -542,6 +543,6 @@
   <script src="finishers.js?v=57"></script>
   <script src="story.js?v=57"></script>
   <script src="renderer3d.js?v=59"></script>
-  <script src="game.js?v=63"></script>
+  <script src="game.js?v=64"></script>
 </body>
 </html>
