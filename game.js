@@ -1971,6 +1971,349 @@
     },
   };
 
+  // ===== UNIQUE SPECIALS + PASSIVES for ALL fighters (balanced, flexible 0-2 passives) =====
+  const FIGHTER_PASSIVES = {
+    jotaro: [
+      { name: "TIME FOCUS", desc: "Stand fills 25% faster", kind: "legacy", value: 0 },
+      { name: "PRECISION", desc: "Hits charge Stand +12% faster", kind: "standGain", value: 1.12 },
+    ],
+    dio: [
+      { name: "VAMPIRIC DRAIN", desc: "Unblocked hits heal 15% of damage dealt", kind: "legacy", value: 0 },
+      { name: "FRENZY", desc: "Below 35 HP: +12% damage", kind: "lowHpDmg", value: 0.12 },
+    ],
+    josuke: [
+      { name: "HAIR RAGE", desc: "Below 40 HP: +25% damage", kind: "legacy", value: 0 },
+      { name: "MEND", desc: "Below 40 HP, slowly repairs up to 40 HP", kind: "mend", value: 1.6 },
+    ],
+    giorno: [
+      { name: "GOLDEN LIFE", desc: "Life Surge hit restores HP", kind: "legacy", value: 0 },
+      { name: "REJUVENATE", desc: "Stand fills +15% faster while OFF", kind: "recharge", value: 1.15 },
+    ],
+    kira: [
+      { name: "BITES THE DUST", desc: "Bomb projectiles +20% damage", kind: "legacy", value: 0 },
+      { name: "QUIET HANDS", desc: "Skills recharge 10% faster", kind: "cdRate", value: 1.1 },
+    ],
+    polnareff: [
+      { name: "RAPIER TEMPO", desc: "Skill cooldowns 30% faster", kind: "legacy", value: 0 },
+      { name: "FOLLOW-UP", desc: "Hitstun foes take +10% damage", kind: "hitstunDmg", value: 0.1 },
+    ],
+    diavolo: [
+      { name: "EPITAPH SLIP", desc: "Foes in hitstun take +20% damage", kind: "legacy", value: 0 },
+      { name: "KING'S TEMPO", desc: "Skills recharge 10% faster", kind: "cdRate", value: 1.1 },
+    ],
+    joseph: [
+      { name: "OLD FOX", desc: "Skills recharge 12% faster", kind: "cdRate", value: 1.12 },
+    ],
+    avdol: [
+      { name: "HELLFIRE GUARD", desc: "Blocked chip damage halved", kind: "legacy", value: 0 },
+      { name: "PYRE CHARGE", desc: "Hits charge Stand +15% faster", kind: "standGain", value: 1.15 },
+    ],
+    kakyoin: [
+      { name: "20M CONTROL", desc: "Stand recharges faster at range", kind: "legacy", value: 0 },
+      { name: "LONG NEEDLE", desc: "Projectiles +10% damage", kind: "projDmg", value: 0.1 },
+    ],
+    pucci: [
+      { name: "ACCELERATION", desc: "Gains +4% damage every 15s (max +12%)", kind: "adaptDmg", value: 0.04 },
+      { name: "GRAVITY WELL", desc: "Hits charge Stand +12% faster", kind: "standGain", value: 1.12 },
+    ],
+    jolyne: [
+      { name: "STRING GUARD", desc: "Takes much less chip damage while blocking", kind: "legacy", value: 0 },
+      { name: "WEBBED", desc: "Hitstun foes take +10% damage", kind: "hitstunDmg", value: 0.1 },
+    ],
+    petshop: [
+      { name: "FROST WINGS", desc: "Stand fills +20% faster while OFF", kind: "recharge", value: 1.2 },
+      { name: "CHILL FAN", desc: "Projectiles +10% damage", kind: "projDmg", value: 0.1 },
+    ],
+    mariah: [
+      { name: "MAGNETIC SKIN", desc: "Blocked chip -30%", kind: "chipDown", value: 0.7 },
+      { name: "POLE CHARGE", desc: "Hits charge Stand +12% faster", kind: "standGain", value: 1.12 },
+    ],
+    anubis: [
+      { name: "REMEMBERED MOVES", desc: "Taking hits stacks +8% damage (max +40%)", kind: "legacy", value: 0 },
+    ],
+    steelydan: [
+      { name: "LOVERS PAIN LINK", desc: "Damage bounces back to a linked attacker", kind: "legacy", value: 0 },
+    ],
+    arabiafats: [
+      { name: "NOON RAYS", desc: "Projectiles +12% damage", kind: "projDmg", value: 0.12 },
+    ],
+    iggy: [
+      { name: "SAND VEIL", desc: "Blocked chip -25%", kind: "chipDown", value: 0.75 },
+      { name: "QUICK PAWS", desc: "Skills recharge 12% faster", kind: "cdRate", value: 1.12 },
+    ],
+    holhorse: [
+      { name: "CURVE SHOT", desc: "Projectiles +12% damage", kind: "projDmg", value: 0.12 },
+    ],
+    grayfly: [
+      { name: "SWARM TEMPO", desc: "Skills recharge 12% faster", kind: "cdRate", value: 1.12 },
+    ],
+    rohan: [
+      { name: "WRITTEN ORDERS", desc: "Hitstun foes take +12% damage", kind: "hitstunDmg", value: 0.12 },
+    ],
+    okuyasu: [
+      { name: "DESPERATE ERASE", desc: "Below 35 HP: +12% damage", kind: "lowHpDmg", value: 0.12 },
+    ],
+    keicho: [
+      { name: "HOT SALVAGE", desc: "Using his special stuns him for 1 sec", kind: "special", value: 0 },
+    ],
+    trish: [
+      { name: "SOFT GUARD", desc: "Takes much less chip damage while blocking", kind: "legacy", value: 0 },
+      { name: "SOFT REBOUND", desc: "Hits heal a little HP (max 4 per hit)", kind: "healOnHit", value: 0.06 },
+    ],
+    bucciarati: [
+      { name: "ZIP STEPS", desc: "Skills recharge 10% faster", kind: "cdRate", value: 1.1 },
+    ],
+    mista: [
+      { name: "PISTOL TEMPO", desc: "Projectiles +10% damage; skills 10% faster", kind: "projDmg", value: 0.1 },
+      { name: "REBOUND", desc: "Skills recharge 10% faster", kind: "cdRate", value: 1.1 },
+    ],
+    narancia: [
+      { name: "AEROSMITH OVERHEAT", desc: "Spamming his special overheats it: slower and weaker", kind: "special", value: 0 },
+      { name: "CORNERED", desc: "Below 35 HP: +15% damage", kind: "lowHpDmg", value: 0.15 },
+    ],
+    abbacchio: [
+      { name: "REPLAY OPENING", desc: "Hitstun foes take +12% damage", kind: "hitstunDmg", value: 0.12 },
+    ],
+    fugo: [
+      { name: "VIRUS LIMIT", desc: "Spamming his special overheats it: slower and weaker", kind: "special", value: 0 },
+      { name: "CAPSULE VOLLEY", desc: "Projectiles +10% damage", kind: "projDmg", value: 0.1 },
+    ],
+    risotto: [
+      { name: "IRON VEIN", desc: "Blocked chip -30%", kind: "chipDown", value: 0.7 },
+    ],
+    prosciutto: [
+      { name: "GRATEFUL AGING", desc: "Hitstun foes take +12% damage", kind: "hitstunDmg", value: 0.12 },
+    ],
+    ghiaccio: [
+      { name: "WHITE ALBUM ARMOR", desc: "Blocked chip -35%", kind: "chipDown", value: 0.65 },
+    ],
+    cioccolata: [
+      { name: "MOLD BLOOM", desc: "Hits heal a little HP (max 4 per hit)", kind: "healOnHit", value: 0.08 },
+    ],
+    koichi: [
+      { name: "ACT 3 WEIGHT", desc: "Hitstun foes take +10% damage", kind: "hitstunDmg", value: 0.1 },
+    ],
+    weather: [
+      { name: "STORM CHARGE", desc: "Hits charge Stand +18% faster", kind: "standGain", value: 1.18 },
+    ],
+    kars: [
+      { name: "ADAPTING", desc: "Gains +4% damage every 15s (max +12%)", kind: "adaptDmg", value: 0.04 },
+      { name: "PILLAR STAMINA", desc: "Stand fills +15% faster while OFF", kind: "recharge", value: 1.15 },
+    ],
+    caesar: [
+      { name: "HAMON BUBBLES", desc: "Projectiles +12% damage", kind: "projDmg", value: 0.12 },
+    ],
+    vanillaice: [
+      { name: "VOID VEIL", desc: "Blocked chip -25%", kind: "chipDown", value: 0.75 },
+    ],
+    ermes: [
+      { name: "STICKER COPY", desc: "Hitstun foes take +10% damage", kind: "hitstunDmg", value: 0.1 },
+    ],
+    ff: [
+      { name: "PLANKTON REPAIR", desc: "Below 40 HP, slowly repairs up to 40 HP", kind: "mend", value: 1.4 },
+    ],
+    anasui: [
+      { name: "DIVER PHASE", desc: "Skills recharge 12% faster", kind: "cdRate", value: 1.12 },
+    ],
+    langrangler: [
+      { name: "VACUUM GRIP", desc: "Hitstun foes take +10% damage", kind: "hitstunDmg", value: 0.1 },
+    ],
+    rikiel: [
+      { name: "RAY DRAIN", desc: "Hits charge Stand +15% faster", kind: "standGain", value: 1.15 },
+    ],
+    jonathan: [
+      { name: "SUNLIGHT HAMON", desc: "Stand fills +18% faster while OFF", kind: "recharge", value: 1.18 },
+    ],
+    ndoul: [
+      { name: "WATER SENSE", desc: "Projectiles +12% damage", kind: "projDmg", value: 0.12 },
+    ],
+    jgeil: [
+      { name: "MIRROR FLASH", desc: "Skills recharge 12% faster", kind: "cdRate", value: 1.12 },
+    ],
+    enya: [
+      { name: "FOG PUPPET", desc: "Hitstun foes take +10% damage", kind: "hitstunDmg", value: 0.1 },
+    ],
+    devo: [
+      { name: "GRUDGE DOLL", desc: "Below 35 HP: +15% damage", kind: "lowHpDmg", value: 0.15 },
+    ],
+    rubbersoul: [
+      { name: "STICKY SKIN", desc: "Blocked chip -20%", kind: "chipDown", value: 0.8 },
+    ],
+    alessi: [
+      { name: "SHADOW STEPS", desc: "Skills recharge 10% faster", kind: "cdRate", value: 1.1 },
+    ],
+    midler: [
+      { name: "MINERAL GRIP", desc: "Hitstun foes take +10% damage", kind: "hitstunDmg", value: 0.1 },
+    ],
+    darby: [
+      { name: "GAMBLER'S CALM", desc: "Stand fills +15% faster while OFF", kind: "recharge", value: 1.15 },
+    ],
+    terence: [
+      { name: "ATUM READ", desc: "Far foes take +12% damage", kind: "rangeDmg", value: 0.12 },
+    ],
+    tennille: [
+      { name: "ABYSS PRESSURE", desc: "Projectiles +10% damage", kind: "projDmg", value: 0.1 },
+    ],
+    death13: [
+      { name: "DREAM FOG", desc: "Blocked chip -25%", kind: "chipDown", value: 0.75 },
+    ],
+    cameo: [
+      { name: "JUDGEMENT", desc: "Hits charge Stand +15% faster", kind: "standGain", value: 1.15 },
+    ],
+    zz: [
+      { name: "MAGNET ENGINE", desc: "Hits charge Stand +15% faster", kind: "standGain", value: 1.15 },
+    ],
+    forever: [
+      { name: "ORANGUTAN GRIP", desc: "Hitstun foes take +10% damage", kind: "hitstunDmg", value: 0.1 },
+    ],
+    nena: [
+      { name: "EMPRESS BLOOM", desc: "Hits heal a little HP (max 4 per hit)", kind: "healOnHit", value: 0.06 },
+    ],
+    oingoboingo: [],
+    kennyg: [
+      { name: "MAZE ECHO", desc: "Skills recharge 10% faster", kind: "cdRate", value: 1.1 },
+    ],
+    akira: [
+      { name: "VOLTAGE", desc: "Below 35 HP: +12% damage", kind: "lowHpDmg", value: 0.12 },
+    ],
+    yukako: [
+      { name: "HAIR TEMPEST", desc: "Hitstun foes take +12% damage", kind: "hitstunDmg", value: 0.12 },
+    ],
+    shigechi: [
+      { name: "HARVEST UNITS", desc: "Projectiles +12% damage", kind: "projDmg", value: 0.12 },
+    ],
+    yuya: [
+      { name: "HIGHWAY DRAIN", desc: "Hits heal a little HP (max 4 per hit)", kind: "healOnHit", value: 0.08 },
+    ],
+    angelo: [
+      { name: "AQUA JET", desc: "Projectiles +10% damage", kind: "projDmg", value: 0.1 },
+    ],
+    hazamada: [
+      { name: "SURFACE COPY", desc: "Skills recharge 10% faster", kind: "cdRate", value: 1.1 },
+    ],
+    terunosuke: [
+      { name: "UNFOLD", desc: "Skills recharge 12% faster", kind: "cdRate", value: 1.12 },
+    ],
+    mikitaka: [
+      { name: "SHAPESHIFT", desc: "Hitstun foes take +10% damage", kind: "hitstunDmg", value: 0.1 },
+    ],
+    toyohiro: [
+      { name: "STEEL PULL", desc: "Hits charge Stand +12% faster", kind: "standGain", value: 1.12 },
+    ],
+    tamami: [
+      { name: "LOCK ON", desc: "Hitstun foes take +12% damage", kind: "hitstunDmg", value: 0.12 },
+    ],
+    tonio: [
+      { name: "CHEF'S CARE", desc: "Below 40 HP, slowly heals up to 40 HP", kind: "mend", value: 1.4 },
+    ],
+    aya: [
+      { name: "CINDERELLA", desc: "Skills recharge 10% faster", kind: "cdRate", value: 1.1 },
+    ],
+    ken: [],
+    cheaptrick: [
+      { name: "BACK RIDE", desc: "Hitstun foes take +10% damage", kind: "hitstunDmg", value: 0.1 },
+    ],
+    ratt: [
+      { name: "MELT ROUNDS", desc: "Projectiles +12% damage", kind: "projDmg", value: 0.12 },
+      { name: "HOT BARREL", desc: "Spamming his special overheats it: slower and weaker", kind: "special", value: 0 },
+    ],
+    straycat: [
+      { name: "AIR CUSHION", desc: "Blocked chip -30%", kind: "chipDown", value: 0.7 },
+    ],
+    yoshihiro: [
+      { name: "PHOTO ROOTS", desc: "Stand fills +15% faster while OFF", kind: "recharge", value: 1.15 },
+    ],
+  };
+  const FIGHTER_SPECIAL_MODS = {
+    jotaro: { name: "ORA BARRAGE", cd: 5.8, dmg: 1.08, twist: null, twistDesc: "" },
+    dio: { name: "KNIFE VOLLEY", cd: 5.6, dmg: 0.98, twist: null, twistDesc: "" },
+    josuke: { name: "DORA DASH RUSH", cd: 5.4, dmg: 0.9, twist: "mend", twistDesc: "Crazy Diamond patches him up +3 HP" },
+    giorno: { name: "LIFE SURGE", cd: 6.4, dmg: 1.0, twist: null, twistDesc: "" },
+    kira: { name: "SHEER HEART ATTACK", cd: 7.2, dmg: 0.95, twist: null, twistDesc: "" },
+    polnareff: { name: "RAPIER FLURRY", cd: 7.0, dmg: 0.95, twist: null, twistDesc: "" },
+    diavolo: { name: "TIME ERASE", cd: 6.0, dmg: 1.08, twist: null, twistDesc: "" },
+    joseph: { name: "OVERDRIVE RUSH", cd: 6.2, dmg: 1.05, twist: null, twistDesc: "" },
+    avdol: { name: "CROSSFIRE HURRICANE", cd: 7.0, dmg: 0.95, twist: null, twistDesc: "" },
+    kakyoin: { name: "EMERALD MACHINE GUN", cd: 5.8, dmg: 1.0, twist: null, twistDesc: "" },
+    pucci: { name: "GRAVITY INVERSION", cd: 7.4, dmg: 0.95, twist: null, twistDesc: "" },
+    jolyne: { name: "STONE FREE BARRAGE", cd: 5.8, dmg: 1.02, twist: "pull", twistDesc: "Strings yank the rival closer" },
+    petshop: { name: "GLACIER FAN", cd: 6.0, dmg: 1.05, twist: null, twistDesc: "" },
+    mariah: { name: "BASTET PULL", cd: 6.6, dmg: 1.0, twist: null, twistDesc: "" },
+    anubis: { name: "CURSED KATANA RUSH", cd: 6.8, dmg: 1.1, twist: null, twistDesc: "" },
+    steelydan: { name: "FLESH SPIKE", cd: 7.2, dmg: 0.95, twist: null, twistDesc: "" },
+    arabiafats: { name: "SUN RAY VOLLEY", cd: 6.4, dmg: 1.08, twist: null, twistDesc: "" },
+    iggy: { name: "SANDSTORM DASH", cd: 5.4, dmg: 0.9, twist: null, twistDesc: "" },
+    holhorse: { name: "CURVED BULLET LOOP", cd: 6.8, dmg: 1.1, twist: null, twistDesc: "" },
+    grayfly: { name: "SUPERSONIC SWARM", cd: 6.8, dmg: 0.92, twist: null, twistDesc: "" },
+    rohan: { name: "70KM/H COMMAND", cd: 7.0, dmg: 1.0, twist: null, twistDesc: "" },
+    okuyasu: { name: "HAND BLINK RUSH", cd: 5.6, dmg: 1.08, twist: null, twistDesc: "" },
+    keicho: { name: "APACHE MISSILES", cd: 7.2, dmg: 0.92, twist: null, twistDesc: "Every use stuns him 1 sec" },
+    trish: { name: "WANNABEEE RUSH", cd: 5.8, dmg: 1.05, twist: null, twistDesc: "" },
+    bucciarati: { name: "ZIPPER BARRAGE", cd: 6.8, dmg: 0.95, twist: "zip", twistDesc: "Zips behind the rival mid-rush" },
+    mista: { name: "RICOCHET LOOP", cd: 6.8, dmg: 1.1, twist: null, twistDesc: "" },
+    narancia: { name: "MISSILE CARPET", cd: 7.2, dmg: 0.92, twist: "overheat", twistDesc: "Spam overheats Aerosmith: slower + weaker" },
+    abbacchio: { name: "MOODY BLUES BARRAGE", cd: 5.8, dmg: 1.05, twist: null, twistDesc: "" },
+    fugo: { name: "VIRUS CAPSULES", cd: 7.0, dmg: 0.95, twist: "overheat", twistDesc: "Spam overheats the volley: slower + weaker" },
+    risotto: { name: "IRON NEEDLE VOLLEY", cd: 5.6, dmg: 0.98, twist: null, twistDesc: "" },
+    prosciutto: { name: "AGING SPIKE", cd: 7.2, dmg: 0.95, twist: null, twistDesc: "" },
+    ghiaccio: { name: "WHITE ALBUM FAN", cd: 6.0, dmg: 1.05, twist: null, twistDesc: "" },
+    cioccolata: { name: "MOLD WAVE", cd: 7.4, dmg: 0.9, twist: null, twistDesc: "" },
+    koichi: { name: "ACT 3 CRUSH", cd: 7.4, dmg: 0.95, twist: null, twistDesc: "" },
+    weather: { name: "STORM SHARD FAN", cd: 6.0, dmg: 1.05, twist: null, twistDesc: "" },
+    kars: { name: "BRILLIANT BLADE RUSH", cd: 6.8, dmg: 1.1, twist: null, twistDesc: "" },
+    caesar: { name: "BUBBLE BARRAGE", cd: 5.8, dmg: 1.0, twist: null, twistDesc: "" },
+    vanillaice: { name: "VOID TELEPORT", cd: 6.0, dmg: 1.08, twist: null, twistDesc: "" },
+    ermes: { name: "STICKER BARRAGE", cd: 5.8, dmg: 1.05, twist: null, twistDesc: "" },
+    ff: { name: "PLANKTON VOLLEY", cd: 5.8, dmg: 1.0, twist: null, twistDesc: "" },
+    anasui: { name: "DIVER BLINK", cd: 5.6, dmg: 1.08, twist: null, twistDesc: "" },
+    langrangler: { name: "VACUUM PULL", cd: 6.6, dmg: 1.0, twist: null, twistDesc: "" },
+    rikiel: { name: "SOLAR RAY VOLLEY", cd: 6.4, dmg: 1.08, twist: null, twistDesc: "" },
+    jonathan: { name: "SUNLIGHT OVERDRIVE", cd: 6.2, dmg: 1.05, twist: null, twistDesc: "" },
+    ndoul: { name: "GEB WATER BLADES", cd: 6.0, dmg: 1.05, twist: null, twistDesc: "" },
+    jgeil: { name: "LIGHT FLASH RUSH", cd: 6.8, dmg: 0.92, twist: null, twistDesc: "" },
+    enya: { name: "FOG PUPPET PULL", cd: 6.6, dmg: 1.0, twist: null, twistDesc: "" },
+    devo: { name: "DOLL BLADE FLURRY", cd: 6.8, dmg: 0.92, twist: null, twistDesc: "" },
+    rubbersoul: { name: "STICKY DASH RUSH", cd: 5.4, dmg: 0.9, twist: null, twistDesc: "" },
+    alessi: { name: "SHADOW CLAW SPIKE", cd: 7.2, dmg: 0.95, twist: null, twistDesc: "" },
+    midler: { name: "MINERAL RUSH", cd: 5.4, dmg: 0.9, twist: null, twistDesc: "" },
+    darby: { name: "CARD FAN VOLLEY", cd: 5.6, dmg: 0.98, twist: null, twistDesc: "" },
+    terence: { name: "ATUM BARRAGE", cd: 5.8, dmg: 1.05, twist: null, twistDesc: "" },
+    tennille: { name: "OCEAN SCALE FAN", cd: 6.0, dmg: 1.05, twist: null, twistDesc: "" },
+    death13: { name: "DREAM REAPER RUSH", cd: 6.8, dmg: 0.92, twist: null, twistDesc: "" },
+    cameo: { name: "JUDGEMENT RUSH", cd: 5.4, dmg: 0.9, twist: null, twistDesc: "" },
+    zz: { name: "EXHAUST FIREBALLS", cd: 7.0, dmg: 0.95, twist: null, twistDesc: "" },
+    forever: { name: "STEEL SLAM PULL", cd: 6.6, dmg: 1.0, twist: null, twistDesc: "" },
+    nena: { name: "EMPRESS FLURRY", cd: 5.8, dmg: 1.05, twist: null, twistDesc: "" },
+    oingoboingo: { name: "PROPHECY BOMBS", cd: 7.0, dmg: 0.95, twist: null, twistDesc: "" },
+    kennyg: { name: "MAZE CLONES", cd: 7.0, dmg: 0.95, twist: null, twistDesc: "" },
+    akira: { name: "ELECTRIC RUSH", cd: 6.8, dmg: 0.92, twist: null, twistDesc: "" },
+    yukako: { name: "HAIR WHIP BARRAGE", cd: 5.8, dmg: 1.05, twist: null, twistDesc: "" },
+    shigechi: { name: "HARVEST HOMING", cd: 6.8, dmg: 1.1, twist: null, twistDesc: "" },
+    yuya: { name: "HIGHWAY RUSH", cd: 5.4, dmg: 0.9, twist: null, twistDesc: "" },
+    angelo: { name: "AQUA JET FAN", cd: 6.0, dmg: 1.05, twist: null, twistDesc: "" },
+    hazamada: { name: "WOODEN CLONES", cd: 7.0, dmg: 0.95, twist: null, twistDesc: "" },
+    terunosuke: { name: "TAXI BARRAGE", cd: 7.2, dmg: 0.92, twist: null, twistDesc: "" },
+    mikitaka: { name: "SHAPESHIFT FLURRY", cd: 5.8, dmg: 1.05, twist: null, twistDesc: "" },
+    toyohiro: { name: "STEEL MAGNET PULL", cd: 6.6, dmg: 1.0, twist: null, twistDesc: "" },
+    tamami: { name: "HEAVY LOCK CRUSH", cd: 7.4, dmg: 0.95, twist: null, twistDesc: "" },
+    tonio: { name: "FLAME SERVE VOLLEY", cd: 7.0, dmg: 0.95, twist: null, twistDesc: "" },
+    aya: { name: "CINDERELLA FLURRY", cd: 5.8, dmg: 1.05, twist: null, twistDesc: "" },
+    ken: { name: "BOY II MAN RUSH", cd: 5.4, dmg: 0.9, twist: null, twistDesc: "" },
+    cheaptrick: { name: "BACK SPIKE", cd: 7.2, dmg: 0.95, twist: null, twistDesc: "" },
+    ratt: { name: "SNIPER DARTS", cd: 5.8, dmg: 1.0, twist: "overheat", twistDesc: "Spam overheats the barrel: slower + weaker" },
+    straycat: { name: "AIR BUBBLE VOLLEY", cd: 6.0, dmg: 1.05, twist: null, twistDesc: "" },
+    yoshihiro: { name: "GHOST KNIFE VOLLEY", cd: 5.6, dmg: 0.98, twist: null, twistDesc: "" },
+  };
+  function getPassives(cfg) {
+    if (!cfg) return [];
+    if (FIGHTER_PASSIVES[cfg.id]) return FIGHTER_PASSIVES[cfg.id];
+    return cfg.traitName ? [{ name: cfg.traitName, desc: cfg.traitDesc || "", kind: "legacy", value: 0 }] : [];
+  }
+  function getSpecialMod(cfg) {
+    if (!cfg) return null;
+    return FIGHTER_SPECIAL_MODS[cfg.id] || null;
+  }
+
   const ROSTER_ORDER = [
     "jotaro",
     "dio",
@@ -2989,7 +3332,7 @@
           <div class="home-move-chip"><b>[2]</b> ${fc.skill2Label}</div>
           <div class="home-move-chip"><b>[3]</b> ${getMove3ShortName(fc)}</div>
           <div class="home-move-chip"><b>[4]</b> ${MOVE4_NAMES[fc.id] || "SLAM"}</div>
-          ${fc.traitName ? `<div class="home-move-chip trait-chip"><b>★ TRAIT</b> ${fc.traitName}</div>` : ""}
+          ${getPassives(fc).map((p) => `<div class="home-move-chip trait-chip"><b>★ PASSIVE</b> ${p.name}</div>`).join("")}
         `;
       }
     }
@@ -3165,6 +3508,13 @@
           : 0,
       anubisStacks: 0, // Anubis passive: grows stronger every hit taken!
       loversLinkTimer: 0, // Steely Dan pain-link reflection on opponent!
+      heat: 0,
+      heatTimer: 0,
+      adaptStacks: 0,
+      adaptTimer: 0,
+      pendingZip: 0,
+      _spMult: 1,
+      _spTimer: 0,
       hairRage: false,
       beamFx: null,
       state: "idle", // idle | walk | jump | attack | hitstun | barrage | ult | ko
@@ -3440,8 +3790,9 @@
         : null;
     showBanner(rivalLine || "ゴゴゴゴ", `ROUND ${match.round}`, rivalLine ? 1.5 : 1.0);
     if (match.round === 1) {
-      if (match.p1.cfg.traitName) spawnText(match.p1.x, match.p1.y - 165, "★ " + match.p1.cfg.traitName, match.p1.cfg.accentColor || "#facc15", 19);
-      if (match.p2.cfg.traitName) spawnText(match.p2.x, match.p2.y - 165, "★ " + match.p2.cfg.traitName, match.p2.cfg.accentColor || "#facc15", 19);
+      const showPassives = (fig) => { getPassives(fig.cfg).forEach((p, idx) => spawnText(fig.x, fig.y - 165 - idx * 24, "★ " + p.name, fig.cfg.accentColor || "#facc15", idx === 0 ? 19 : 16)); };
+      showPassives(match.p1);
+      showPassives(match.p2);
     }
   }
 
@@ -3562,6 +3913,8 @@
   };
 
   function getMove3ShortName(cfg) {
+    const spm = getSpecialMod(cfg);
+    if (spm && spm.name) return spm.name;
     const map = {
       barrage: "ORA BARRAGE",
       dashbarrage: "DORA RUSH",
@@ -3992,11 +4345,23 @@
     const comboScale = Math.max(0.55, 1 - attacker.comboCount * 0.06);
     const chipMultBase =
       defender.cfg.id === "jolyne" || defender.cfg.id === "trish" ? 0.1 : defender.standOn ? 0.14 : 0.22;
-    const chipMult = defender.cfg.id === "avdol" ? chipMultBase * 0.5 : chipMultBase;
+    let chipMult = defender.cfg.id === "avdol" ? chipMultBase * 0.5 : chipMultBase;
+    for (const p of getPassives(defender.cfg)) if (p.kind === "chipDown") chipMult *= p.value;
     let traitMult = 1.0;
     if (!isBlocked) {
       if (attacker.cfg.id === "kira" && opts.projKind && ["bombcoin", "bubble", "sha"].indexOf(opts.projKind) >= 0) traitMult = 1.2;
       else if (attacker.cfg.id === "diavolo" && defender.state === "hitstun") traitMult = 1.2;
+      for (const p of getPassives(attacker.cfg)) {
+        if (p.kind === "hitstunDmg" && defender.state === "hitstun") traitMult *= 1 + p.value;
+        else if (p.kind === "projDmg" && opts.projKind) traitMult *= 1 + p.value;
+        else if (p.kind === "lowHpDmg" && attacker.hp <= attacker.maxHp * 0.35) traitMult *= 1 + p.value;
+        else if (p.kind === "adaptDmg") traitMult *= 1 + Math.min(3, attacker.adaptStacks || 0) * p.value;
+        else if (p.kind === "rangeDmg" && Math.abs(defender.x - attacker.x) > 420) traitMult *= 1 + p.value;
+      }
+      if ((attacker._spTimer || 0) > 0 && attacker._spMult && attacker._spMult !== 1) {
+        const spTypes = ["barrage","dashbarrage","rapier","hamonrush","ice_fan","magnet_pull","flesh_spike","solar_volley","emperor_loop","rohan_command","hand_blink","apache_strike","d4c_clones","cmoon_special","timeerase","sha","knives","crossfire_special","emerald_special","lifesurge"];
+        if (spTypes.indexOf(attacker.attackType) >= 0 || opts.projKind) traitMult *= attacker._spMult;
+      }
     }
     const finalDmg = Math.max(
       1,
@@ -4070,7 +4435,8 @@
     defender.flashTimer = 0.12;
     const atkResolve = attacker.hp <= attacker.maxHp * 0.3 ? 1.4 : 1.0;
     const defResolve = defender.hp <= defender.maxHp * 0.3 ? 1.4 : 1.0;
-    const atkStandMult = attacker.cfg.id === "jotaro" ? 1.25 : 1.0;
+    let atkStandMult = attacker.cfg.id === "jotaro" ? 1.25 : 1.0;
+    for (const p of getPassives(attacker.cfg)) if (p.kind === "standGain") atkStandMult *= p.value;
     attacker.stand = Math.min(100, attacker.stand + (isHeavy ? 11 : 7) * atkResolve * atkStandMult);
     defender.stand = Math.min(100, defender.stand + (isHeavy ? 9 : 6) * defResolve);
     // MAIN TRAITS: DIO drains health on unblocked hits; Giorno sustains on Life Surge/barrage hits.
@@ -4091,6 +4457,9 @@
           attacker.hp = Math.min(attacker.maxHp, attacker.hp + lifeHeal);
           if (lifeHeal >= 4 && attacker.hp > hpBeforeLife) spawnText(attacker.x, attacker.y - 135, `+${Math.round(attacker.hp - hpBeforeLife)} LIFE`, "#4ade80", 18);
         }
+      }
+      for (const p of getPassives(attacker.cfg)) {
+        if (p.kind === "healOnHit") attacker.hp = Math.min(attacker.maxHp, attacker.hp + Math.min(4, Math.round(finalDmg * p.value)));
       }
     }
     attacker.comboCount += 1;
@@ -6148,9 +6517,20 @@
       }
       return;
     } else if (type === "special") {
-      // JJS Move [3]: Runs on its own 6.2s Cooldown (no 35% Awakening meter cost!)
+      // JJS Move [3]: unique per-fighter cooldown/damage (balanced), no meter cost!
       if ((fighter.cds?.[2] || 0) > 0) return;
-      if (fighter.cds) fighter.cds[2] = 6.2;
+      const spMod = getSpecialMod(fighter.cfg);
+      let spCd = spMod ? spMod.cd : 6.2;
+      let spDmg = spMod ? spMod.dmg : 1.0;
+      if (spMod && spMod.twist === "overheat") {
+        fighter.heat = Math.min(3, (fighter.heat || 0) + 1);
+        fighter.heatTimer = 0;
+        if (fighter.heat >= 2) { spCd = Math.round(spCd * 1.4 * 10) / 10; spDmg *= 0.85; spawnText(fighter.x, fighter.y - 160, "OVERHEATED!", "#f97316", 21); }
+      }
+      if (fighter.cfg.id === "keicho") fighter._ohStun = 1.0;
+      if (fighter.cds) fighter.cds[2] = spCd;
+      fighter._spMult = spDmg;
+      fighter._spTimer = 1.6;
       fighter.standAlpha = 1;
 
       const st = fighter.cfg.specialType;
@@ -6445,6 +6825,13 @@
           life: 1.2,
         });
       }
+      if (spMod && spMod.twist === "pull" && opponent.hp > 0 && Math.abs(opponent.x - fighter.x) < 480) {
+        const beforeX = opponent.x;
+        opponent.x = Math.max(70, Math.min(ARENA_W - 70, opponent.x + (fighter.x - opponent.x) * 0.3));
+        if (Math.abs(opponent.x - beforeX) > 20) spawnText(opponent.x, opponent.y - 150, "STRUNG IN!", "#22d3ee", 20);
+      }
+      if (spMod && spMod.twist === "zip") { fighter.pendingZip = 0.85; spawnText(fighter.x, fighter.y - 155, "ZIP!", "#f472b6", 20); }
+      if (spMod && spMod.twist === "mend") fighter.hp = Math.min(fighter.maxHp, fighter.hp + 3);
     } else if (type === "ult") {
       if (canTriggerManualFinisher(fighter, opponent)) {
         fighter.stand = 0;
@@ -7123,7 +7510,7 @@
 
     // JJS EVASIVE / RAGDOLL CANCEL: Tap Block while in Hitstun to burst out of combos (7.5s CD)!
     if (fighter.state === "hitstun") {
-      if (inp.block && fighter.evasiveCd <= 0) {
+      if (inp.block && fighter.evasiveCd <= 0 && !fighter._ohLock) {
         fighter.evasiveCd = 7.5;
         fighter.state = "idle";
         fighter.stateTimer = 0;
@@ -7255,6 +7642,26 @@
     if (f.phaseTimer > 0) f.phaseTimer -= dt;
     if (f.cmoonTimer > 0) f.cmoonTimer -= dt;
     if (f.loversLinkTimer > 0) f.loversLinkTimer -= dt;
+    if (f._spTimer > 0) f._spTimer = Math.max(0, f._spTimer - dt);
+    if (f.heat > 0) { f.heatTimer = (f.heatTimer || 0) + dt; if (f.heatTimer > 12) { f.heat -= 1; f.heatTimer = 0; } }
+    if (f.pendingZip > 0) {
+      f.pendingZip -= dt;
+      if (f.pendingZip <= 0 && opp && f.hp > 0) {
+        f.x = Math.max(70, Math.min(ARENA_W - 70, opp.x - opp.facing * 88));
+        f.facing = opp.x >= f.x ? 1 : -1;
+        spawnShockwave(f.x, f.y - 75, "#f472b6", 130);
+        spawnText(f.x, f.y - 140, "ZIP POP!", "#f472b6", 22);
+      }
+    }
+    {
+      let hasAdapt = false, mendRate = 0;
+      for (const p of getPassives(f.cfg)) { if (p.kind === "adaptDmg") hasAdapt = true; if (p.kind === "mend") mendRate = Math.max(mendRate, p.value); }
+      if (hasAdapt && match.phase === "fight" && f.hp > 0) {
+        f.adaptTimer = (f.adaptTimer || 0) + dt;
+        if (f.adaptTimer >= 15) { f.adaptTimer = 0; if ((f.adaptStacks || 0) < 3) { f.adaptStacks = (f.adaptStacks || 0) + 1; spawnText(f.x, f.y - 150, "ADAPTING +" + (f.adaptStacks * 4) + "%!", "#fef08a", 17); } }
+      }
+      if (mendRate > 0 && f.hp > 0 && f.hp < f.maxHp * 0.4) f.hp = Math.min(f.maxHp * 0.4, f.hp + mendRate * dt);
+    }
     if (f.drowsyTimer > 0) {
       f.drowsyTimer -= dt;
       if (Math.random() < dt * 7) {
@@ -7342,7 +7749,8 @@
     if (f.evasiveCd > 0) f.evasiveCd = Math.max(0, f.evasiveCd - dt);
     if (f.cds) {
       const baseCdRate = gameMode === "practice" ? 3.0 : f.accelTimer > 0 ? 2.2 : 1.0;
-      const cdRate = f.cfg.id === "polnareff" ? baseCdRate * 1.3 : baseCdRate;
+      let cdRate = f.cfg.id === "polnareff" ? baseCdRate * 1.3 : baseCdRate;
+      for (const p of getPassives(f.cfg)) if (p.kind === "cdRate") cdRate *= p.value;
       for (let i = 0; i < 4; i++) {
         if (f.cds[i] > 0) f.cds[i] = Math.max(0, f.cds[i] - dt * cdRate);
       }
@@ -7390,6 +7798,7 @@
         let rechargeRate = 4.6;
         if (f.cfg.id === "jotaro") rechargeRate *= 1.25;
         if (f.cfg.id === "kakyoin" && opp && Math.abs(opp.x - f.x) > 420) rechargeRate *= 1.8;
+        for (const p of getPassives(f.cfg)) if (p.kind === "recharge") rechargeRate *= p.value;
         f.stand = Math.min(100, f.stand + rechargeRate * dt);
       }
     }
@@ -7399,6 +7808,7 @@
       f.vx *= Math.pow(0.08, dt);
       if (f.stateTimer <= 0 && f.hp > 0) {
         f.state = "idle";
+        f._ohLock = false;
       }
     } else if (f.state === "ko") {
       f.vx *= Math.pow(0.06, dt);
@@ -7561,8 +7971,17 @@
       }
 
       if (f.attackElapsed >= f.attackDuration) {
-        f.state = "idle";
         f.attackType = null;
+        if (f._ohStun > 0 && f.hp > 0) {
+          f.state = "hitstun";
+          f.stateTimer = f._ohStun;
+          f._ohStun = 0;
+          f._ohLock = true;
+          f.vx = 0;
+          spawnText(f.x, f.y - 155, "STUNNED!", "#f97316", 21);
+        } else {
+          f.state = "idle";
+        }
       }
     } else if (f.state === "barrage") {
       f.vx *= Math.pow(0.25, dt);
@@ -8074,6 +8493,15 @@
       evasiveCd: Math.round((f.evasiveCd || 0) * 10) / 10,
       cds: (f.cds || [0, 0, 0, 0]).map((v) => Math.round(v * 10) / 10),
       hairRage: Boolean(f.hairRage),
+      heat: f.heat || 0,
+      stateTimer: Math.round((f.stateTimer || 0) * 100) / 100,
+      _ohStun: Math.round((f._ohStun || 0) * 100) / 100,
+      _ohLock: Boolean(f._ohLock),
+      adaptStacks: f.adaptStacks || 0,
+      adaptTimer: Math.round((f.adaptTimer || 0) * 10) / 10,
+      pendingZip: Math.round((f.pendingZip || 0) * 100) / 100,
+      _spMult: f._spMult || 1,
+      _spTimer: Math.round((f._spTimer || 0) * 100) / 100,
       beamFx: f.beamFx,
       animTime: Math.round(f.animTime * 100) / 100,
     };
@@ -12036,13 +12464,16 @@
     if (gameMode !== "online") isPaused = true;
     movesPortrait.src = `assets/thumbs/${c.id}.webp`;
     movesCharTitle.textContent = `${c.name} · ${c.standName}`;
+    const spMod = getSpecialMod(c);
+    const spCdTxt = spMod ? spMod.cd.toFixed(1) : "6.2";
+    const spNote = !spMod ? "" : (spMod.dmg > 1 ? "+" + Math.round((spMod.dmg - 1) * 100) + "% special damage" : spMod.dmg < 1 ? Math.round((spMod.dmg - 1) * 100) + "% special damage" : "standard special damage") + (spMod.twistDesc ? " \u00b7 " + spMod.twistDesc : "");
     movesBody.innerHTML = `
       <div class="move-row"><b>M1 PUNCH (4-Hit Combo)</b>4-hit JJS chain ending in a launcher/slam to combo into [1]–[4]!</div>
       <div class="move-row"><b>[1] ${c.skill1Label} (3.4s CD)</b>${c.heavyDesc.split("/")[0].trim()}</div>
       <div class="move-row"><b>[2] ${c.skill2Label} (4.8s CD)</b>${(c.heavyDesc.split("/")[1] || c.skill2Label).trim()}</div>
-      <div class="move-row"><b>[3] ${getMove3ShortName(c)} (6.2s CD)</b>${c.specialDesc}</div>
+      <div class="move-row"><b>[3] ${getMove3ShortName(c)} (${spCdTxt}s CD)</b>${c.specialDesc}${spNote ? " \u2014 " + spNote : ""}</div>
       <div class="move-row"><b>[4] ${MOVE4_NAMES[c.id] || "HEAVY SLAM"} (7.2s CD)</b>Signature 4th Guard-Breaking heavy finisher!</div>
-      ${c.traitName ? `<div class="move-row"><b>★ TRAIT: ${c.traitName}</b>${c.traitDesc || ""}</div>` : ""}
+      ${getPassives(c).map((p) => `<div class="move-row"><b>\u2605 PASSIVE: ${p.name}</b>${p.desc || ""}</div>`).join("")}
       <div class="move-row"><b>★ G: AWAKENING (100%)</b>${c.ultDesc} (Becomes 💀 FINISHER on Match Point!)</div>
       <div class="move-row"><b>👻 R: STAND ON / OFF</b>+25% damage & reach while ON (⚡ HAMON for Jonathan & Caesar, 🗿 PILLAR POWER for Kars); recharges Awakening faster OFF.</div>
       <div class="move-row"><b>🛡️ BLOCK / PARRY / EVASIVE</b>Tap Block on hit = Parry · Block+Move = Stand Step · Block while hit = JJS Evasive!</div>
