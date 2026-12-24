@@ -3154,11 +3154,49 @@
     const pool = avoidId ? ROSTER_ORDER.filter((x) => x !== avoidId) : ROSTER_ORDER;
     return pool[Math.floor(Math.random() * pool.length)] || "jotaro";
   }
-  let gameMode = "vs"; // "vs" | "2p" | "online" | "arcade" | "practice"
+  let gameMode = "vs"; // "vs" | "2p" | "online" | "arcade" | "practice" | "survival"
   let difficulty = "normal"; // "easy" | "normal" | "bizarre"
   let isPaused = false;
   let arcadeQueue = [];
   let arcadeStageIdx = 0;
+
+  // ===== SURVIVAL MODE (local CPU endless waves) =====
+  const SURVIVAL_BEST_KEY = "bf_survival_best_wave";
+  const survival = { wave: 1, beaten: 0, time: 0, lastOpponent: null, carryHp: null, pendingNext: false, baseDifficulty: "normal", best: 0 };
+  let survivalDiff = null;
+  try { survival.best = Number(localStorage.getItem(SURVIVAL_BEST_KEY)) || 0; } catch (e) {}
+  function survivalSaveBest() {
+    if (survival.beaten > survival.best) {
+      survival.best = survival.beaten;
+      try { localStorage.setItem(SURVIVAL_BEST_KEY, String(survival.best)); } catch (e) {}
+    }
+  }
+  function survivalFmtTime(t) {
+    const sec = Math.floor(t || 0);
+    return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+  }
+  function survivalDiffForWave(wave) {
+    const levels = ["easy", "normal", "bizarre"];
+    const baseIdx = Math.max(0, levels.indexOf(survival.baseDifficulty));
+    const idx = Math.min(2, baseIdx + Math.floor(Math.max(0, wave - 1) / 3));
+    return levels[idx];
+  }
+  function pickSurvivalOpponent() {
+    const pool = ROSTER_ORDER.filter((x) => x !== activeP1Char && x !== survival.lastOpponent);
+    const pick = pool[Math.floor(Math.random() * pool.length)] || resolveFighterId("random", activeP1Char);
+    survival.lastOpponent = pick;
+    return pick;
+  }
+  function resetSurvivalRun() {
+    survival.wave = 1;
+    survival.beaten = 0;
+    survival.time = 0;
+    survival.lastOpponent = null;
+    survival.carryHp = null;
+    survival.pendingNext = false;
+    survival.baseDifficulty = difficulty;
+    survivalDiff = survivalDiffForWave(1);
+  }
 
   // ===== HUB NAVIGATION (bound early on purpose) =====
   // The home hub is static HTML, so it renders even if a later init step in
@@ -3275,7 +3313,7 @@
       renderStoryMenu();
       return;
     }
-    const p2Disabled = gameMode === "arcade" || isOnline;
+    const p2Disabled = gameMode === "arcade" || gameMode === "survival" || isOnline;
     if (p2Disabled) pickingSide = 1;
 
     // Live Stage Backdrop behind the Home Screen!
@@ -3292,6 +3330,13 @@
       previewP2Rand.textContent = "🏆";
       previewP2Name.textContent = "8-STAGE TOWER";
       previewP2StandName.textContent = "RANDOM RIVALS";
+    } else if (gameMode === "survival") {
+      previewP2Img.classList.add("hidden");
+      previewP2Stand.classList.add("hidden");
+      previewP2Rand.classList.remove("hidden");
+      previewP2Rand.textContent = "🌊";
+      previewP2Name.textContent = "ENDLESS WAVES";
+      previewP2StandName.textContent = "+15 HP PER WIN";
     } else if (isOnline) {
       previewP2Img.classList.add("hidden");
       previewP2Stand.classList.add("hidden");
@@ -3409,7 +3454,7 @@
   });
 
   pickP2Box.addEventListener("click", () => {
-    if (gameMode === "arcade" || gameMode === "online") return;
+    if (gameMode === "arcade" || gameMode === "survival" || gameMode === "online") return;
     pickingSide = 2;
     renderMenu();
   });
@@ -3574,6 +3619,9 @@
       arcadeQueue.push(activeP1Char); // final mirror boss!
       arcadeStageIdx = 0;
       activeP2Char = arcadeQueue[0];
+    } else if (gameMode === "survival") {
+      resetSurvivalRun();
+      activeP2Char = pickSurvivalOpponent();
     } else {
       activeP2Char = resolveFighterId(selectedOpponent, gameMode === "2p" ? null : activeP1Char);
     }
@@ -3602,7 +3650,7 @@
       p1Wins: 0,
       p2Wins: 0,
       round: 1,
-      stageId: gameMode === "arcade" ? STAGE_ORDER[arcadeStageIdx % STAGE_ORDER.length] : selectedStage,
+      stageId: gameMode === "arcade" ? STAGE_ORDER[arcadeStageIdx % STAGE_ORDER.length] : gameMode === "survival" ? STAGE_ORDER[(survival.wave - 1) % STAGE_ORDER.length] : selectedStage,
       stats: { maxCombo: 0, parries: 0, clashes: 0 },
       timer: 99,
       phase: "intro", // intro | fight | roundOver | matchOver
@@ -3670,6 +3718,13 @@
       match.p2.maxHp = activeStoryChapter.bossHp;
       match.p2.hp = activeStoryChapter.bossHp;
     }
+    if (gameMode === "survival") {
+      survivalDiff = survivalDiffForWave(survival.wave);
+      if (survival.carryHp != null) {
+        match.p1.hp = Math.min(match.p1.maxHp, survival.carryHp);
+        survival.carryHp = null;
+      }
+    }
     match.timer = 99;
     match.phase = "intro";
     match.phaseTimer = 1.45;
@@ -3715,7 +3770,7 @@
     if (p2AvatarEl && window.JoJoSprites) {
       window.JoJoSprites.bindImg(p2AvatarEl, window.JoJoSprites.get(match.p2.cfg.id));
     }
-    match.stageId = gameMode === "arcade" ? STAGE_ORDER[arcadeStageIdx % STAGE_ORDER.length] : selectedStage;
+    match.stageId = gameMode === "arcade" ? STAGE_ORDER[arcadeStageIdx % STAGE_ORDER.length] : gameMode === "survival" ? STAGE_ORDER[(survival.wave - 1) % STAGE_ORDER.length] : selectedStage;
 
     p1NameEl.textContent =
       gameMode === "online"
@@ -3736,6 +3791,8 @@
         ? `PRACTICE · ${match.stageId.toUpperCase()}`
         : gameMode === "online"
         ? `ROOM ${net.code} · R${match.round}`
+        : gameMode === "survival"
+        ? `WAVE ${survival.wave} · BEATEN ${survival.beaten} · ${survivalFmtTime(survival.time)}`
         : gameMode === "arcade"
         ? `STAGE ${arcadeStageIdx + 1}/${arcadeQueue.length} · R${match.round}`
         : gameMode === "2p"
@@ -3788,7 +3845,7 @@
       match.round === 1 && gameMode !== "story"
         ? RIVAL_INTROS[`${match.p1.cfg.id}:${match.p2.cfg.id}`] || RIVAL_INTROS[`${match.p2.cfg.id}:${match.p1.cfg.id}`]
         : null;
-    showBanner(rivalLine || "ゴゴゴゴ", `ROUND ${match.round}`, rivalLine ? 1.5 : 1.0);
+    showBanner(rivalLine || "ゴゴゴゴ", gameMode === "survival" ? `WAVE ${survival.wave}` : `ROUND ${match.round}`, rivalLine ? 1.5 : 1.0);
     if (match.round === 1) {
       const showPassives = (fig) => { getPassives(fig.cfg).forEach((p, idx) => spawnText(fig.x, fig.y - 165 - idx * 24, "★ " + p.name, fig.cfg.accentColor || "#facc15", idx === 0 ? 19 : 16)); };
       showPassives(match.p1);
@@ -3991,6 +4048,9 @@
       _my.cfg.skill1Label || "", _my.cfg.skill2Label || "",
       _cdKey(_myCds[0]), _cdKey(_myCds[1]), _cdKey(_myCds[2]), _cdKey(_myCds[3]),
     ].join("|");
+    if (gameMode === "survival") {
+      _key += "|SV" + survival.wave + "|" + survival.beaten + "|" + Math.floor(survival.time);
+    }
     if (gameMode === "2p") {
       const _c1 = match.p1.cds || [0, 0, 0, 0];
       const _c2 = match.p2.cds || [0, 0, 0, 0];
@@ -4004,6 +4064,7 @@
 
   function updateHudInner() {
     if (!match || !match.p1 || !match.p2) return;
+    if (gameMode === "survival") stageBadge.textContent = `WAVE ${survival.wave} · BEATEN ${survival.beaten} · ${survivalFmtTime(survival.time)}`;
     const p1Pct = Math.max(0, (match.p1.hp / match.p1.maxHp) * 100);
     const p2Pct = Math.max(0, (match.p2.hp / match.p2.maxHp) * 100);
 
@@ -7294,6 +7355,26 @@
     match.shake = 18;
     match.timeStopTimer = 0;
 
+    if (gameMode === "survival") {
+      if (winnerSide === 1) {
+        survival.beaten += 1;
+        survivalSaveBest();
+        survival.carryHp = Math.min(match.p1.maxHp, Math.max(0, match.p1.hp) + 15);
+        survival.pendingNext = true;
+        showBanner("WAVE CLEARED!", `+15 HP · NEXT: WAVE ${survival.wave + 1}`, 1.6);
+        match.phase = "roundOver";
+        match.phaseTimer = 1.6;
+      } else {
+        survivalSaveBest();
+        survival.pendingNext = false;
+        showBanner("GAME OVER", `WAVE ${survival.wave} · BEATEN ${survival.beaten}`, 1.4);
+        match.phase = "matchOver";
+        match.phaseTimer = 1.2;
+      }
+      renderRoundPips();
+      return;
+    }
+
     if (winnerSide === 1) match.p1Wins += 1;
     else if (winnerSide === 2) match.p2Wins += 1;
     renderRoundPips();
@@ -7324,7 +7405,7 @@
       finisherBadge.classList.add("hidden");
     }
 
-    if (gameMode !== "practice") {
+    if (gameMode !== "practice" && gameMode !== "survival") {
       if (p1Won) {
         profile.wins = (profile.wins || 0) + 1;
         profile.streak = (profile.streak || 0) + 1;
@@ -7336,6 +7417,7 @@
     }
 
     const quote = fin ? `"${fin.quote}"` : champ.winQuote;
+    rematchBtn.textContent = "⚔️ REMATCH";
 
     if (gameMode === "story" && activeStoryChapter) {
       const chapters = getActiveStoryChapters();
@@ -7370,6 +7452,12 @@
         resultSub.textContent = quote;
         nextStageBtn.classList.add("hidden");
       }
+    } else if (gameMode === "survival") {
+      survivalSaveBest();
+      rematchBtn.textContent = "↻ RETRY SURVIVAL";
+      resultTitle.textContent = "GAME OVER";
+      resultSub.textContent = `${quote} — Waves cleared: ${survival.beaten} · Wave reached: ${survival.wave} · Best: ${survival.best} · Time: ${survivalFmtTime(survival.time)}`;
+      nextStageBtn.classList.add("hidden");
     } else if (gameMode === "arcade" && p1Won) {
       nextStageBtn.textContent = "➔ NEXT RIVAL";
       const moreStages = arcadeStageIdx + 1 < arcadeQueue.length;
@@ -7390,6 +7478,15 @@
 
     if (resultStats && match.stats) {
       const st = match.stats;
+      if (gameMode === "survival") {
+        resultStats.innerHTML = `
+          <span class="rank-chip">WAVES CLEARED: ${survival.beaten}</span>
+          <span class="stat-chip">WAVE REACHED: ${survival.wave}</span>
+          <span class="stat-chip">BEST: ${survival.best}</span>
+          <span class="stat-chip">TIME: ${survivalFmtTime(survival.time)}</span>
+          <span class="stat-chip">MAX COMBO: ${st.maxCombo}</span>
+        `;
+      } else {
       const winHp = p1Won ? match.p1.hp : match.p2.hp;
       const score = st.maxCombo * 12 + st.parries * 35 + st.clashes * 25 + winHp;
       const rank = score >= 145 ? "S+" : score >= 105 ? "S" : score >= 70 ? "A" : "B";
@@ -7399,6 +7496,7 @@
         <span class="stat-chip">PARRIES: ${st.parries}</span>
         <span class="stat-chip">CLASHES: ${st.clashes}</span>
       `;
+      }
     }
 
     resultModal.classList.remove("hidden");
@@ -7413,7 +7511,7 @@
       easy: { think: 0.42, aggro: 0.35, blockChance: 0.18, ultChance: 0.35 },
       normal: { think: 0.24, aggro: 0.62, blockChance: 0.4, ultChance: 0.7 },
       bizarre: { think: 0.13, aggro: 0.85, blockChance: 0.62, ultChance: 0.95 },
-    }[difficulty];
+    }[(gameMode === "survival" && survivalDiff) ? survivalDiff : difficulty];
 
     const dist = Math.abs(player.x - cpu.x);
     cpu.facing = player.x >= cpu.x ? 1 : -1;
@@ -8977,8 +9075,19 @@
       stepFighter(match.p2, match.p1, dt);
       match.phaseTimer -= dt;
       if (match.phaseTimer <= 0) {
-        match.round += 1;
-        setupRound();
+        if (gameMode === "survival" && survival.pendingNext) {
+          survival.pendingNext = false;
+          survival.wave += 1;
+          survivalDiff = survivalDiffForWave(survival.wave);
+          activeP2Char = pickSurvivalOpponent();
+          match.p1Wins = 0;
+          match.p2Wins = 0;
+          match.round = 1;
+          setupRound();
+        } else {
+          match.round += 1;
+          setupRound();
+        }
       }
       clearPressed();
       return;
@@ -9065,6 +9174,7 @@
     }
 
     // Active Fight Phase
+    if (gameMode === "survival") survival.time += dt;
     if (match.timeStopTimer <= 0 && gameMode !== "practice") {
       match.timer -= dt;
       if (match.timer <= 0) {
@@ -12552,6 +12662,16 @@
       return;
     }
     resultModal.classList.add("hidden");
+    if (gameMode === "survival") {
+      resetSurvivalRun();
+      activeP2Char = pickSurvivalOpponent();
+      match.p1Wins = 0;
+      match.p2Wins = 0;
+      match.round = 1;
+      match.lastFinisher = null;
+      setupRound();
+      return;
+    }
     // Re-roll fresh fighters on Rematch if either side is set to 🎲 RANDOM!
     if (selectedPlayer === "random") activeP1Char = resolveFighterId("random");
     if (selectedOpponent === "random" && gameMode !== "arcade") {
