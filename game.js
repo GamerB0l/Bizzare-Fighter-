@@ -25,8 +25,6 @@
       heavyDesc: "Star Finger / Barge",
       specialDesc: "ORA Barrage",
       ultDesc: "Time Stop (3.2s)",
-      traitName: "TIME FOCUS",
-      traitDesc: "Stand fills 25% faster",
       specialType: "barrage",
       ultType: "timestop",
     },
@@ -52,8 +50,6 @@
       heavyDesc: "Teleport / Drain / Laser",
       specialDesc: "Knife Volley",
       ultDesc: "Time Stop + Road Roller",
-      traitName: "VAMPIRIC DRAIN",
-      traitDesc: "Unblocked hits heal 15% of damage dealt",
       specialType: "knives",
       ultType: "roadroller",
     },
@@ -104,8 +100,6 @@
       heavyDesc: "Reflect Counter / Vine Pull",
       specialDesc: "Golden Life Surge",
       ultDesc: "Awaken GER: Infinite Rewind Echoes + Pebble Beam + 1-Hit Zero Nullify",
-      traitName: "GOLDEN LIFE",
-      traitDesc: "Life Surge hit restores HP",
       specialType: "lifesurge",
       ultType: "requiem",
     },
@@ -131,8 +125,6 @@
       heavyDesc: "Remote Bomb / Air Bubble",
       specialDesc: "Sheer Heart Attack",
       ultDesc: "Bites The Dust Bomb",
-      traitName: "BITES THE DUST",
-      traitDesc: "Bomb projectiles +20% damage",
       specialType: "sha",
       ultType: "bites",
     },
@@ -158,8 +150,6 @@
       heavyDesc: "Sword Shot / Flash Pierce",
       specialDesc: "Rapier Flurry (Long)",
       ultDesc: "Chariot Requiem (Soul Trap)",
-      traitName: "RAPIER TEMPO",
-      traitDesc: "Skill cooldowns 30% faster",
       specialType: "rapier",
       ultType: "chariot_requiem",
     },
@@ -185,8 +175,6 @@
       heavyDesc: "Epitaph Counter / Chop",
       specialDesc: "Time Erase Phase",
       ultDesc: "Crimson Reality Donut",
-      traitName: "EPITAPH SLIP",
-      traitDesc: "Foes in hitstun take +20% damage",
       specialType: "timeerase",
       ultType: "crimson_donut",
     },
@@ -237,8 +225,6 @@
       heavyDesc: "Crossfire Fireball / Red Bind",
       specialDesc: "Crossfire Hurricane Special",
       ultDesc: "Hellfire Ankh Inferno",
-      traitName: "HELLFIRE GUARD",
-      traitDesc: "Blocked chip damage halved",
       specialType: "crossfire_special",
       ultType: "hellfire_ult",
     },
@@ -264,8 +250,6 @@
       heavyDesc: "Emerald Splash / 20m Web",
       specialDesc: "Emerald Machine Gun",
       ultDesc: "20-Meter Radius Splash",
-      traitName: "20M CONTROL",
-      traitDesc: "Stand recharges faster at range",
       specialType: "emerald_special",
       ultType: "emerald_20m",
     },
@@ -3034,7 +3018,6 @@
           <div class="home-move-chip"><b>[2]</b> ${fc.skill2Label}</div>
           <div class="home-move-chip"><b>[3]</b> ${getMove3ShortName(fc)}</div>
           <div class="home-move-chip"><b>[4]</b> ${MOVE4_NAMES[fc.id] || "SLAM"}</div>
-          ${fc.traitName ? `<div class="home-move-chip trait-chip"><b>★ TRAIT</b> ${fc.traitName}</div>` : ""}
         `;
       }
     }
@@ -3496,10 +3479,6 @@
         ? RIVAL_INTROS[`${match.p1.cfg.id}:${match.p2.cfg.id}`] || RIVAL_INTROS[`${match.p2.cfg.id}:${match.p1.cfg.id}`]
         : null;
     showBanner(rivalLine || "ゴゴゴゴ", gameMode === "survival" ? `WAVE ${survival.wave}` : `ROUND ${match.round}`, rivalLine ? 1.5 : 1.0);
-    if (match.round === 1) {
-      if (match.p1.cfg.traitName) spawnText(match.p1.x, match.p1.y - 165, "★ " + match.p1.cfg.traitName, match.p1.cfg.accentColor || "#facc15", 19);
-      if (match.p2.cfg.traitName) spawnText(match.p2.x, match.p2.y - 165, "★ " + match.p2.cfg.traitName, match.p2.cfg.accentColor || "#facc15", 19);
-    }
   }
 
   function renderRoundPips() {
@@ -4051,17 +4030,11 @@
     const counterMult = isCounterHit ? 1.2 : 1.0;
 
     const comboScale = Math.max(0.55, 1 - attacker.comboCount * 0.06);
-    const chipMultBase =
+    const chipMult =
       defender.cfg.id === "jolyne" || defender.cfg.id === "trish" ? 0.1 : defender.standOn ? 0.14 : 0.22;
-    const chipMult = defender.cfg.id === "avdol" ? chipMultBase * 0.5 : chipMultBase;
-    let traitMult = 1.0;
-    if (!isBlocked) {
-      if (attacker.cfg.id === "kira" && opts.projKind && ["bombcoin", "bubble", "sha"].indexOf(opts.projKind) >= 0) traitMult = 1.2;
-      else if (attacker.cfg.id === "diavolo" && defender.state === "hitstun") traitMult = 1.2;
-    }
     const finalDmg = Math.max(
       1,
-      Math.round(rawDamage * attacker.cfg.power * rageBonus * counterMult * comboScale * traitMult * (isBlocked ? chipMult : 1))
+      Math.round(rawDamage * attacker.cfg.power * rageBonus * counterMult * comboScale * (isBlocked ? chipMult : 1))
     );
 
     if (defenderFrozen) {
@@ -4131,29 +4104,8 @@
     defender.flashTimer = 0.12;
     const atkResolve = attacker.hp <= attacker.maxHp * 0.3 ? 1.4 : 1.0;
     const defResolve = defender.hp <= defender.maxHp * 0.3 ? 1.4 : 1.0;
-    const atkStandMult = attacker.cfg.id === "jotaro" ? 1.25 : 1.0;
-    attacker.stand = Math.min(100, attacker.stand + (isHeavy ? 11 : 7) * atkResolve * atkStandMult);
+    attacker.stand = Math.min(100, attacker.stand + (isHeavy ? 11 : 7) * atkResolve);
     defender.stand = Math.min(100, defender.stand + (isHeavy ? 9 : 6) * defResolve);
-    // MAIN TRAITS: DIO drains health on unblocked hits; Giorno sustains on Life Surge/barrage hits.
-    if (!opts.isReflected && attacker.hp > 0 && defender.hp > 0) {
-      if (attacker.cfg.id === "dio") {
-        const drainHeal = Math.max(1, Math.round(finalDmg * 0.15));
-        const hpBeforeDrain = attacker.hp;
-        attacker.hp = Math.min(attacker.maxHp, attacker.hp + drainHeal);
-        const drained = Math.round(attacker.hp - hpBeforeDrain);
-        if (drained >= 2) spawnText(attacker.x, attacker.y - 135, `+${drained} DRAIN`, "#facc15", 18);
-      }
-      if (attacker.cfg.id === "giorno") {
-        let lifeHeal = 0;
-        if (attacker.state === "barrage" || attacker.attackType === "barrage") lifeHeal = 1;
-        else if (opts.projKind === "surge") lifeHeal = 4;
-        if (lifeHeal > 0) {
-          const hpBeforeLife = attacker.hp;
-          attacker.hp = Math.min(attacker.maxHp, attacker.hp + lifeHeal);
-          if (lifeHeal >= 4 && attacker.hp > hpBeforeLife) spawnText(attacker.x, attacker.y - 135, `+${Math.round(attacker.hp - hpBeforeLife)} LIFE`, "#4ade80", 18);
-        }
-      }
-    }
     attacker.comboCount += 1;
     if (attacker.side === 1) {
       match.comboDmgP1 = attacker.comboCount === 1 ? finalDmg : (match.comboDmgP1 || 0) + finalDmg;
@@ -7439,8 +7391,7 @@
     if (f.dodgeCooldown > 0) f.dodgeCooldown -= dt;
     if (f.evasiveCd > 0) f.evasiveCd = Math.max(0, f.evasiveCd - dt);
     if (f.cds) {
-      const baseCdRate = gameMode === "practice" ? 3.0 : f.accelTimer > 0 ? 2.2 : 1.0;
-      const cdRate = f.cfg.id === "polnareff" ? baseCdRate * 1.3 : baseCdRate;
+      const cdRate = gameMode === "practice" ? 3.0 : f.accelTimer > 0 ? 2.2 : 1.0;
       for (let i = 0; i < 4; i++) {
         if (f.cds[i] > 0) f.cds[i] = Math.max(0, f.cds[i] - dt * cdRate);
       }
@@ -7485,10 +7436,7 @@
           spawnText(f.x, f.y - 140, "STAND CRASH!", "#ef4444", 22);
         }
       } else {
-        let rechargeRate = 4.6;
-        if (f.cfg.id === "jotaro") rechargeRate *= 1.25;
-        if (f.cfg.id === "kakyoin" && opp && Math.abs(opp.x - f.x) > 420) rechargeRate *= 1.8;
-        f.stand = Math.min(100, f.stand + rechargeRate * dt);
+        f.stand = Math.min(100, f.stand + dt * 4.6);
       }
     }
 
@@ -8124,8 +8072,7 @@
           p.dmg,
           p.kind === "knife" || p.kind === "bearing" || p.kind === "emerald" ? 110 : 320,
           p.kind === "diamond" || p.kind === "sha" || p.kind === "bombcoin" || p.kind === "bubble" || p.kind === "fireball" ? -250 : 0,
-          p.kind !== "knife" && p.kind !== "bearing" && p.kind !== "emerald",
-          { projKind: p.kind }
+          p.kind !== "knife" && p.kind !== "bearing" && p.kind !== "emerald"
         );
         match.projectiles.splice(i, 1);
         continue;
@@ -12152,7 +12099,6 @@
       <div class="move-row"><b>[2] ${c.skill2Label} (4.8s CD)</b>${(c.heavyDesc.split("/")[1] || c.skill2Label).trim()}</div>
       <div class="move-row"><b>[3] ${getMove3ShortName(c)} (6.2s CD)</b>${c.specialDesc}</div>
       <div class="move-row"><b>[4] ${MOVE4_NAMES[c.id] || "HEAVY SLAM"} (7.2s CD)</b>Signature 4th Guard-Breaking heavy finisher!</div>
-      ${c.traitName ? `<div class="move-row"><b>★ TRAIT: ${c.traitName}</b>${c.traitDesc || ""}</div>` : ""}
       <div class="move-row"><b>★ G: AWAKENING (100%)</b>${c.ultDesc} (Becomes 💀 FINISHER on Match Point!)</div>
       <div class="move-row"><b>👻 R: STAND ON / OFF</b>+25% damage & reach while ON (⚡ HAMON for Jonathan & Caesar, 🗿 PILLAR POWER for Kars); recharges Awakening faster OFF.</div>
       <div class="move-row"><b>🛡️ BLOCK / PARRY / EVASIVE</b>Tap Block on hit = Parry · Block+Move = Stand Step · Block while hit = JJS Evasive!</div>

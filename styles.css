@@ -584,11 +584,6 @@ html, body {
   color: var(--gold);
   margin-right: 3px;
 }
-.home-move-chip.trait-chip {
-  grid-column: 1 / -1;
-  border-color: rgba(250, 204, 21, 0.55);
-  color: #fde68a;
-}
 
 .home-settings {
   display: flex;
